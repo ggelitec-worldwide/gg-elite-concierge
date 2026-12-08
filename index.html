@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GG Elite Concierge — VIP Nightlife</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch.png">
+<meta name="theme-color" content="#fbf7ee">
+<meta name="description" content="GG Elite Concierge — Miami VIP nightlife guest list, dinner parties, the Hip Hop Mega Yacht Party, exotic car rentals, yachts, hotels, flights and game tickets.">
+<link rel="canonical" href="https://ggelite.vip/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GG Elite Concierge">
+<meta property="og:title" content="GG Elite Concierge — Miami VIP Nightlife & Luxury Concierge">
+<meta property="og:description" content="Get on the VIP list for Miami's top clubs, dinner parties and yacht parties. Exotic cars, yachts, hotels and more.">
+<meta property="og:url" content="https://ggelite.vip/">
+<meta property="og:image" content="https://ggelite.vip/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"GG Elite Concierge","url":"https://ggelite.vip/","logo":"https://ggelite.vip/img/app-512.png","image":"https://ggelite.vip/img/og.jpg","telephone":"+1-561-255-8506","areaServed":{"@type":"City","name":"Miami"},"description":"VIP nightlife guest lists, yacht parties, exotic car and yacht rentals, hotels, flights and event tickets in Miami.","priceRange":"$$$"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf7ee; --panel:#ffffff; --panel2:#f7f1e3; --line:#eadfc4;
+  --gold:#d4a84a; --gold2:#9a6f1e; --gold3:#d9be82; --blue:#1f7ae0; --sky:#e8f3ff;
+  --metal:linear-gradient(135deg,#fff1c1 0%,#f2cf72 28%,#c8962f 55%,#f7e09a 78%,#b8862f 100%);
+  --metalText:linear-gradient(135deg,#c08a26 0%,#e3b551 35%,#8f661c 65%,#c99a3c 100%);
+  --text:#1c1b24; --mute:#7c7362; --ok:#16a34a; --warn:#d97706;
+  --shadow:0 8px 28px rgba(156,115,38,.12);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+.serif{font-family:Cinzel,serif}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--gold3);box-shadow:0 2px 14px rgba(156,115,38,.08)}
+header{padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
+.install{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:40;display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:#fff;border:1.5px solid var(--gold);box-shadow:0 12px 30px rgba(156,115,38,.25);max-width:536px;margin:0 auto}
+.install img{width:44px;height:44px;border-radius:12px}
+.install div{flex:1;font-size:13px;line-height:1.35}
+.install b{display:block;font-size:14px}
+.install .go{padding:10px 14px;border-radius:10px;background:var(--metal);font-weight:700;font-size:13px;color:#1a1206}
+.install .x{color:var(--mute);font-size:22px;padding:0 4px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{width:38px;height:38px;border-radius:50%;box-shadow:0 2px 10px rgba(156,115,38,.35)}
+.logo span{font-family:Cinzel,serif;font-weight:700;font-size:18px;letter-spacing:3px;background:var(--metalText);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.logo small{display:block;font-family:Montserrat,sans-serif;font-size:8.5px;letter-spacing:4px;color:var(--mute);margin-top:3px;-webkit-text-fill-color:var(--mute)}
+.back{font-size:14px;color:var(--mute);display:flex;gap:6px;align-items:center}
+
+/* hero */
+.hero{padding:34px 0 18px}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold2);font-weight:700}
+h1{font-family:Cinzel,serif;font-weight:600;font-size:34px;line-height:1.1;margin:10px 0 10px;letter-spacing:.5px}
+h1 i{font-style:normal;background:var(--metalText);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-family:Cinzel,serif;font-weight:500;font-size:24px;margin:28px 0 12px}
+.lead{color:var(--mute);font-size:15px;line-height:1.55}
+
+/* brand hero */
+.brand{position:relative;margin:0 -18px;padding:30px 18px 26px;text-align:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.brand::before{content:"";position:absolute;inset:0;background:url(img/hero.jpg) center/cover;opacity:.95;filter:brightness(1.12) saturate(1.15)}
+.brand::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.05) 0%,rgba(251,247,238,.15) 55%,var(--bg) 100%)}
+.brand>*{position:relative;z-index:1}
+.brand img{width:min(230px,62vw);aspect-ratio:1;border-radius:50%;filter:drop-shadow(0 14px 30px rgba(0,0,0,.35)) drop-shadow(0 0 26px rgba(255,225,140,.6))}
+.brand p{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#1c1b24;margin-top:14px;padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.92);border:1px solid var(--gold3);box-shadow:var(--shadow)}
+.svc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:18px -18px 0;padding:0 18px}
+.svc::-webkit-scrollbar{display:none}
+.svc a{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:99px;border:1px solid var(--gold3);font-size:12.5px;font-weight:600;color:var(--gold2);background:#fff;box-shadow:0 2px 10px rgba(156,115,38,.08)}
+.svc a.on{background:var(--metal);color:#1a1206;border-color:var(--gold)}
+.svc svg{width:16px;height:16px}
+
+/* cards */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.city{position:relative;border-radius:var(--r);padding:18px 16px;min-height:118px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.city.live{background:linear-gradient(155deg,#4aa8ff 0%,#1f7ae0 55%,#1456b8 100%);border:1.5px solid var(--gold);color:#fff}
+.city.live .s{color:rgba(255,255,255,.85)}
+.city.live::after{content:"";position:absolute;inset:auto -30px -40px auto;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.55),transparent 70%)}
+.city .n{font-family:Cinzel,serif;font-size:22px;position:relative;z-index:1}
+.city .s{font-size:12px;color:var(--mute);margin-top:2px;position:relative;z-index:1}
+.city .tag{position:absolute;top:12px;right:12px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 8px;border-radius:99px;background:var(--panel2);color:var(--mute)}
+.city.live .tag{background:var(--metal);color:#1a1206;font-weight:700}
+.city.off{opacity:.8}
+.city.off .n{color:#4a4538}
+
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 0 6px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 auto;min-width:58px;text-align:center;padding:10px 8px;border-radius:14px;background:var(--panel);border:1px solid var(--line);box-shadow:0 2px 8px rgba(156,115,38,.06);font-size:12px;color:var(--mute)}
+.day b{display:block;font-size:17px;color:var(--text);font-weight:600;margin-top:2px}
+.day.on{background:var(--metal);border-color:var(--gold);color:#2a2112}
+.day.on b{color:#1a140a}
+
+.sect{display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 10px}
+.sect h3{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold2);font-weight:700}
+.sect span{font-size:12px;color:var(--mute)}
+.venue{display:flex;align-items:center;gap:14px;padding:14px;border-radius:var(--r);background:#fff;box-shadow:var(--shadow);border:1px solid var(--line);margin-bottom:10px}
+.mono{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:Cinzel,serif;font-weight:700;font-size:22px;color:#1a1206;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--gold),0 3px 10px rgba(156,115,38,.25)}
+.venue .t{flex:1;min-width:0}
+.venue .t b{font-size:17px;font-weight:600;display:block}
+.venue .t small{color:var(--mute);font-size:12.5px}
+.pill{font-size:11px;font-weight:700;padding:6px 10px;border-radius:99px;background:#fff8e6;border:1px solid var(--gold3);color:var(--gold2);white-space:nowrap}
+.empty{padding:16px;border:1px dashed var(--gold3);background:rgba(255,255,255,.6);border-radius:var(--r);color:var(--mute);font-size:14px;text-align:center}
+
+/* venue page */
+.vhero{border-radius:24px;padding:26px 20px;margin-top:18px;position:relative;overflow:hidden;border:1.5px solid var(--gold);box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--gold3),0 14px 34px rgba(31,122,224,.18)}
+.vhero::after{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;background:url(img/badge.webp) center/contain no-repeat;opacity:.35}
+.vhero .cat{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;opacity:.8}
+.vhero h1{font-size:44px;margin:8px 0 6px}
+.vhero .meta{font-size:14px;opacity:.85}
+.box{background:#fff;box-shadow:var(--shadow);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:14px}
+.box h4{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.box h4 .price{font-family:Cinzel,serif;font-weight:700;font-size:30px;letter-spacing:0;background:var(--metalText);-webkit-background-clip:text;background-clip:text;color:transparent;text-transform:none}
+.perks{list-style:none;display:grid;gap:8px;margin-bottom:16px}
+.perks li{font-size:15px;display:flex;gap:10px;align-items:flex-start}
+.perks li::before{content:"✦";color:var(--gold);font-size:12px;margin-top:3px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border-radius:14px;font-weight:700;font-size:15px;letter-spacing:1px;text-transform:uppercase;background:var(--metal);color:#1a1206;border:1px solid #c8962f;box-shadow:0 8px 22px rgba(200,150,47,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn.ghost{background:#fff;color:var(--gold2);border:1px solid var(--gold3);box-shadow:none}
+.btn.rose{background:var(--metal)}
+.btn+.btn{margin-top:10px}
+.fine{font-size:12px;color:var(--mute);margin-top:10px;line-height:1.5;text-align:center}
+
+/* form */
+label{display:block;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute);margin:16px 0 7px;font-weight:600}
+input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--text);font:inherit;font-size:16px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{padding:14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600}
+.seg button.on{border-color:var(--gold);background:#fff4d8;color:var(--gold2)}
+.banner{display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:14px;font-size:14px;line-height:1.45;margin-top:16px}
+.banner.ok{background:#ecfdf3;border:1px solid #9be3b5}
+.banner.warn{background:#fff8e6;border:1px solid var(--gold3)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* ticket */
+.ticket{margin-top:22px;border-radius:24px;background:radial-gradient(circle at 85% 0%,#fff1c1,transparent 55%),#fff;border:1.5px solid var(--gold);padding:24px;position:relative;box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--gold3),var(--shadow)}
+.ticket .crown{position:absolute;top:16px;right:18px;width:54px;height:54px;border-radius:50%}
+.ticket .k{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--mute)}
+.ticket .v{font-size:17px;font-weight:600;margin:3px 0 14px}
+.ticket .big{font-family:Cinzel,serif;font-size:36px;margin:6px 0 18px}
+.code{font-family:ui-monospace,monospace;letter-spacing:3px;font-size:20px;color:var(--gold2)}
+
+/* admin */
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+pre.list{white-space:pre-wrap;background:#fff;border:1px solid var(--line);padding:14px;border-radius:12px;font-size:13px;margin-top:12px}
+
+/* dress code */
+.dc{margin-top:16px;border-radius:var(--r);background:#fff;border:1.5px solid var(--gold);box-shadow:var(--shadow);overflow:hidden}
+.dc-h{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--metal);color:#1a1206}
+.dc-h b{font-family:Cinzel,serif;font-size:18px;letter-spacing:2px}
+.dc-h span{font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;background:#1c1b24;color:#f7e09a;padding:5px 9px;border-radius:99px}
+.dc img{display:block;width:100%;cursor:zoom-in}
+.dc-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 16px 16px;font-size:13px;line-height:1.45}
+.dc-cols h5{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+.dc-cols ul{list-style:none;display:grid;gap:4px}
+.yes h5{color:var(--ok)} .yes li::before{content:"✓ ";color:var(--ok);font-weight:700}
+.no h5{color:#c0392b} .no li::before{content:"✕ ";color:#c0392b;font-weight:700}
+.dc-note{padding:0 16px 16px;font-size:12.5px;color:var(--mute);text-align:center}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(20,16,8,.72);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;border-top:2px solid var(--gold);padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet h2{margin:2px 0 4px;text-align:center}
+.sheet .sub{text-align:center;font-size:13px;color:var(--mute);margin-bottom:12px}
+.sheet img{width:100%;border-radius:14px;border:1px solid var(--gold3)}
+.zoom{position:fixed;inset:0;z-index:70;background:#000;display:flex;align-items:center;justify-content:center;overflow:auto}
+.zoom img{width:100%;max-width:900px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:14px;border-radius:12px;border:1px solid var(--gold3);background:#fff8e6;font-size:14px;line-height:1.4;text-transform:none;letter-spacing:0;color:var(--text);font-weight:500}
+.chk input{width:20px;height:20px;flex:0 0 20px;margin-top:1px;accent-color:#b8862f}
+
+/* concierge */
+.svcgrid{display:grid;gap:12px}
+.scard{display:flex;gap:14px;align-items:center;padding:16px;border-radius:var(--r);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.sicon{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--metal);color:#1a1206;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--gold)}
+.sicon svg{width:24px;height:24px}
+.scard b{display:block;font-size:16.5px}
+.scard small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4;margin-top:2px}
+.scard .area{font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold2)}
+.items{display:grid;gap:8px}
+.feat{margin-top:16px;border-radius:22px;overflow:hidden;background:#fff;border:1.5px solid var(--gold);box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--gold3),var(--shadow)}
+.feat-h{padding:18px;background:linear-gradient(150deg,#0e2a55,#1456b8 60%,#1f7ae0);color:#fff;position:relative}
+.feat-h .k{font-size:10.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#f7e09a}
+.feat-h h3{font-family:Cinzel,serif;font-size:24px;line-height:1.15;margin:6px 0 4px}
+.feat-h p{font-size:13.5px;opacity:.9}
+.feat-b{padding:16px 18px 18px}
+.feat-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}
+.feat-row b{font-family:Cinzel,serif;font-size:26px;background:var(--metalText);-webkit-background-clip:text;background-clip:text;color:transparent}
+.feat .where{font-size:13.5px;margin:10px 0 12px;line-height:1.45}
+.feat .warn{margin:12px 0;padding:12px 14px;border-radius:12px;background:#fff8e6;border:1px solid var(--gold3);font-size:13px;line-height:1.5}
+.feat .warn div+div{margin-top:4px}
+.item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;text-align:left;width:100%}
+.item.on{border-color:var(--gold);background:#fff8e6;box-shadow:0 0 0 1px var(--gold)}
+.item .tg{flex:0 0 auto;font-size:10.5px;font-weight:700;letter-spacing:1px;padding:5px 8px;border-radius:8px;background:#1c1b24;color:#f7e09a}
+.item b{display:block;font-size:15px}
+.item small{color:var(--mute);font-size:12.5px}
+.item.wp{flex-wrap:wrap}
+.iph{width:calc(100% + 28px);margin:-12px -14px 4px;aspect-ratio:16/9;object-fit:cover;border-radius:13px 13px 0 0;display:block}
+.item .yr{float:right;font-size:12px;color:var(--mute);font-weight:600}
+.spec{display:grid;grid-template-columns:auto auto auto;gap:4px 14px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.spec span{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mute)}
+.spec em{font-style:normal;font-weight:700;font-size:13.5px;color:var(--text)}
+.brandh{scroll-margin-top:80px;display:flex;align-items:center;gap:10px;margin:18px 0 8px;font-family:Cinzel,serif;font-weight:700;font-size:17px;letter-spacing:2px;color:var(--gold2)}
+.brandh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold3),transparent)}
+.brandh small{font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:1px;color:var(--mute);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:8px 12px;border-radius:99px;border:1px solid var(--gold3);background:#fff;font-size:13px;font-weight:600;color:var(--gold2)}
+.steps{list-style:none;display:grid;gap:10px;counter-reset:st}
+.steps li{display:flex;gap:12px;align-items:center;font-size:14.5px;counter-increment:st}
+.steps li::before{content:counter(st);flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--metal);font-family:Cinzel,serif;font-weight:700;color:#1a1206}
+.terms{list-style:none;display:grid;gap:6px;font-size:13.5px;color:#4a4538}
+.terms li::before{content:"• ";color:var(--gold)}
+.req{border-bottom:1px solid var(--line);padding:12px 0;font-size:13.5px;line-height:1.45}
+.req b{font-size:15px}
+
+/* new features */
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:12px -18px 0;padding:0 18px}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 78%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;scroll-snap-align:start;border:1px solid var(--gold3)}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.5px;padding:3px 7px;border-radius:6px;margin:3px 4px 0 0;background:#fff4d8;color:var(--gold2);border:1px solid var(--gold3)}
+.tag.blue{background:#e8f3ff;color:#1456b8;border-color:#b6d6fb}
+.pkg{margin-top:14px;padding:14px;border-radius:14px;border:1.5px solid var(--gold);background:#fffaf0}
+.pkg b{font-size:15px}.pkg ul{margin:8px 0 0 0}
+.ev{display:block;padding:14px;border-radius:var(--r);background:linear-gradient(150deg,#fff1c1,#f2cf72 45%,#c8962f);color:#1a1206;margin-bottom:10px;box-shadow:var(--shadow)}
+.ev b{font-family:Cinzel,serif;font-size:18px;display:block}.ev small{font-size:13px}
+.lb{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.share{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.share .btn{margin:0!important;font-size:13px;padding:13px}
+
+/* passcode */
+.pin{max-width:320px;margin:18px auto 0;text-align:center}
+.pin p{font-size:14px;color:var(--mute);margin-bottom:16px}
+.dots{display:flex;justify-content:center;gap:16px;margin:8px 0 22px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--gold);background:transparent;transition:background .15s}
+.dots i.on{background:var(--gold)}
+.dots.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pad button{height:64px;border-radius:50%;width:64px;margin:0 auto;font-family:Cinzel,serif;font-size:24px;font-weight:600;background:#fff;border:1.5px solid var(--gold3);box-shadow:0 2px 8px rgba(156,115,38,.1)}
+.pad button:active{background:#fff4d8}
+.pad .ghost{border:0;background:none;box-shadow:none;font-family:Montserrat,sans-serif;font-size:13px;color:var(--gold2)}
+
+.cal{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:14px;border:1px dashed var(--gold3);background:#fffaf0}
+.cal span{font-size:13px;font-weight:700;color:var(--gold2);white-space:nowrap}
+.cal input{padding:10px;font-size:15px}
+
+/* tabbar */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);box-shadow:0 -4px 18px rgba(156,115,38,.1);backdrop-filter:blur(14px);border-top:1px solid var(--gold3);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs .wrap{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;height:64px}
+nav.tabs a[hidden]{display:none}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--mute)}
+nav.tabs a .i{font-size:19px}
+nav.tabs a.on{color:var(--gold2)}
+
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#fff;box-shadow:var(--shadow);border:1px solid var(--gold);padding:12px 16px;border-radius:12px;font-size:14px;z-index:50;max-width:90%;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="#/" class="logo"><img src="img/icon-192.png" alt=""><span>GG ELITE<small>CONCIERGE</small></span></a><div id="hdrRight"></div></div></header>
+<main class="wrap" id="app"></main>
+<nav class="tabs"><div class="wrap">
+  <a href="#/" data-t="home"><span class="i">◎</span>Cities</a>
+  <a href="#/miami" data-t="city"><span class="i">☾</span>Tonight</a>
+  <a href="#/concierge" data-t="concierge"><span class="i">♛</span>Concierge</a>
+  <a href="#/checkin" data-t="checkin"><span class="i">✓</span>Check in</a>
+  <a href="#/admin" data-t="admin" id="adminTab" hidden><span class="i">☰</span>My list</a>
+</div></nav>
+
+<script type="module">
+/* =========================================================
+   1) YOUR SETTINGS — edit these
+   ========================================================= */
+const CONFIG = {
+  promoter: { name: "Gwaup", sms: "+15612558506", display: "(561) 255-8506" },
+  // Promoters you send your nightly lists to. Tag each venue with via:"<key>".
+  upstream: {
+    main:   { name: "Main promoter", sms: "+19045661540" },
+    second: { name: "Promoter 2",    sms: "" }   // ← add their number when ready
+  },
+  ladiesFee: 25,
+  // Formspree: every check-in and request is also emailed to you (free plan = 50/month)
+  formspree: "https://formspree.io/f/xrevwnbg",
+  // Guys' tables: they send a budget → you negotiate → you text this deposit link from "My list"
+  tableDepositLink: "https://buy.stripe.com/8x228q2YE17F98Vejh0Ny0n",   // Stripe "customer chooses price" link for table deposits
+  // Group leader deal: ladies booking 6+ pay for their friends only; the leader is free
+  groupDeal: { minParty: 6 },
+  // Referrals: every guest gets a code; when this many friends check in with it, they earn the reward
+  referral: { need: 3, reward: "free entry on your next night out" },
+  // Social buttons (leave blank to hide)
+  social: { instagram: "", whatsapp: "" },   // e.g. instagram:"ggelite.vip", whatsapp:"https://whatsapp.com/channel/..."
+  adminEmails: ["ggelitec@gmail.com"], // who can open "My list"
+  // Paste your Firebase web config here (Project settings → Your apps → Web app).
+  // Leave null to run in demo mode (saves on the phone only).
+  firebase: null
+  // firebase: { apiKey:"...", authDomain:"...", projectId:"...", storageBucket:"...", messagingSenderId:"...", appId:"..." }
+};
+
+/* Stripe Payment Links — one per venue ($25, quantity adjustable).
+   Set each link's "After payment" redirect to:
+   https://YOUR-SITE.web.app/checkin?venue=VENUE_ID&session_id={CHECKOUT_SESSION_ID}  */
+/* Stripe links. Every link redirects to: https://ggelite.vip/?session_id={CHECKOUT_SESSION_ID}
+   The site remembers what the guest picked before paying and sends them to the right check-in. */
+const L25 = "https://buy.stripe.com/28E28qfLq17F0Cp5ML0Ny0k";   // $25 deposit (quantity adjustable)
+const L50 = "https://buy.stripe.com/eVq6oGcze3fNdpb1wv0Ny0l";   // $50 deposit (quantity adjustable)
+const LPKG = "https://buy.stripe.com/28EdR89n217Fcl71wv0Ny0m";  // $50 Celebration Package
+const PAY = {
+  // Ladies VIP list — $25
+  goodtime: L25, baoli: L25, queen: L25, habibi: L25, vendome: L25,
+  mona: L25, jones: L25, coco: L25, mynt: L25, space: L25,
+  // Yacht party
+  yacht: L50,        // GA — $50 deposit
+  yachtvip_f: L25,   // VIP ladies — $25 deposit
+  yachtvip_m: L50,   // VIP guys — $50 deposit
+  // Miami Nightclub Crawl
+  crawl_f: L25,      // ladies — $25 deposit
+  crawl_m: L50,      // guys — $50 deposit
+  // Las Vegas Club Crawl (same pricing as Miami)
+  vegas_f: L25,      // ladies — $25 deposit
+  vegas_m: L50,      // guys — $50 deposit
+  // Celebration packages
+  bday: LPKG, bach: LPKG
+};
+
+/* Add-on packages offered at check-in when the occasion matches (confirm details with each venue) */
+const PACKAGES = [
+  { id:"bday", name:"Birthday Package",     price:50, for:"Birthday",     items:["Sparkler bottle presentation","Light-up birthday sign","DJ shout-out"] },
+  { id:"bach", name:"Bachelorette Package", price:50, for:"Bachelorette", items:["Sparkler bottle presentation","Bride-to-be sash & sign","DJ shout-out"] }
+];
+
+/* Closed nights — hides a venue on that date. Example:
+   { venue:"mynt", date:"2026-12-24", note:"Closed Christmas Eve" } */
+const CLOSED = [
+];
+
+/* Special events — show on that date (even if the venue is normally closed that day). Example:
+   { venue:"vendome", date:"2026-12-31", name:"New Year's Eve at Vendôme", note:"Holiday pricing — ladies $50", fee:50 } */
+const EVENTS = [
+  // ── Sat Dec 12 — Miami ──
+  { venue:"poolcrawl", date:"2026-12-12", name:"Miami Pool Crawl ft. Rick Ross & Rubi Rose", note:"Clevelander → party bus → DAER Dayclub · Ladies $75 · Guys $150",
+    price:{ F:{dep:25,due:50}, M:{dep:50,due:100} }, pay:{ F:"crawl_f", M:"crawl_m" }, },
+  { venue:"crawl", date:"2026-12-12", name:"Miami Club Crawl ft. Quavo & Offset", note:"Clevelander → party bus → Revenge · Ladies $75 · Guys $150",
+    price:{ F:{dep:25,due:50}, M:{dep:50,due:100} }, pay:{ F:"crawl_f", M:"crawl_m" },
+    time:"Check-in 9:00 PM", incl:["Open bar","Party bus","VIP entry"],
+    timeline:["9:00 – 11:00 PM — Clevelander","11:00 PM – 12:00 AM — Party bus","12:00 AM – close — Revenge Nightclub"],
+    where:"Clevelander, 1020 Ocean Dr, Miami Beach, FL 33139", clubs:"Revenge Nightclub" },
+  // ── Sat Dec 12 — Las Vegas ──
+  { venue:"vegascrawl", date:"2026-12-12", name:"Don Toliver Performing Live — Las Vegas", note:"Marquee → party bus → Zouk · $100 per person",
+    price:{ F:{dep:50,due:50}, M:{dep:50,due:50} }, pay:{ F:"vegas_m", M:"vegas_m" },
+    timeline:["10:00 PM – 12:00 AM — Marquee","12:00 – 1:00 AM — Party bus","1:00 AM – close — Zouk"], clubs:"Marquee → Zouk",
+    where:"Aria Lobby Bar @ Aria" }
+];
+
+/* Photos from past nights — shown on each venue page. Example:
+   vendome: ["img/venues/vendome-1.jpg","img/venues/vendome-2.jpg"] */
+const GALLERY = {
+};
+
+/* =========================================================
+   2) CITIES + VENUES
+   days: 0=Sun 1=Mon 2=Tue 3=Wed 4=Thu 5=Fri 6=Sat
+   ========================================================= */
+const CITIES = [
+  { id:"miami", name:"Miami", sub:"South Beach", live:true },
+  { id:"las-vegas", name:"Las Vegas", sub:"The Strip", live:true },
+  { id:"new-york", name:"New York", sub:"Manhattan" },
+  { id:"atlanta", name:"Atlanta", sub:"Buckhead" },
+  { id:"los-angeles", name:"Los Angeles", sub:"Hollywood" },
+  { id:"houston", name:"Houston", sub:"Midtown" },
+  { id:"london", name:"London", sub:"Mayfair" },
+  { id:"dubai", name:"Dubai", sub:"DIFC" },
+  { id:"ibiza", name:"Ibiza", sub:"Playa d'en Bossa" },
+  { id:"paris", name:"Paris", sub:"8th Arr." }
+];
+
+const CATS = {
+  day:    { label:"Day Party",    time:"1:30 PM – 4:30 PM",  color:"linear-gradient(135deg,#fff1c1,#e9b95a 55%,#b8862f)", ink:"#1a1206",
+            ladies:["Free entry","Poolside table","Alcohol included"],
+            guys:["Bar tab","General admission"] },
+  dinner: { label:"Dinner Party", time:"9:30 PM – 11:30 PM", color:"linear-gradient(135deg,#fffdf7,#f5e6c4)", ink:"#2a1f0a", atVenue:10,
+            ladies:["Food","Champagne","Mixed drinks"],
+            guys:["$150 minimum spend"] },
+  club:   { label:"Nightclub",    time:"11:45 PM – 3:30 AM", color:"linear-gradient(150deg,#5cb3ff 0%,#1f7ae0 50%,#1456b8 100%)", ink:"#ffffff",
+            ladies:["Free entry","Alcohol included","VIP section / table","Birthday & bachelorette recognition"],
+            guys:["Bar tab ($250+)","Table reservation (from $1,311+)"] },
+  bus:    { label:"Party Bus Crawl", time:"Check-in 10:00 PM", color:"linear-gradient(150deg,#2a0d12,#8a1220 55%,#d4202f)", ink:"#ffffff", ladies:[], guys:[] },
+  yacht:  { label:"Yacht Party",  time:"Check-in 9:00 PM", color:"linear-gradient(150deg,#0e2a55,#1456b8 60%,#1f7ae0)", ink:"#ffffff",
+            deposit:50, atVenue:75, perPerson:true, ladies:[], guys:[] }
+};
+
+const VENUES = {
+  miami: [
+    { id:"goodtime", name:"Goodtime Hotel", cat:"day",    days:[5,6,0] },
+    { id:"baoli",    name:"Bâoli",          cat:"dinner", days:[1,3] },
+    { id:"queen",    name:"Queen",          cat:"dinner", days:[3] },
+    { id:"habibi",   name:"Habibi",         cat:"dinner", days:[4] },
+    { id:"vendome",  name:"Vendôme",        cat:"club",   days:[1,5,6] },
+    { id:"mona",     name:"Mona",           cat:"club",   days:[2,4,0] },
+    { id:"jones",    name:"Jones",          cat:"club",   days:[2,5,6] },
+    { id:"coco",     name:"Coco",           cat:"club",   days:[3,5,6] },
+    { id:"mynt",     name:"Mynt",           cat:"club",   days:[3,4,5,6] },
+    { id:"space",    name:"Club Space",     cat:"club",   days:[5,6], dressCode:false, time:"Ladies arrive before 1:00 AM",
+      note:"Ladies must enter before 1:00 AM — after that the list is closed." },
+    /* ── Ticketed packages (yacht + party bus). price: deposit online + balance due at check-in, per person ── */
+    { id:"yacht", name:"Yacht Party — General Admission", cat:"yacht", days:[5,6,0], via:"own", time:"Check-in 9:00 PM",
+      price:{ F:{dep:50,due:75}, M:{dep:50,due:75} }, pay:{ F:"yacht", M:"yacht" }, dueWhere:"at the boat",
+      incl:["3-hour yacht party","3-hour open bar + free food","Live hip-hop DJ"], excl:["Party bus transportation","Nightclub entry"],
+      sessions:{ all:[{k:"night",label:"Check-in 9:00 PM · Yacht 9:30 PM – 12:30 AM"}],
+                 6:[{k:"early",label:"Early · Check-in 5:30 PM · Yacht 6:00 – 9:00 PM"},{k:"night",label:"Late · Check-in 9:00 PM · Yacht 9:30 PM – 12:30 AM"}] },
+      where:{ all:"401 Biscayne Blvd, Miami, FL 33132 — meet below Bacon Bitch in the parking lot; check in at the party bus" } },
+    { id:"yachtvip", name:"Yacht Party — VIP (Party Bus + Club)", cat:"yacht", days:[5,6,0], via:"own", time:"Check-in 8:30 PM",
+      price:{ F:{dep:25,due:75}, M:{dep:50,due:100} }, pay:{ F:"yachtvip_f", M:"yachtvip_m" }, dueWhere:"at check-in",
+      incl:["3-hour yacht party","Open bar","Party bus to the nightclub","Free nightclub entry"],
+      timeline:["8:30 PM — Check-in","9:00 PM – 12:00 AM — Yacht party","12:00 – 12:30 AM — Party bus to the nightclub","12:30 AM – until — Free club entry"],
+      clubs:{ 5:"Booby Trap or Revenge", 6:"Booby Trap or Revenge", 0:"Booby Trap or E11EVEN" },
+      where:{ all:"401 Biscayne Blvd, Miami, FL 33132 — meet below Bacon Bitch in the parking lot; check in at the party bus" } },
+    { id:"crawl", name:"Miami Nightclub Crawl", cat:"bus", days:[0,1,2,3,4,5,6], via:"own", time:"Check-in 10:00 PM",
+      price:{ F:{dep:25,due:25}, M:{dep:50,due:50} }, pay:{ F:"crawl_f", M:"crawl_m" }, dueWhere:"at pickup",
+      incl:["Free expedited entry into 2 nightclubs","1-hour party bus ride with free Hennessy & Casamigos"],
+      timeline:["10:00 PM — Check-in","10:00 PM – 12:00 AM — 50% off drinks","12:00 – 1:00 AM — Party bus with free drinks","1:00 AM – until — 2nd nightclub (free entry)"],
+      clubs:{ 1:"Booby Trap on the River", 2:"Booby Trap on the River", 3:"Booby Trap on the River", 4:"Booby Trap or E11EVEN", 5:"Revenge & Booby Trap", 6:"Revenge & Booby Trap", 0:"Booby Trap or E11EVEN" },
+      where:{ 4:"Bar Idol", 0:"Bar Idol", all:"Cucu's Nest Bar, 1672 Collins Ave, Miami Beach, FL 33139" } },
+    { id:"poolcrawl", name:"Miami Pool Crawl", cat:"bus", days:[], via:"own", time:"Check-in 11:00 AM",
+      price:{ F:{dep:25,due:25}, M:{dep:50,due:50} }, pay:{ F:"crawl_f", M:"crawl_m" }, dueWhere:"at check-in",
+      incl:["Open bar","Party bus","VIP entry"],
+      timeline:["11:00 AM – 1:00 PM — Clevelander","1:00 – 2:00 PM — Party bus","2:00 PM – close — DAER Dayclub"],
+      clubs:{ all:"Clevelander → DAER Dayclub" }, where:{ all:"Clevelander, 1020 Ocean Dr, Miami Beach, FL 33139" } }
+    /* ── Promoter 2 clubs: copy this line for each one, fill in the days, done ──
+    , { id:"clubname", name:"Club Name", cat:"club", days:[5,6], via:"second" }
+    */
+  ],
+  "las-vegas": [
+    { id:"vegascrawl", name:"Las Vegas Club Crawl", cat:"bus", days:[4,5,6,0], via:"own", time:"Check-in 10:00 PM",
+      price:{ F:{dep:25,due:50}, M:{dep:50,due:50} }, pay:{ F:"vegas_f", M:"vegas_m" }, dueWhere:"at check-in",
+      incl:["Free expedited entry into 2 nightclubs","1-hour party bus ride with unlimited alcohol","BYOB available on the party bus"],
+      timeline:["10:00 – 10:30 PM — Check-in","10:30 PM – 12:00 AM — Free VIP entry to 1st nightclub","12:00 – 1:00 AM — Party bus to the next club","1:00 AM – until — Free VIP entry to 2nd nightclub"], notes:["Club schedule subject to change."],
+      clubs:{ 4:"TAO → Drai's Afterhours", 5:"Marquee → Hakkasan", 6:"Marquee → Zouk", 0:"LIV → TAO" },
+      where:{ 4:"V Lobby Bar @ The Venetian", 5:"Aria Lobby Bar @ Aria", 6:"Aria Lobby Bar @ Aria", 0:"LIV @ Fontainebleau" } },
+    // Pool Crawl — NOT IN SEASON. To turn it on, set days:[5,6,0]
+    { id:"vegaspool", name:"Las Vegas Pool Crawl", cat:"bus", days:[], via:"own", time:"Check-in 12:00 PM",
+      price:{ F:{dep:25,due:50}, M:{dep:50,due:50} }, pay:{ F:"vegas_f", M:"vegas_m" }, dueWhere:"at check-in",
+      incl:["Free expedited entry into 2 beach clubs","1-hour party bus ride with unlimited liquor","BYOB available on the party bus"],
+      timeline:["12:00 – 12:30 PM — Check-in","12:30 – 2:00 PM — Free VIP entry to 1st beach club","2:00 – 3:00 PM — Party bus to the next beach club","3:00 PM – until — Free VIP entry to 2nd beach club"], notes:["Beach club schedule subject to change."],
+      clubs:{ 5:"Marquee Pool → Palms Beachclub", 6:"Liquid → Palms Beachclub", 0:"Marquee Pool → TAO (Big X live)" },
+      where:{ 5:"Chandelier Bar @ The Cosmopolitan", 6:"Alibi Ultra Lounge @ Aria", 0:"Chandelier Bar @ The Cosmopolitan" } },
+    { id:"vegasedm", name:"Las Vegas EDM Club Crawl", cat:"bus", days:[5,6], via:"own", time:"Check-in 10:00 PM",
+      price:{ F:{dep:25,due:50}, M:{dep:50,due:75} }, pay:{ F:"vegas_f", M:"vegas_m" }, dueWhere:"at check-in",
+      incl:["Free expedited entry into 2 nightclubs","1-hour party bus ride with free Bel-Air champagne","BYOB available on the party bus"],
+      timeline:["10:00 – 10:30 PM — Check-in","10:30 PM – 12:00 AM — Free VIP entry to 1st nightclub","12:00 – 1:00 AM — Party bus to the next club","1:00 AM – until — Free VIP entry to 2nd nightclub"], notes:["Afterparty does not include the headliner's performance."],
+      clubs:{ 5:"Hakkasan → Zouk", 6:"Jewel → Zouk" },
+      where:{ 5:"Centrifuge @ MGM Grand", 6:"Aria Lobby Bar @ Aria" } },
+    // EDM Pool Crawl — NOT IN SEASON. To turn it on, set days:[5,6,0]
+    { id:"vegasedmpool", name:"Las Vegas EDM Pool Crawl", cat:"bus", days:[], via:"own", time:"Check-in 12:00 PM",
+      price:{ F:{dep:25,due:50}, M:{dep:50,due:75} }, pay:{ F:"vegas_f", M:"vegas_m" }, dueWhere:"at check-in",
+      incl:["Free expedited entry into 2 beach clubs","1-hour party bus ride with unlimited liquor","BYOB available on the party bus"],
+      timeline:["12:00 – 12:30 PM — Check-in","12:30 – 2:00 PM — Free VIP entry to 1st beach club","2:00 – 3:00 PM — Party bus to the next beach club","3:00 PM – until — Free VIP entry to 2nd beach club"],
+      clubs:{ 5:"Marquee → Daylight Beachclub", 6:"Liquid → Ayu Beachclub", 0:"Marquee → TAO Beachclub" },
+      where:{ 5:"The Chandelier @ The Cosmopolitan", 6:"Aria Lobby Bar @ Aria", 0:"The Chandelier @ The Cosmopolitan" } }
+  ]
+};
+
+/* Club dress code — shown on every nightclub page */
+const DRESS = {
+  img: "img/dresscode.webp",
+  yes: ["Ladies: fitted, classy dresses or sets + heels","Men: collared button-down, dress pants or fitted slacks, dress shoes"],
+  no:  ["Cheetah print dresses","Rompers","Shorts (ladies & guys)","Ruffled skirts","Tank tops & sleeveless shirts","Plain white T-shirts","Sneakers for ladies","Extremely baggy clothes (ladies)","Stomachs hanging out"],
+  note:"Attire must be fitted and flattering. Overly baggy or improperly fitted clothing will not be permitted — the door has the final say, and no refunds for being turned away over dress code."
+};
+const dressBlock = () => `
+  <div class="dc" id="dress">
+    <div class="dc-h"><b>DRESS CODE</b><span>Strictly enforced</span></div>
+    <img src="${DRESS.img}" alt="Dress code: what gets in and what doesn't" data-zoom>
+    <div class="dc-cols">
+      <div class="yes"><h5>What gets in</h5><ul>${DRESS.yes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+      <div class="no"><h5>Not allowed</h5><ul>${DRESS.no.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    </div>
+    <p class="dc-note">${esc(DRESS.note)}</p>
+  </div>`;
+function zoomImg(src){ const z=document.createElement("div"); z.className="zoom"; z.innerHTML=`<img src="${src}" alt="">`; z.onclick=()=>z.remove(); document.body.appendChild(z); }
+function dressModal(venueName, onOk){
+  const m=document.createElement("div"); m.className="modal";
+  m.innerHTML=`<div class="sheet"><div class="eyebrow" style="text-align:center">${esc(venueName)}</div><h2>Dress code</h2><p class="sub">Read before you book. No exceptions at the door.</p>
+    <img src="${DRESS.img}" alt="Dress code" data-zoom>
+    <p class="dc-note" style="padding:12px 0 0">${esc(DRESS.note)}</p>
+    <button class="btn" id="dcOk" style="margin-top:14px">I understand — I'll dress to impress</button></div>`;
+  document.body.appendChild(m);
+  m.querySelector("[data-zoom]").onclick=()=>zoomImg(DRESS.img);
+  m.querySelector("#dcOk").onclick=()=>{ m.remove(); onOk&&onOk(); };
+}
+
+/* =========================================================
+   PARTY BUS — event rides. Fill in days when confirmed (0=Sun … 6=Sat),
+   e.g. days:[5,6], time:"10:30 PM pickup", price:"$40 per person"
+   ========================================================= */
+const BUS_EVENTS = [
+  { name:"Party Bus to Taboo",                   dest:"Taboo",                   days:[], time:"", price:"" }
+];
+const busWhen = b => `${b.days.length ? b.days.map(d=>["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d]).join(" · ") : "Days coming soon"}${b.time?` · ${b.time}`:""}${b.price?` · ${b.price}`:""}`;
+const BUDGETS_ALL = ["Under $1,000","$1,000 – $2,000","$2,000 – $3,500","$3,500 – $5,000","$5,000 – $10,000","$10,000+"];
+/* =========================================================
+   CONCIERGE SERVICES (from ggelite.vip) — edit / add freely
+   field types: text, date, number, select, textarea
+   ========================================================= */
+const SERVICES = [
+  { id:"nightlife", name:"VIP Nightlife", icon:"glass", area:"Miami", link:"#/miami",
+    blurb:"Club tables, dinner parties, day parties, yacht parties and party buses." },
+  { id:"partybus", bg:"img/bg/nightlife.jpg", name:"Party Bus", short:"Party Bus", icon:"bus", area:"Miami · 21+ events", pkgs:["crawl","poolcrawl"],
+    blurb:"Private party bus rentals for any occasion, plus party bus rides to Miami's hottest spots.",
+    items: BUS_EVENTS.map(b=>({ tag:"Event", name:b.name, note:busWhen(b) })).concat([{ tag:"Private", name:"Private Party Bus Rental", note:"Your group, your route, your music — birthdays, bachelorettes, club hopping, airport runs" }]),
+    itemsNote:"Event days and times may change — always confirm your ride before you head out.",
+    terms:["Event rides are 21+ — valid ID required to board","Event schedules may change; confirm your pickup time & location before your ride","Private rentals are quoted by hours, date and group size — nothing is charged until you approve","Prices only change for holidays and celebrity events"],
+    fields:[ {k:"item",l:"Booking",t:"select",opts:"items"}, {k:"date",l:"Date",t:"date"}, {k:"guests",l:"Riders",t:"number"},
+      {k:"pickup",l:"Pickup location",t:"text",ph:"Hotel, address or area"},
+      {k:"hours",l:"Hours (private rentals)",t:"select",opts:["Not a private rental","3 hours","4 hours","5 hours","6 hours","Full night"]},
+      {k:"budget",l:"Budget (private rentals)",t:"select",opts:["Not a private rental"].concat(BUDGETS_ALL)},
+      {k:"occasion",l:"Occasion",t:"text",ph:"Birthday, bachelorette, club hopping…",opt:true} ] },
+  { id:"bundles", bg:"img/bg/nightlife.jpg", name:"VIP Bundles", short:"Bundles", icon:"gem", area:"Miami",
+    blurb:"Stack the night — yacht, club, cars and celebrations in one booking.",
+    items:[
+      { name:"Yacht + Club Night", note:"Fri/Sat: Hip Hop Yacht Party 9–12, then straight to the club on the GG Elite list" },
+      { name:"Exotic Car + Club Night", note:"Pull up in a Lambo, G-Wagon, Maybach or Rolls — then the club" },
+      { name:"Birthday Weekend", note:"Yacht party, club table, exotic car and a birthday package" },
+      { name:"Miami Weekend Getaway", note:"Hotel + club nights + car — built for out-of-town groups" }
+    ],
+    itemsNote:"Every bundle is custom-quoted to your group and budget.",
+    fields:[ {k:"item",l:"Bundle",t:"select",opts:"items",other:true}, {k:"date",l:"Date",t:"date"}, {k:"guests",l:"Group size",t:"number"}, {k:"budget",l:"Budget",t:"select",opts:BUDGETS_ALL} ] },
+  { id:"cars", bg:"img/bg/cars.jpg", name:"Exotic & Luxury Cars", short:"Exotic Cars", icon:"car", area:"Miami · 19 lots",
+    blurb:"29 lots — Ferrari, Lamborghini, G-Wagons, Maybach and Rolls-Royce, plus convertibles, Jeeps and everyday rentals across Miami.",
+    groupBy:"brand", photos:"img/cars/",   // drop lot01.jpg … lot19.jpg in public/img/cars/
+
+    items:[
+      { tag:"Lot 01", brand:"Ferrari", model:"F8 Spider", year:"2021–2022", color:"Rosso Corsa Red", engine:"3.9L Twin-Turbo V8", hp:"710 hp", z60:"2.7s", note:"Convertible. The flagship lot — book ahead for weekends." },
+      { tag:"Lot 02", brand:"Lamborghini", model:"Huracán", year:"2020–2022", color:"Blue", engine:"5.2L V10", hp:"631 hp", z60:"2.9s", note:"Naturally aspirated V10 — one of the last of its kind." },
+      { tag:"Lot 03", brand:"Lamborghini", model:"Huracán EVO Spider", year:"2023", engine:"5.2L V10", hp:"640 hp", z60:"3.0s", note:"Open-top EVO. Rear-wheel steering, sharper everything." },
+      { tag:"Lot 04", brand:"Lamborghini", model:"Urus S", year:"2024", color:"Black, Gloss", engine:"4.0L Twin-Turbo V8", hp:"657 hp", z60:"3.3s", note:"Super-SUV. Seats 4, daily-drivable, still a Lambo." },
+      { tag:"Lot 05", brand:"Lamborghini", model:"Urus S", year:"2024", color:"Black / Red", engine:"4.0L Twin-Turbo V8", hp:"657 hp", z60:"3.3s", note:"Two-tone interior accents." },
+      { tag:"Lot 06", brand:"Lamborghini", model:"Urus S", year:"2023–2024", color:"Matte Black", engine:"4.0L Twin-Turbo V8", hp:"657 hp", z60:"3.3s", note:"Matte wrap, blacked-out trim." },
+      { tag:"Lot 07", brand:"Lamborghini", model:"Urus S", year:"2023–2024", color:"Nardo Grey", engine:"4.0L Twin-Turbo V8", hp:"657 hp", z60:"3.3s", note:"Factory Lamborghini heritage color." },
+      { tag:"Lot 08", brand:"Lamborghini", model:"Urus S", year:"2023–2024", color:"White / Red", engine:"4.0L Twin-Turbo V8", hp:"657 hp", z60:"3.3s", note:"Contrast interior stitching." },
+      { tag:"Lot 09", brand:"Lamborghini", model:"Urus S", year:"2023–2024", color:"White / Red", engine:"4.0L Twin-Turbo V8", hp:"657 hp", z60:"3.3s", note:"Second unit — same spec, often available when Lot 08 is booked." },
+      { tag:"Lot 10", brand:"Mercedes-Benz", model:"Brabus G-Wagon", year:"2024", color:"Dark Grey", engine:"4.0L Biturbo V8 (Brabus-tuned)", hp:"800+ hp", z60:"3.7s", note:"Widebody Brabus kit over the G-Class platform." },
+      { tag:"Lot 11", brand:"Mercedes-Benz", model:"G550", year:"2020", color:"Black / Orange", engine:"4.0L Biturbo V8", hp:"416 hp", z60:"5.6s", note:"Status edition trim. Boxy classic G silhouette." },
+      { tag:"Lot 12", brand:"Mercedes-Benz", model:"G550 “Rocket”", year:"2021–2022", color:"Black / Red", engine:"4.0L Biturbo V8", hp:"416 hp", z60:"5.6s", note:"Custom Rocket-edition styling package." },
+      { tag:"Lot 13", brand:"Mercedes-Benz", model:"AMG G63 Brabus", year:"2021", color:"Black / Red", engine:"4.0L Biturbo V8 (Brabus-tuned)", hp:"800 hp", z60:"3.8s", note:"Status edition. The most aggressive G in the lineup." },
+      { tag:"Lot 14", brand:"Mercedes-Maybach", model:"GLS 600", year:"2024", color:"Silver", engine:"4.0L Biturbo V8 + EQ Boost", hp:"557 hp", z60:"4.9s", note:"Status edition. Full-size Maybach luxury SUV." },
+      { tag:"Lot 15", brand:"Mercedes-Maybach", model:"GLS 600", year:"2021", color:"Silver / Grey", engine:"4.0L Biturbo V8 + EQ Boost", hp:"557 hp", z60:"4.9s", note:"Status edition. Reclining rear captain's chairs." },
+      { tag:"Lot 16", brand:"Mercedes-Maybach", model:"GLS", year:"2022–2023", color:"Matte Black", engine:"4.0L Biturbo V8 + EQ Boost", hp:"483–557 hp", z60:"5.0s", note:"Matte finish, blacked-out Maybach grille." },
+      { tag:"Lot 17", brand:"Mercedes-Maybach", model:"GLS", year:"2022–2023", color:"Black / Gold", engine:"4.0L Biturbo V8 + EQ Boost", hp:"483–557 hp", z60:"5.0s", note:"Gold trim accents — frequently requested for events." },
+      { tag:"Lot 18", brand:"Rolls-Royce", model:"Cullinan", year:"2022–2023", color:"White / Purple", engine:"6.75L Twin-Turbo V12", hp:"563 hp", z60:"4.9s", note:"Rolls-Royce's SUV. Starlight headliner available." },
+      { tag:"Lot 19", brand:"Rolls-Royce", model:"Dawn", year:"2021–2022", color:"White / Red", engine:"6.6L Twin-Turbo V12", hp:"563 hp", z60:"4.9s", note:"Convertible. The drophead grand tourer of the fleet." },
+      // ── Convertibles & everyday rentals (partner fleet — pickups before 5 PM) ──
+      { tag:"Lot 20", brand:"Lamborghini", model:"Huracán EVO Spider", color:"Purple", note:"Convertible · automatic · drivers 28+ · valid U.S. license only · 100 miles/day · full-coverage insurance · major credit card required (no debit) · security deposit · limited availability" },
+      { tag:"Lot 21", brand:"Porsche", model:"Boxster Convertible", year:"2015", color:"White", note:"2 seats · drivers 25+ · 150 miles/day" },
+      { tag:"Lot 22", brand:"Jeep", model:"Wrangler Sahara Premium Convertible", color:"Color based on availability", note:"5 seats · automatic roof · drivers 23+ · unlimited mileage" },
+      { tag:"Lot 23", brand:"Jeep", model:"Wrangler — Lifted & Doorless", color:"Maroon", note:"4 seats · drivers 25+ · unlimited mileage" },
+      { tag:"Lot 24", brand:"Ford", model:"Mustang Convertible", color:"Color based on availability", note:"4 seats · drivers 21+ · unlimited mileage" },
+      { tag:"Lot 25", brand:"Jeep", model:"Grand Cherokee L (SUV)", color:"Color based on availability", note:"6 seats · drivers 21+ · unlimited mileage" },
+      { tag:"Lot 26", brand:"Hyundai", model:"Venue (Mid-size Economy)", color:"Color based on availability", note:"4 doors · 5 seats · drivers 21+ · unlimited mileage" },
+      { tag:"Lot 27", brand:"Chevrolet", model:"Corvette C8 Convertible", color:"Color based on availability", engine:"6.2L mid-engine V8", hp:"495 hp", note:"Hardtop convertible · 2 seats · drivers 28+ · 150 miles/day" },
+      { tag:"Lot 28", brand:"Ford", model:"Mustang GT Convertible", color:"Color based on availability", note:"4 seats · drivers 25+ · 150 miles/day" },
+      { tag:"Lot 29", brand:"Jeep", model:"Wrangler Convertible", color:"Color based on availability", note:"5 seats · drivers 21+ · unlimited mileage" }
+    ].map(i=>({...i, name:`${i.tag} — ${i.brand} ${i.model}${i.color?` (${i.color})`:""}`})),
+    itemsNote:"Tap a car to request a quote. We'll confirm availability for your dates.",
+    steps:["Request — tell us the lot, the dates and the occasion. We confirm availability directly with the fleet.","Confirm — we send you two numbers: the rental total (paid to the fleet partner at pickup, plus refundable security deposit) and our concierge booking fee (paid to GG Elite to confirm).","Drive — you pick up, insured and ready. Full-coverage insurance and the deposit are handled at pickup."],
+    terms:["Exotics & luxury (Lots 1–19): $1,000 refundable security deposit at pickup + full-coverage insurance required","Security deposit and insurance for other lots confirmed with your quote","Taxes and insurance are not included in quotes unless stated","Driver age minimums vary by car (21+ to 28+) — valid license required","Convertibles, Jeeps & everyday rentals (Lots 20–29): pickup and return between 7:30 AM and 5:00 PM","High season & major events — FIFA World Cup Miami, Art Basel, F1, NYE and peak summer are quoted at event-tier pricing, confirmed when you book"],
+    fields:[ {k:"item",l:"Car",t:"select",opts:"items",other:true}, {k:"start",l:"Pickup date",t:"date"},
+      {k:"ptime",l:"Pickup time",t:"select",opts:["7:30 AM","8:00 AM","9:00 AM","10:00 AM","11:00 AM","12:00 PM","1:00 PM","2:00 PM","3:00 PM","4:00 PM","4:30 PM","Flexible"]},
+      {k:"end",l:"Return date",t:"date"}, {k:"age",l:"Driver age",t:"select",opts:["21–22","23–24","25–27","28+"]},
+      {k:"occasion",l:"Occasion",t:"text",ph:"Birthday, photo shoot, just because…",opt:true} ] },
+  { id:"yachts", bg:"img/bg/yachts.jpg", name:"Yacht Rentals & Yacht Party", short:"Yachts", icon:"yacht", area:"Miami · Biscayne Bay",
+    pkgs:["yacht","yachtvip"],
+    blurb:"Daytime or evening charters, 4 or 6 hours — captain included.",
+    items:[
+      { tag:"52 ft", name:"52' Sedan", note:"Up to 13 guests · 2 bottles of champagne on 4 hrs, 4 bottles on 6 hrs" },
+      { tag:"50 ft", name:"Pershing 50'" },
+      { tag:"52 ft", name:"Fairline 52'" },
+      { tag:"64 ft", name:"Pershing 64'" },
+      { tag:"66 ft", name:"Azimut 66'" }
+    ],
+    terms:["Captain included on every charter","Available year-round, day or evening","Rate depends on boat, hours and date — confirmed before you pay","Prices only change for holidays and celebrity events","Always confirm the yacht pickup location before you go — it can change"],
+    fields:[ {k:"item",l:"Yacht",t:"select",opts:"items"}, {k:"date",l:"Date",t:"date"}, {k:"hours",l:"Charter",t:"select",opts:["4 hours — daytime","6 hours — daytime","4 hours — evening","6 hours — evening"]}, {k:"guests",l:"Guests",t:"number"} ] },
+  { id:"hotels", bg:"img/bg/hotels.jpg", name:"Hotels", short:"Luxury Stays", icon:"stay", area:"Worldwide",
+    blurb:"Resorts, city hotels and extended stays through private booking access. Name the property you want.",
+    chips:["Resorts","City hotels","Extended stays"],
+    fields:[ {k:"dest",l:"Destination or hotel",t:"text",ph:"e.g. Faena Miami Beach, or Cancún"}, {k:"start",l:"Check-in",t:"date"}, {k:"end",l:"Check-out",t:"date"}, {k:"guests",l:"Guests",t:"number"}, {k:"rooms",l:"Rooms",t:"number"} ] },
+  { id:"flights", bg:"img/bg/flights.jpg", name:"Flights", icon:"plane", area:"Worldwide",
+    blurb:"Discounted domestic and international airfare on major airlines. Group & family fares too.",
+    chips:["Domestic","International","Group & family fares"],
+    fields:[ {k:"from",l:"Flying from",t:"text",ph:"MIA"}, {k:"to",l:"Flying to",t:"text",ph:"LAS"}, {k:"start",l:"Depart",t:"date"}, {k:"end",l:"Return",t:"date",opt:true}, {k:"guests",l:"Travelers",t:"number"} ] },
+  { id:"cruises", bg:"img/bg/cruises.jpg", name:"Cruises", icon:"ship", area:"Worldwide",
+    blurb:"Interior to suite on the major lines, at discounted rates.",
+    items:[
+      { name:"Royal Caribbean", note:"Caribbean, Bahamas, Mexico, international" },
+      { name:"Carnival", note:"Short getaways & Caribbean from Florida ports" },
+      { name:"Norwegian", note:"Caribbean, Alaska, Europe" },
+      { name:"Disney Cruise Line", note:"Caribbean, Bahamas, Disney's private island" },
+      { name:"Princess", note:"Alaska, Mediterranean, Caribbean" },
+      { name:"Celebrity", note:"Caribbean, Europe, Galápagos" }
+    ],
+    itemsNote:"Other lines on request.",
+    fields:[ {k:"item",l:"Cruise line",t:"select",opts:"items",other:true}, {k:"start",l:"Sail dates",t:"text",ph:"e.g. Mar 14–19"}, {k:"guests",l:"Guests",t:"number"} ] },
+  { id:"sports", bg:"img/bg/sports.jpg", name:"Sports & Events", short:"Game Tickets", icon:"ticket", area:"USA · any state",
+    blurb:"Single seats to groups — regular season, playoffs, majors and bowl games.",
+    items:[
+      { name:"Football", note:"NFL regular season & playoffs" },
+      { name:"Basketball", note:"NBA regular season & playoffs" },
+      { name:"Baseball", note:"MLB regular season & postseason" },
+      { name:"Soccer", note:"MLS regular season & playoffs" },
+      { name:"College Football", note:"Rivalry games & bowl games" },
+      { name:"WWE", note:"Live & premium live events" },
+      { name:"Tennis", note:"Tour events & Grand Slams" },
+      { name:"Auto Racing", note:"NASCAR, IndyCar, race weekends" },
+      { name:"Golf", note:"PGA Tour & majors" },
+      { name:"Rodeo", note:"PRCA & major circuits" }
+    ],
+    itemsNote:"Don't see it? Request it anyway.",
+    fields:[ {k:"item",l:"Sport",t:"select",opts:"items",other:true}, {k:"event",l:"Event or teams",t:"text",ph:"e.g. Heat vs Knicks"}, {k:"date",l:"Date",t:"date"}, {k:"guests",l:"Seats",t:"number"} ] }
+];
+const STEPS = ["Send your request","Get your quote — confirmed before you commit","Approve and we lock it in"];
+const sv = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ICONS = {
+  glass: sv('<path d="M8 3h8l-1 7a3 3 0 0 1-6 0z"/><path d="M12 13v7M8.5 20h7"/>'),
+  stay:  sv('<path d="M4 21V5h10v16M14 9h6v12M7 8h1M10 8h1M7 12h1M10 12h1M7 16h1M10 16h1M17 13h1M17 17h1M2 21h20"/>'),
+  yacht: sv('<path d="M3 16l2 4h14l2-4zM6 16l2-5h7l3 5M10 11V6h3l2 5"/>'),
+  car:   sv('<path d="M5 16l1.5-5h11L19 16M3 16h18v3H3zM7 19v2M17 19v2"/>'),
+  plane: sv('<path d="M2 13l8-2 5-7h2l-2 7 5 1 2-2h1l-1 4 1 4h-1l-2-2-5 1 2 7h-2l-5-7-8-2z"/>'),
+  gem:   sv('<path d="M6 3h12l3 6-9 12L3 9zM3 9h18M9 3l3 18M15 3l-3 18"/>'),
+  ship:  sv('<path d="M3 17l2 4h14l2-4-9-3zM6 15V9h12v6M9 9V5h6v4M12 5V2"/>'),
+  ticket:sv('<path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3zM14 4v16" stroke-dasharray="0"/>'),
+  bus:   sv('<path d="M4 17V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11zM4 11h16M8 4v7M16 4v7M6 17v2M18 17v2"/><circle cx="7.5" cy="14" r=".8"/><circle cx="16.5" cy="14" r=".8"/>'),
+  bell:  sv('<path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 9V7M10 7h4"/>')
+};
+
+/* =========================================================
+   3) HELPERS
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const DOWL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const fromIso = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
+const pretty = s => { const d=fromIso(s); return `${DOW[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}`; };
+// Before 5 AM still counts as last night (clubs run to 3:30 AM)
+const nightDate = () => { const d=new Date(); if(d.getHours()<5) d.setDate(d.getDate()-1); d.setHours(12,0,0,0); return d; };
+const venueById = id => Object.values(VENUES).flat().find(v=>v.id===id);
+const cityOf = id => Object.keys(VENUES).find(c=>VENUES[c].some(v=>v.id===id)) || "miami";
+const eventOn = (vid, ds) => EVENTS.find(e=>e.venue===vid && e.date===ds);
+const closedOn = (vid, ds) => CLOSED.find(c=>c.venue===vid && c.date===ds);
+const isOpen = (v, ds) => !closedOn(v.id, ds) && (v.days.includes(fromIso(ds).getDay()) || !!eventOn(v.id, ds));
+const BOOK_AHEAD_DAYS = 365;   // how far ahead guests can book
+const maxDate = () => { const d=nightDate(); d.setDate(d.getDate()+BOOK_AHEAD_DAYS); return iso(d); };
+const nextOpen = (v, ds) => { const d=fromIso(ds < iso(nightDate()) ? iso(nightDate()) : ds); for(let i=0;i<=BOOK_AHEAD_DAYS;i++){ const x=new Date(d); x.setDate(d.getDate()+i); if(isOpen(v, iso(x))) return iso(x); } return ""; };
+const openDays = v => v.days.length===7 ? "every night" : v.days.map(d=>DOW[d]).join(", ");
+// a calendar input that only accepts nights the venue is open (snaps to the next open night)
+const calInput = (attrs, val) => `<input type="date" ${attrs} min="${iso(nightDate())}" max="${maxDate()}" value="${val||""}">`;
+function guardDate(input, v, onOk){ input.onchange = () => { let d=input.value; if(!d) return; const n=nextOpen(v,d);
+  if(n && n!==d){ toast(`${v.name} runs ${openDays(v)} — moved you to ${pretty(n)}`); d=n; input.value=n; }
+  if(!n){ toast(`${v.name} isn't available that far out`); return; } onOk(d); }; }
+const upcoming = (v, n=8) => { const out=[], d=nightDate(); for(let i=0;i<35&&out.length<n;i++){ const x=new Date(d); x.setDate(d.getDate()+i); if(isOpen(v, iso(x))) out.push(iso(x)); } return out; };
+const byDay = (map, ds) => map ? (map[fromIso(ds).getDay()] ?? map.all ?? "") : "";
+const sessionsFor = (v, ds) => v.sessions ? (v.sessions[fromIso(ds).getDay()] || v.sessions.all) : null;
+const sessLabel = (v, ds, k) => (sessionsFor(v, ds)||[]).find(x=>x.k===k)?.label || "";
+// money(v, gender, date) → { dep: paid online, due: paid at the venue/pickup } per person
+// vFor(v, date) → the venue with that night's special-event overrides applied (time, timeline, price…)
+const vFor = (v, ds) => { const e = ds && eventOn(v.id, ds); if(!e) return v;
+  const o = { ...v, eventName: e.name };
+  ["time","timeline","incl","price","pay"].forEach(k=>{ if(e[k]) o[k]=e[k]; });
+  if(e.where) o.where = { all:e.where }; if(e.clubs) o.clubs = { all:e.clubs };
+  return o; };
+const money = (v, g, ds) => (v=vFor(v, ds), v.price) ? v.price[g==="M"?"M":"F"]
+  : g==="F" ? { dep: feeFor(v.id, ds), due: CATS[v.cat].atVenue||0 } : { dep:0, due:0 };
+const CELEB_NOTE = "Prices only change for holidays and celebrity events.";
+const needsDress = v => v && v.cat==="club" && v.dressCode!==false;
+const vTime = v => (v && v.time) || CATS[v.cat].time;
+const feeFor = (vid, ds) => eventOn(vid, ds)?.fee ?? CONFIG.ladiesFee;
+const sms = (to, body) => `sms:${to}?&body=${encodeURIComponent(body)}`;
+const toast = msg => { const t=document.createElement("div"); t.className="toast"; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),2800); };
+const store = { get:(k,d)=>{ try{return JSON.parse(localStorage.getItem(k))??d}catch{return d} }, set:(k,v)=>{ try{localStorage.setItem(k,JSON.stringify(v))}catch{} } };
+const code = () => Array.from({length:6},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*32)]).join("");
+const BASE = location.origin + location.pathname.replace(/(index\.html|404\.html|checkin\/?)$/,"");
+const params = () => new URLSearchParams((location.hash.split("?")[1]||""));
+const BUDGETS = BUDGETS_ALL;
+const normCode = s => String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8);
+const socialBtns = () => { const s=CONFIG.social||{}; const b=[];
+  if(s.instagram) b.push(`<a class="btn ghost" href="https://instagram.com/${encodeURIComponent(s.instagram.replace(/^@/,""))}" target="_blank" rel="noopener">Follow @${esc(s.instagram.replace(/^@/,""))} on Instagram</a>`);
+  if(s.whatsapp) b.push(`<a class="btn ghost" href="${esc(s.whatsapp)}" target="_blank" rel="noopener">Join our WhatsApp for tonight's lineup</a>`);
+  return b.join(""); };
+const total = v => CONFIG.ladiesFee + (CATS[v.cat].atVenue||0);
+const mono = v => `<div class="mono" style="background:var(--metal)">${esc(v.name[0])}</div>`;
+
+/* =========================================================
+   4) FIREBASE (loads only when configured)
+   ========================================================= */
+let fb = null;
+async function getFb(){
+  if(!CONFIG.firebase) return null;
+  if(fb) return fb;
+  const V="10.12.2", base=`https://www.gstatic.com/firebasejs/${V}`;
+  const [{initializeApp},fs,au] = await Promise.all([
+    import(`${base}/firebase-app.js`), import(`${base}/firebase-firestore.js`), import(`${base}/firebase-auth.js`)
+  ]);
+  const a = initializeApp(CONFIG.firebase);
+  fb = { fs, au, db: fs.getFirestore(a), auth: au.getAuth(a) };
+  return fb;
+}
+function notify(subject, obj){
+  if(!CONFIG.formspree) return;
+  const body = { _subject: subject };
+  Object.entries(obj).forEach(([k,v])=>{ if(v===""||v==null||typeof v==="object" && !Object.keys(v).length) return; body[k] = typeof v==="object" ? Object.entries(v).map(([a,b])=>`${a}: ${b}`).join(" | ") : String(v); });
+  fetch(CONFIG.formspree, { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" }, body: JSON.stringify(body) }).catch(()=>{});
+}
+async function saveEntry(entry){
+  const f = await getFb();
+  if(f){ await f.fs.addDoc(f.fs.collection(f.db,"guestlist"), {...entry, createdAt: f.fs.serverTimestamp()}); }
+  const local = store.get("nl_entries",[]); local.unshift({...entry, createdAt: Date.now()}); store.set("nl_entries", local.slice(0,200));
+  notify(`✅ Check-in: ${entry.name} — ${entry.venueName}, ${pretty(entry.date)}`, {
+    Venue: entry.venueName, Night: pretty(entry.date), Session: sessLabel(venueById(entry.venue), entry.date, entry.session),
+    Name: entry.name, Phone: entry.phone, Gender: entry.gender==="M"?"Male":"Female", Party: entry.partySize, Guests: entry.guests,
+    Occasion: entry.occasion, Package: entry.package, "Group leader": entry.groupLeader?"Yes":"", Instagram: entry.instagram,
+    "Referred by": entry.refBy, Paid: entry.paid?"Yes (Stripe)":"NO PAYMENT — check", "Stripe session": entry.stripeSession,
+    Confirmation: entry.code, "Line for promoter": `${entry.name.toUpperCase()}${entry.partySize>1?` (+${entry.partySize-1})`:""} | ${entry.phone} | ${entry.gender} | ${entry.venueName.toUpperCase()}` });
+}
+
+/* =========================================================
+   5) SCREENS
+   ========================================================= */
+function home(){
+  app.innerHTML = `
+  <section class="brand">
+    <img src="img/badge.webp" alt="GG Elite Concierge">
+    <p>VIP Nightlife · Hosted by ${esc(CONFIG.promoter.name)}</p>
+  </section>
+  <div class="svc">${SERVICES.map(x=>`<a class="${x.id==="nightlife"?"on":""}" href="${x.link||`#/concierge/${x.id}`}">${ICONS[x.icon]}${esc(x.short||x.name)}</a>`).join("")}</div>
+  <section class="hero" style="padding-top:8px">
+    <h1>Choose your <i>city</i></h1>
+    <p class="lead">Day parties, dinner parties and the best clubs. Ladies on the GG Elite list get entry, drinks and a table.</p>
+  </section>
+  <div class="grid">
+    ${CITIES.map(c=>`
+      <a class="city ${c.live?"live":"off"}" ${c.live?`href="#/${c.id}"`:`data-soon="${esc(c.name)}"`}>
+        <span class="tag">${c.live?"Live":"Soon"}</span>
+        <div class="n">${esc(c.name)}</div><div class="s">${esc(c.sub)}</div>
+      </a>`).join("")}
+  </div>
+  ${socialBtns()?`<div style="margin-top:20px">${socialBtns()}</div>`:""}`;
+  app.querySelectorAll("[data-soon]").forEach(el=>el.onclick=()=>toast(`${el.dataset.soon} is coming soon`));
+}
+
+function city(cid){
+  const list = VENUES[cid]; if(!list) return home();
+  const p = params(); const today = nightDate(); const reqD = p.get("d");
+  const far = reqD && reqD > iso(new Date(today.getTime()+6*864e5)) && reqD <= maxDate();
+  const base = far ? fromIso(reqD) : today;
+  const week = Array.from({length:7},(_,i)=>{const d=new Date(base); d.setDate(base.getDate()+i); return iso(d);});
+  const sel = reqD && week.includes(reqD) ? reqD : week[0];
+  const dow = fromIso(sel).getDay();
+  const tonight = list.filter(v=>isOpen(v, sel));
+  setTimeout(()=>{ const c=$("#cityCal"); if(c) c.onchange=()=>{ if(c.value) location.hash=`#/${cid}?d=${c.value}`; }; },0);
+  const evs = EVENTS.filter(e=>e.date===sel && venueById(e.venue) && cityOf(e.venue)===cid);
+  const c = CITIES.find(x=>x.id===cid);
+  const group = (cat,title) => {
+    if(!list.some(v=>v.cat===cat)) return "";
+    const vs = tonight.filter(v=>v.cat===cat);
+    return `<div class="sect"><h3>${title}</h3><span>${CATS[cat].time}</span></div>` +
+      (vs.length ? vs.map(v=>`
+        <a class="venue" href="#/${cid}/v/${v.id}?d=${sel}">${mono(v)}
+          <div class="t"><b>${esc(v.name)}</b><small>${CATS[v.cat].label} · ${v.days.map(d=>DOW[d]).join(" · ")}${v.time?` · ${esc(v.time)}`:""}</small></div>
+          <span class="pill">Ladies $${feeFor(v.id,sel)+(CATS[v.cat].atVenue||0)}</span></a>`).join("")
+        : `<div class="empty">Nothing on ${DOWL[dow]}</div>`);
+  };
+  app.innerHTML = `
+  <section class="hero" style="padding-bottom:6px">
+    <div class="eyebrow">${esc(c.sub)}</div>
+    <h1>${esc(c.name)} <i>${sel===iso(today)?"tonight":`${DOWL[dow]}<br><span style="font-size:.6em">${MON[fromIso(sel).getMonth()]} ${fromIso(sel).getDate()}, ${fromIso(sel).getFullYear()}</span>`}</i></h1>
+  </section>
+  <div class="days">${week.map((d,i)=>{const x=fromIso(d);return `<a class="day ${d===sel?"on":""}" href="#/${cid}?d=${d}">${i===0&&!far?"Tonight":DOW[x.getDay()]}<b>${x.getDate()}</b>${far&&i===0?`<small style="display:block;font-size:10px">${MON[x.getMonth()]}</small>`:""}</a>`}).join("")}</div>
+  <label class="cal"><span>📅 Plan ahead</span>${calInput('id="cityCal"', sel)}</label>
+  ${far?`<p class="fine" style="text-align:left"><a href="#/${cid}" style="color:var(--gold2);font-weight:700">← Back to tonight</a></p>`:""}
+  ${evs.length?`<div class="sect"><h3>Special events</h3><span>${pretty(sel)}</span></div>${evs.map(e=>`<a class="ev" href="${venueById(e.venue).price?`#/pkg/${e.venue}?d=${sel}`:`#/${cid}/v/${e.venue}?d=${sel}`}"><b>${esc(e.name)}</b><small>${esc(venueById(e.venue).name)} · ${CATS[venueById(e.venue).cat].time}${e.note?` · ${esc(e.note)}`:""}</small></a>`).join("")}`:""}
+  ${group("day","☀ Daytime")}
+  ${(()=>{ const ys=tonight.filter(v=>v.cat==="yacht"); if(!ys.length) return "";
+      return `<div class="sect"><h3>Yacht party</h3><span>401 Biscayne Blvd</span></div>`+ys.map(v=>`<a class="venue" href="#/concierge/yachts"><div class="mono" style="background:var(--metal)">Y</div><div class="t"><b>${esc(v.name)}</b><small>${esc(sessionsFor(v,sel)?sessionsFor(v,sel).map(x=>x.label.split(" · ")[0]==="Early"?"Early 6 PM":"9:30 PM").join(" or "):v.time)}</small></div><span class="pill">${v.price.F.dep+v.price.F.due===v.price.M.dep+v.price.M.due?"":"From "}$${Math.min(v.price.F.dep+v.price.F.due, v.price.M.dep+v.price.M.due)}</span></a>`).join(""); })()}
+  ${tonight.filter(v=>v.cat==="bus").length||BUS_EVENTS.filter(b=>b.days.includes(dow)).length?`<div class="sect"><h3>${cid==="miami"?"Party bus":"Club & pool crawls"}</h3><span>21+</span></div>${tonight.filter(v=>v.cat==="bus").map(v0=>{ const v=vFor(v0,sel); const a=v.price.F.dep+v.price.F.due, b=v.price.M.dep+v.price.M.due; return `<a class="venue" href="#/pkg/${v.id}?d=${sel}"><div class="mono" style="background:var(--metal)">B</div><div class="t"><b>${esc(v.eventName||v.name)}</b><small>${esc(v.time)} · ${esc(byDay(v.clubs, sel))}</small></div><span class="pill">${a===b?"":"From "}$${Math.min(a,b)}</span></a>`; }).join("")}${BUS_EVENTS.filter(b=>b.days.includes(dow)).map(b=>`<a class="venue" href="#/concierge/partybus?item=${encodeURIComponent(b.name)}"><div class="mono" style="background:var(--metal)">B</div><div class="t"><b>${esc(b.name)}</b><small>${esc(busWhen(b))}</small></div><span class="pill">Ride</span></a>`).join("")}`:""}
+  ${group("dinner","Dinner parties")}
+  ${group("club","Nightclubs")}
+  ${list.some(v=>["club","dinner","day"].includes(v.cat))?`<p class="fine" style="margin-top:22px">GG Elite ladies list is $${CONFIG.ladiesFee} per person, paid online. Dinner parties are $35 total: $${CONFIG.ladiesFee} online + $${CATS.dinner.atVenue} paid at the restaurant.</p>`:`<p class="fine" style="margin-top:22px">Prices only change for holidays and celebrity events. 21+ with valid ID.</p>`}`;
+}
+
+function venue(cid, vid){
+  const v = venueById(vid); if(!v) return city(cid);
+  const cat = CATS[v.cat], dates = upcoming(v);
+  const p = params(); let sel = p.get("d") && isOpen(v, p.get("d")) && p.get("d")<=maxDate() ? p.get("d") : dates[0];
+  const render = () => {
+    app.innerHTML = `
+    <div class="vhero" style="background:${cat.color};color:${cat.ink}">
+      <div class="cat">${cat.label} · Miami</div>
+      <h1 class="serif">${esc(v.name)}</h1>
+      <div class="meta">${v.days.map(d=>DOWL[d]).join(" · ")}<br>${esc(vTime(v))}</div>
+    </div>
+    ${v.note?`<div class="banner warn" style="margin-top:12px">⏰ <div><b>${esc(v.note)}</b></div></div>`:""}
+    ${needsDress(v)?`<a href="#" class="btn ghost" id="dcJump" style="margin-top:12px">View dress code — required for entry</a>`:""}
+    ${(GALLERY[v.id]||[]).length?`<div class="gal">${GALLERY[v.id].map(src=>`<img src="${esc(src)}" alt="${esc(v.name)}" loading="lazy" onerror="this.remove()">`).join("")}</div>`:""}
+    <label>Choose your night</label>
+    <div class="days">${(dates.includes(sel)?dates:[...dates,sel]).map(d=>{const x=fromIso(d);return `<button class="day ${d===sel?"on":""}" data-d="${d}">${DOW[x.getDay()]}<b>${x.getDate()}</b>${dates.includes(d)?"":`<small style="display:block;font-size:10px">${MON[x.getMonth()]}</small>`}</button>`}).join("")}</div>
+    <label class="cal"><span>📅 Book further out</span>${calInput('id="vCal"', sel)}</label>
+
+    ${eventOn(v.id,sel)?`<a class="ev" style="margin-top:14px"><b>${esc(eventOn(v.id,sel).name)}</b><small>${pretty(sel)}${eventOn(v.id,sel).note?` · ${esc(eventOn(v.id,sel).note)}`:""}</small></a>`:""}
+    <div class="box">
+      <h4><span>Ladies · GG Elite list</span><span class="price">$${feeFor(v.id,sel)+(cat.atVenue||0)}</span></h4>
+      <ul class="perks">${cat.ladies.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+      ${cat.atVenue?`<div class="banner warn" style="margin:0 0 14px">✦ <div><b>$${total(v)} per lady:</b> $${CONFIG.ladiesFee} now to reserve your seat, plus <b>$${cat.atVenue} paid when you arrive at ${esc(v.name)}</b>.</div></div>`:""}
+      <button class="btn rose" id="payBtn">${cat.atVenue?`Pay $${CONFIG.ladiesFee} · ${pretty(sel)}`:`Get on the list — ${pretty(sel)}`}</button>
+      <p class="fine">$${feeFor(v.id,sel)} per lady online. Booking for your girls? Change the quantity at checkout. After paying you'll check in automatically.</p>
+      <div class="banner ok" style="margin-top:10px">♛ <div><b>Group leader deal:</b> bringing ${CONFIG.groupDeal.minParty - 1}+ friends? Set the quantity to your friends only — <b>your entry is free</b>.</div></div>
+    </div>
+
+    <div class="box" id="tblBox">
+      <h4><span>Gentlemen · ${v.cat==="day"?"Bar tab / entry":"Tables & bar tabs"}</span></h4>
+      <ul class="perks">${cat.guys.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+      <p style="font-size:14px;line-height:1.5;margin-bottom:12px">Tell us your budget and group — we'll come back with the best option, then send your deposit link to lock it in.</p>
+      <form id="tf">
+        <div class="row2"><div><label>Guys</label><input name="guys" type="number" min="0" max="50" value="2" required></div>
+        <div><label>Ladies</label><input name="ladies" type="number" min="0" max="50" value="0" required></div></div>
+        <label>Budget</label><select name="budget" required>${BUDGETS.map(b=>`<option>${b}</option>`).join("")}</select>
+        <label>Bottles / preferences (optional)</label><input name="bottles" maxlength="120" placeholder="e.g. 2 Don Julio 1942, birthday">
+        <label>Full name</label><input name="name" required maxlength="60" autocomplete="name">
+        <label>Phone</label><input name="phone" type="tel" required maxlength="20" autocomplete="tel">
+        <div style="height:14px"></div>
+        <button class="btn" id="tsub">Request table quote — ${pretty(sel)}</button>
+        <p class="fine">No payment now. Deposit only after you approve the quote.</p>
+      </form>
+    </div>
+    ${needsDress(v)?dressBlock():""}
+    <p class="fine">Already paid? <a href="#/checkin?venue=${v.id}&d=${sel}" style="color:var(--gold2)">Check in here</a></p>`;
+    app.querySelectorAll("[data-zoom]").forEach(i=>i.onclick=()=>zoomImg(DRESS.img));
+    const dj=$("#dcJump"); if(dj) dj.onclick=e=>{ e.preventDefault(); $("#dress").scrollIntoView({behavior:"smooth"}); };
+    app.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{ sel=b.dataset.d; render(); });
+    guardDate($("#vCal"), v, d=>{ sel=d; render(); });
+    $("#tf").onsubmit = async e => {
+      e.preventDefault(); const fd=new FormData(e.target);
+      const r = { type:"request", promoter:CONFIG.promoter.name, service:"tables", serviceName:`Table — ${v.name}`, venue:v.id, date:sel,
+        name:fd.get("name").trim(), phone:fd.get("phone").trim(), notes:"",
+        details:{ Night:pretty(sel), Guys:fd.get("guys"), Ladies:fd.get("ladies"), Budget:fd.get("budget"), ...(fd.get("bottles").trim()?{Bottles:fd.get("bottles").trim()}:{}) }, status:"new" };
+      $("#tsub").disabled=true; $("#tsub").textContent="Sending…";
+      try{ await saveRequest(r); }catch(err){ console.error(err); $("#tsub").disabled=false; $("#tsub").textContent="Request table quote"; return toast("Couldn't send — try again"); }
+      const summary = `GG Elite table request — ${v.name}, ${pretty(sel)}\n${r.details.Guys} guys / ${r.details.Ladies} ladies · Budget ${r.details.Budget}${r.details.Bottles?`\n${r.details.Bottles}`:""}\n${r.name} · ${r.phone}`;
+      $("#tblBox").innerHTML = `<h4><span>Request received</span></h4><p class="lead" style="font-size:14px">We'll text ${esc(r.phone)} with options for your budget. Once you approve, you'll get a deposit link to lock in the table.</p><pre class="list">${esc(summary)}</pre><a class="btn" style="margin-top:12px" href="${sms(CONFIG.promoter.sms, summary)}">Text it to ${esc(CONFIG.promoter.name)} now</a>`;
+    };
+    $("#payBtn").onclick = () => {
+      if(needsDress(v) && !seen){ return dressModal(v.name, ()=>{ seen=true; $("#payBtn").click(); }); }
+      store.set("nl_pending",{venue:v.id,date:sel});
+      const link = PAY[v.id];
+      if(!link){ toast("Payment link not set yet — continuing to check-in (demo)"); location.hash=`#/checkin?venue=${v.id}&d=${sel}`; return; }
+      const u = new URL(link); u.searchParams.set("client_reference_id", `${v.id}_${sel}`);
+      location.href = u.toString();
+    };
+  };
+  let seen = false;
+  render();
+  if(needsDress(v)) dressModal(v.name, ()=>{ seen=true; });
+}
+
+function checkin(){
+  const p = params(), pend = store.get("nl_pending",{});
+  const sid = p.get("session_id") || "";
+  let vid = p.get("venue") || pend.venue || "vendome";
+  let v = venueById(vid) || VENUES.miami[0];
+  let gender = (p.get("g") || pend.g) === "M" ? "M" : "F";
+  let sess = p.get("s") || pend.s || "";
+  const all = Object.values(VENUES).flat();
+  const startD = vv => nextOpen(vv, p.get("d")||pend.date||iso(nightDate()));
+  app.innerHTML = `
+  <section class="hero" style="padding-bottom:0">
+    <div class="eyebrow">Guest list check-in</div>
+    <h1>You're almost <i>in.</i></h1>
+    <p class="lead">Confirm your details so your name is at the door.</p>
+  </section>
+  ${sid ? `<div class="banner ok">✓ <div><b>Payment received.</b> Finish check-in below to lock your spot.</div></div>`
+        : v.price ? `<div class="banner warn">⚠ <div>The ${esc(v.name)} deposit comes first. <a href="#/concierge/${v.cat==="yacht"?"yachts":"partybus"}" style="color:var(--gold2);font-weight:700">Pay now →</a></div></div>`
+        : `<div class="banner warn">⚠ <div>Ladies: the $${CONFIG.ladiesFee} VIP list payment comes first. <a href="#/miami/v/${v.id}" style="color:var(--gold2);font-weight:700">Pay now →</a></div></div>`}
+  <form id="f" autocomplete="on">
+    <label>Promoter</label>
+    <select name="promoter"><option value="${esc(CONFIG.promoter.name)}" selected>${esc(CONFIG.promoter.name)}</option></select>
+    <label>Venue</label>
+    <select name="venue" id="vSel">${all.map(x=>`<option value="${x.id}" ${x.id===v.id?"selected":""}>${esc(x.name)} — ${CATS[x.cat].label}</option>`).join("")}</select>
+    <label>Night</label>
+    ${calInput('name="date" id="dSel" required', startD(v))}
+    <div id="sessBox"></div>
+    <label>Full name</label>
+    <input name="name" required maxlength="60" placeholder="First & last name" autocomplete="name">
+    <label>Phone</label>
+    <input name="phone" required type="tel" maxlength="20" placeholder="(305) 555-0123" autocomplete="tel">
+    <label>I am</label>
+    <div class="seg" id="g"><button type="button" data-g="F" class="${gender==="F"?"on":""}">Female</button><button type="button" data-g="M" class="${gender==="M"?"on":""}">Male</button></div>
+    <div class="row2">
+      <div><label>Party size</label><input name="party" type="number" min="1" max="20" value="1"></div>
+      <div><label>Occasion</label><select name="occasion"><option value="">None</option><option>Birthday</option><option>Bachelorette</option></select></div>
+    </div>
+    <label>Names of your group (optional)</label>
+    <textarea name="guests" rows="2" maxlength="400" placeholder="One per line"></textarea>
+    <div id="pkgBox"></div>
+    <label>Instagram (optional)</label>
+    <input name="ig" maxlength="40" placeholder="@handle">
+    <label>Referral code (optional)</label>
+    <input name="ref" maxlength="8" placeholder="Friend's code" value="${esc(store.get("nl_ref",""))}" style="text-transform:uppercase">
+    <p id="grpNote" class="fine" style="text-align:left"></p>
+    <div id="dcChk"></div>
+    <label class="chk"><input type="checkbox" name="remind" checked><span>Text me reminders about this booking (msg & data rates may apply; reply STOP to opt out).</span></label>
+    <div style="height:20px"></div>
+    <button class="btn" type="submit" id="sub">Check in</button>
+    <p class="fine">Your info only goes to GG Elite Concierge for the guest list.</p>
+  </form>`;
+  const drawChk = () => { $("#dcChk").innerHTML = needsDress(v) ? `<label class="chk"><input type="checkbox" name="dress" required><span>I've read the <a href="#" id="dcView" style="color:var(--gold2);font-weight:700">${esc(v.name)} dress code</a> and understand I can be turned away (no refund) if I don't follow it.</span></label>` : "";
+    const dv=$("#dcView"); if(dv) dv.onclick=e=>{ e.preventDefault(); dressModal(v.name); }; };
+  const drawPkg = () => { const occ=$('#f select[name="occasion"]').value; const pk=PACKAGES.find(x=>x.for===occ);
+    $("#pkgBox").innerHTML = pk && !v.price ? `<label class="pkg" style="display:block;text-transform:none;letter-spacing:0;color:var(--text);font-weight:500"><input type="checkbox" name="pkg" value="${pk.id}" style="width:20px;height:20px;accent-color:#b8862f;vertical-align:middle;margin-right:8px"><b>Add the ${esc(pk.name)} — $${pk.price}</b><ul class="perks">${pk.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></label>` : ""; };
+  const drawGrp = () => { const n=Number($('#f input[name="party"]').value)||1;
+    $("#grpNote").innerHTML = gender==="F" && !v.price && n>=CONFIG.groupDeal.minParty ? `♛ <b>Group leader deal applies</b> — you pay for ${n-1}, your entry is free.` : ""; };
+  $('#f select[name="occasion"]').onchange = drawPkg;
+  $('#f input[name="party"]').oninput = drawGrp;
+  const drawSess = () => { const ss = sessionsFor(v, $("#dSel").value);
+    $("#sessBox").innerHTML = ss && ss.length>1 ? `<label>Session</label><select name="sess">${ss.map(x=>`<option value="${x.k}" ${x.k===sess?"selected":""}>${esc(x.label)}</option>`).join("")}</select>` : ""; };
+  guardDate($("#dSel"), v, ()=>drawSess()); drawSess();
+  drawChk();
+  $("#vSel").onchange = e => { v = venueById(e.target.value); $("#dSel").value = startD(v); guardDate($("#dSel"), v, ()=>drawSess()); drawSess(); drawChk(); drawPkg(); drawGrp(); };
+  $("#g").onclick = e => { const b=e.target.closest("[data-g]"); if(!b) return; gender=b.dataset.g; $("#g").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); drawGrp(); };
+  $("#f").onsubmit = async e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const entry = {
+      promoter: CONFIG.promoter.name, city: cityOf(v.id), venue: v.id, venueName: v.name,
+      date: f.get("date"), name: f.get("name").trim(), phone: f.get("phone").trim(), gender,
+      partySize: Math.max(1, Math.min(20, Number(f.get("party"))||1)),
+      guests: (f.get("guests")||"").trim(), instagram: (f.get("ig")||"").trim(),
+      occasion: f.get("occasion")||"", package: f.get("pkg")||"", refBy: normCode(f.get("ref")), smsOptIn: !!f.get("remind"),
+      session: (f.get("sess") || (sessionsFor(v, f.get("date"))||[{}])[0].k || ""),
+      groupLeader: gender==="F" && !v.price && (Number(f.get("party"))||1) >= CONFIG.groupDeal.minParty,
+      dressCodeAgreed: needsDress(v) ? !!f.get("dress") : null, stripeSession: sid, paid: !!sid, code: code()
+    };
+    $("#sub").disabled = true; $("#sub").textContent = "Saving…";
+    try { await saveEntry(entry); }
+    catch(err){ console.error(err); $("#sub").disabled=false; $("#sub").textContent="Check in"; toast("Couldn't save — check your connection and try again"); return; }
+    store.set("nl_last", entry); store.set("nl_pending", {}); store.set("nl_ref", "");
+    location.hash = "#/done";
+  };
+}
+
+function done(){
+  const e = store.get("nl_last", null); if(!e) return home();
+  const line = `${e.name.toUpperCase()}${e.partySize>1?` (+${e.partySize-1})`:""} | ${e.phone} | ${e.gender} | ${e.venueName.toUpperCase()}`;
+  app.innerHTML = `
+  <div class="ticket">
+    <img class="crown" src="img/badge.webp" alt="">
+    <div class="eyebrow">GG Elite · You're on the list</div>
+    <div class="big">${esc(e.venueName)}</div>
+    <div class="row2">
+      <div><div class="k">Night</div><div class="v">${pretty(e.date)}</div></div>
+      <div><div class="k">Time</div><div class="v">${esc(sessLabel(venueById(e.venue), e.date, e.session) || vTime(vFor(venueById(e.venue), e.date)))}</div></div>
+      <div><div class="k">Name</div><div class="v">${esc(e.name)}</div></div>
+      <div><div class="k">Party</div><div class="v">${e.partySize} ${e.gender==="F"?"lad"+(e.partySize>1?"ies":"y"):"guest"+(e.partySize>1?"s":"")}</div></div>
+    </div>
+    <div class="k">Promoter</div><div class="v">${esc(e.promoter)}</div>
+    <div class="k">Confirmation</div><div class="code">${e.code}</div>
+  </div>
+  <a class="btn rose" style="margin-top:16px" href="${sms(CONFIG.promoter.sms, `Checked in ✅ ${line}\n${pretty(e.date)} · Conf ${e.code}${e.occasion?`\nOccasion: ${e.occasion}`:""}`)}">Text my confirmation</a>
+  <a class="btn ghost" href="#/miami">Back to Miami</a>
+  ${(()=>{ const vv=vFor(venueById(e.venue), e.date), m=money(vv, e.gender, e.date); const wh=byDay(vv.where, e.date);
+      return (m.due?`<div class="banner warn">✦ <div>Bring <b>$${m.due * e.partySize}</b> ($${m.due} per ${vv.price?"person":"lady"}) to pay ${esc(vv.dueWhere||`when you arrive at ${vv.name}`)}.</div></div>`:"")
+        + (wh?`<div class="banner ok">📍 <div><b>Check-in:</b> ${esc(wh)}${vv.clubs?`<br><b>Club:</b> ${esc(byDay(vv.clubs, e.date))}`:""}<br>Confirm the pickup location before you head out — it can change. <a href="${sms(CONFIG.promoter.sms, `Hi ${CONFIG.promoter.name}, confirming pickup for ${e.venueName} on ${pretty(e.date)} (Conf ${e.code}).`)}" style="font-weight:700;color:var(--gold2)">Text to confirm →</a></div></div>`:""); })()}
+  ${(()=>{ const pk=PACKAGES.find(x=>x.id===e.package); if(!pk) return "";
+      const link=PAY[pk.id]; let href="#"; if(link){ const u=new URL(link); u.searchParams.set("client_reference_id",`${pk.id}_${e.code}`); href=u.toString(); }
+      if(e.packagePaid) return `<div class="banner ok">✓ <div><b>${esc(pk.name)} paid.</b> Your ${esc(pk.for.toLowerCase())} setup is locked in.</div></div>`;
+      return `<div class="pkg"><b>${esc(pk.name)} — $${pk.price}</b><p style="font-size:13.5px;margin-top:4px">Pay now to lock in your ${esc(pk.for.toLowerCase())} setup.</p><a class="btn" data-pkgpay="${pk.id}" style="margin-top:10px" ${link?`href="${href}"`:`href="${sms(CONFIG.promoter.sms,`Hi ${CONFIG.promoter.name}, I added the ${pk.name} for ${e.venueName} on ${pretty(e.date)} (Conf ${e.code}). How do I pay?`)}"`}>${link?`Pay $${pk.price}`:"Text to pay for package"}</a></div>`; })()}
+  ${venueById(e.venue).note?`<div class="banner warn">⏰ <div><b>${esc(venueById(e.venue).note)}</b></div></div>`:""}
+  ${e.groupLeader?`<div class="banner ok">♛ <div><b>Group leader:</b> your entry is on us tonight.</div></div>`:""}
+  <div class="box">
+    <h4><span>Your referral code</span><span class="code" style="font-size:18px">${e.code}</span></h4>
+    <p style="font-size:14px;line-height:1.5">Share it — when ${CONFIG.referral.need} friends check in with your code, you get <b>${esc(CONFIG.referral.reward)}</b>.</p>
+    <div class="share">
+      <a class="btn ghost" href="sms:?&body=${encodeURIComponent(`Come out with me 🥂 Get on the GG Elite VIP list: ${BASE}?ref=${e.code} (code ${e.code})`)}">Text friends</a>
+      <button class="btn ghost" id="shareBtn">Share link</button>
+    </div>
+  </div>
+  ${socialBtns()}
+  <p class="fine">Screenshot this. Give your name at the door and say you're with ${esc(CONFIG.promoter.name)} — GG Elite.</p>`;
+  const pp=$("[data-pkgpay]"); if(pp) pp.onclick=()=>store.set("nl_pkgpay",{ code:e.code, pkg:pp.dataset.pkgpay });
+  $("#shareBtn").onclick = async () => { const url=`${BASE}?ref=${e.code}`, text=`Get on the GG Elite VIP list with my code ${e.code}`;
+    try{ if(navigator.share){ await navigator.share({title:"GG Elite Concierge",text,url}); } else { await navigator.clipboard.writeText(`${text}: ${url}`); toast("Link copied"); } }catch{ toast(url); } };
+}
+
+function concierge(){
+  app.innerHTML = `
+  <section class="hero" style="padding-bottom:10px">
+    <div class="eyebrow">GG Elite Concierge</div>
+    <h1>Exclusive <i>access</i></h1>
+    <p class="lead">VIP travel, exotic cars, yachts, tickets and nightlife — request it, get a quote, approve. Nothing is charged until you confirm.</p>
+  </section>
+  <div class="svcgrid">${SERVICES.map(x=>`
+    <a class="scard" href="${x.link||`#/concierge/${x.id}`}" style="${x.bg?`background:linear-gradient(90deg,#fff 55%,rgba(255,255,255,.75)),url(${x.bg}) right/cover`:""}"><div class="sicon">${ICONS[x.icon]}</div>
+      <div style="flex:1;min-width:0"><span class="area">${esc(x.area)}</span><b>${esc(x.name)}</b><small>${esc(x.blurb)}</small></div></a>`).join("")}
+  </div>
+  <div class="box"><h4><span>How it works</span></h4><ol class="steps">${STEPS.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div>
+  <p class="fine">GG Elite Concierge is an independent booking service, not affiliated with any brand, venue, league or team listed. Quotes are confirmed before you pay. Package prices only change for holidays and celebrity events.</p>`;
+}
+
+function pkgCard(v){
+  const dates = upcoming(v, 10), sameP = v.price.F.dep===v.price.M.dep && v.price.F.due===v.price.M.due;
+  const line = (lbl, m) => `<div class="feat-row" style="margin-top:6px"><span style="font-weight:700">${lbl}</span><b style="font-size:24px">$${m.dep+m.due}</b></div><small style="color:var(--mute);font-size:12.5px">$${m.dep} deposit online · $${m.due} ${esc(v.dueWhere)}</small>`;
+  const dayRows = (map) => { const ks=Object.keys(map); if(ks.length===1 && ks[0]==="all") return `<div class="where" style="margin:6px 0 0">${esc(map.all)}</div>`;
+    return `<div class="items" style="margin-top:6px">${[5,6,0,1,2,3,4].filter(d=>v.days.includes(d)).map(d=>`<div class="lb" style="padding:7px 0"><span><b>${DOWL[d]}</b></span><span style="text-align:right;font-size:13px">${esc(map[d] ?? map.all)}</span></div>`).join("")}</div>`; };
+  return `<div class="feat" id="pk-${v.id}">
+    <div class="feat-h" style="${v.cat==="bus"?"background:linear-gradient(150deg,#2a0d12,#8a1220 55%,#d4202f)":""}"><div class="k">${v.cat==="bus"?"GG Elite · 21+ party bus":"GG Elite presents"}</div><h3>${esc(v.name)}</h3><p>${v.days.length===7?"Every night":v.days.length?v.days.map(d=>DOWL[d]).join(" · "):"Special event"} · ${esc(v.time)}</p></div>
+    ${(()=>{ const today=iso(nightDate()); const evs=EVENTS.filter(e=>e.venue===v.id && e.date>=today).sort((a,b)=>a.date<b.date?-1:1); if(!evs.length) return "";
+      return evs.map(e=>{ const x=vFor(v,e.date); const pr=x.price; const same=pr.F.dep+pr.F.due===pr.M.dep+pr.M.due;
+        return `<div class="ev" style="margin:12px 14px 0;border-radius:14px"><b>★ ${esc(e.name)}</b><small>${pretty(e.date)} · ${same?`$${pr.F.dep+pr.F.due} per person`:`Ladies $${pr.F.dep+pr.F.due} · Guys $${pr.M.dep+pr.M.due}`}</small>
+          ${x.timeline?`<div style="font-size:12.5px;margin-top:6px;line-height:1.5">${x.timeline.map(t=>esc(t)).join("<br>")}</div>`:""}
+          ${e.where?`<div style="font-size:12.5px;margin-top:4px"><b>Check-in:</b> ${esc(e.where)}</div>`:""}</div>`; }).join(""); })()}
+    <div class="feat-b">
+      ${sameP ? line("Per person", v.price.F) : line("Ladies", v.price.F) + line("Gentlemen", v.price.M)}
+      <ul class="perks" style="margin:14px 0 0">${v.incl.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+      ${v.excl?`<div style="margin:8px 0 0;font-size:14px;color:var(--mute);line-height:1.6">${v.excl.map(x=>`<div>✕ Not included: ${esc(x)}</div>`).join("")}</div>`:""}
+      ${v.timeline?`<label style="margin-top:14px">Party times</label><ol class="terms" style="list-style:none">${v.timeline.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`:""}
+      ${v.sessions?`<label style="margin-top:14px">Party times</label><ol class="terms" style="list-style:none">${v.days.map(d=>`<li><b>${DOWL[d]}:</b> ${(v.sessions[d]||v.sessions.all).map(x=>esc(x.label)).join(" &nbsp;|&nbsp; ")}</li>`).join("")}</ol>`:""}
+      ${v.clubs?`<label style="margin-top:14px">Nightclub schedule</label>${dayRows(v.clubs)}`:""}
+      <label style="margin-top:14px">Check-in location</label>${dayRows(v.where)}
+      <div class="warn">${[...(v.notes||[]),CELEB_NOTE,"Please confirm your check-in location before you head out — it can change.",v.cat==="bus"?"21+ — valid ID required to board.":"Space is limited."].map(n=>`<div>✦ ${esc(n)}</div>`).join("")}</div>
+      <label style="margin-top:4px">Night</label>
+      ${calInput(`data-pkdate="${v.id}"`, dates[0])}
+      <p class="fine" style="text-align:left;margin-top:6px">Runs ${esc(openDays(v)||"special dates only")} · book up to a year ahead</p>
+      <div data-pksess="${v.id}"></div>
+      <div style="height:12px"></div>
+      ${sameP ? `<button class="btn" data-pkpay="${v.id}" data-g="F">Reserve — $${v.price.F.dep} deposit</button>`
+              : `<div class="share" style="margin-top:0"><button class="btn" data-pkpay="${v.id}" data-g="F">Ladies · $${v.price.F.dep} deposit</button><button class="btn" data-pkpay="${v.id}" data-g="M">Guys · $${v.price.M.dep} deposit</button></div>`}
+      <p class="fine" style="margin-bottom:10px">Paying for your group? Change the quantity at checkout. You'll check in right after.</p>
+      <a class="btn ghost" href="${sms(CONFIG.promoter.sms, `Hi ${CONFIG.promoter.name}, confirming the ${v.name} — where's check-in this week?`)}">Text to confirm pickup location</a>
+    </div></div>`;
+}
+function bindPkgs(){
+  const drawSess = id => { const v=venueById(id), box=app.querySelector(`[data-pksess="${id}"]`); if(!box) return;
+    const ds=app.querySelector(`[data-pkdate="${id}"]`).value, ss=sessionsFor(v, ds);
+    box.innerHTML = ss && ss.length>1 ? `<label>Session</label><select data-pksel="${id}">${ss.map(x=>`<option value="${x.k}">${esc(x.label)}</option>`).join("")}</select>` : ""; };
+  const drawBtns = id => { const v=venueById(id), d=app.querySelector(`[data-pkdate="${id}"]`).value, x=vFor(v,d);
+    app.querySelectorAll(`[data-pkpay="${id}"]`).forEach(b=>{ const m=x.price[b.dataset.g]; b.textContent = b.dataset.g==="M" && b.parentElement.classList.contains("share") ? `Guys · $${m.dep} deposit` : b.parentElement.classList.contains("share") ? `Ladies · $${m.dep} deposit` : `Reserve — $${m.dep} deposit`; }); };
+  app.querySelectorAll("[data-pkdate]").forEach(sel=>{ const id=sel.dataset.pkdate; drawSess(id); drawBtns(id); guardDate(sel, venueById(id), ()=>{ drawSess(id); drawBtns(id); }); });
+  app.querySelectorAll("[data-pkpay]").forEach(b=>b.onclick=()=>{
+    const id=b.dataset.pkpay, g=b.dataset.g, v=venueById(id);
+    const d=app.querySelector(`[data-pkdate="${id}"]`).value;
+    const sEl=app.querySelector(`[data-pksel="${id}"]`); const sess = sEl ? sEl.value : (sessionsFor(v,d)||[{}])[0].k || "";
+    store.set("nl_pending",{venue:id,date:d,g,s:sess});
+    const link=PAY[vFor(v,d).pay[g]];
+    const back=`#/checkin?venue=${id}&d=${d}&g=${g}${sess?`&s=${sess}`:""}`;
+    if(!link){ toast("Payment link not set yet — continuing to check-in (demo)"); location.hash=back; return; }
+    const u=new URL(link); u.searchParams.set("client_reference_id",`${id}_${g}_${d}`); location.href=u.toString();
+  });
+}
+
+function featCard(f){
+  const maps = "https://maps.google.com/?q="+encodeURIComponent(f.where);
+  return `<div class="feat">
+    <div class="feat-h"><div class="k">GG Elite presents</div><h3>${esc(f.title)}</h3><p>${esc(f.sub)} · ${esc(f.time)}</p></div>
+    <div class="feat-b">
+      <div class="feat-row"><b>${esc(f.price)}</b></div>
+      <small style="color:var(--mute);font-size:12.5px">${esc(f.priceNote)}</small>
+      <ul class="perks" style="margin:14px 0 0">${f.perks.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
+      <div class="where"><b>Pickup:</b> ${esc(f.where)} · <a href="${maps}" target="_blank" rel="noopener" style="color:var(--gold2);font-weight:700">Map</a></div>
+      <div class="warn">${f.notes.map(n=>`<div>✦ ${esc(n)}</div>`).join("")}</div>
+      <label style="margin-top:4px">Night</label>
+      <select id="ycDate">${upcoming(venueById("yacht"),8).map(d=>`<option value="${d}">${pretty(d)}</option>`).join("")}</select>
+      <div style="height:12px"></div>
+      <button class="btn" id="ycPay">Reserve — $${f.deposit} deposit</button>
+      <p class="fine" style="margin-bottom:10px">Paying for your group? Change the quantity at checkout. You'll check in right after.</p>
+      <a class="btn ghost" href="${sms(CONFIG.promoter.sms, `Hi ${CONFIG.promoter.name}, confirming the Hip Hop Yacht Party — what's the pickup location this week?`)}">Text to confirm pickup location</a>
+    </div></div>`;
+}
+
+function pkgPage(id){
+  const v = venueById(id); if(!v || !v.price) return home();
+  const cid = cityOf(id);
+  if(!upcoming(v,1).length){ app.innerHTML = `<section class="hero"><div class="eyebrow">${esc(CITIES.find(c=>c.id===cid).name)}</div><h1>${esc(v.name)}</h1><p class="lead">Not in season right now — check back soon or text ${esc(CONFIG.promoter.name)} to get on the list for opening weekend.</p></section><a class="btn" href="${sms(CONFIG.promoter.sms, `Hi ${CONFIG.promoter.name}, let me know when the ${v.name} is back in season.`)}">Text me when it's back</a><a class="btn ghost" href="#/${cid}">Back to ${esc(CITIES.find(c=>c.id===cid).name)}</a>`; return; }
+  app.innerHTML = `<div style="height:8px"></div>${pkgCard(v)}<a class="btn ghost" style="margin-top:14px" href="#/${cid}">Back to ${esc(CITIES.find(c=>c.id===cid).name)}</a>`;
+  const d = params().get("d"); const sel = app.querySelector(`[data-pkdate="${id}"]`);
+  if(d && sel){ const n=nextOpen(v,d); if(n) sel.value = n; }
+  bindPkgs();
+}
+
+function service(id){
+  const x = SERVICES.find(s=>s.id===id); if(!x) return concierge();
+  if(x.link){ location.hash = x.link; return; }
+  let picked = params().get("item") || "";
+  const optsFor = f => f.opts==="items" ? x.items.map(i=>i.name).concat(f.other?["Other"]:[]) : f.opts;
+  const field = f => {
+    const req = f.opt ? "" : "required";
+    if(f.t==="select") return `<label>${esc(f.l)}</label><select name="${f.k}" ${req}>${optsFor(f).map(o=>`<option ${o===picked?"selected":""}>${esc(o)}</option>`).join("")}</select>`;
+    if(f.t==="number") return `<label>${esc(f.l)}</label><input name="${f.k}" type="number" min="1" max="500" value="${f.k==="rooms"?1:2}" ${req}>`;
+    return `<label>${esc(f.l)}${f.opt?" (optional)":""}</label><input name="${f.k}" type="${f.t==="date"?"date":"text"}" ${f.t==="date"?`min="${iso(new Date())}"`:""} maxlength="120" placeholder="${esc(f.ph||"")}" ${req}>`;
+  };
+  function itemCard(i){
+    const name = i.model || i.name;
+    const ph = x.photos && i.tag ? `<img class="iph" loading="lazy" src="${x.photos}${i.tag.toLowerCase().replace(/\s/g,"")}.jpg" alt="${esc(i.model||i.name)}" onerror="this.remove()">` : "";
+    return `<button type="button" class="item ${ph?"wp":""} ${i.name===picked?"on":""}" data-item="${esc(i.name)}">${ph}${i.tag?`<span class="tg">${esc(i.tag)}</span>`:""}
+      <div style="flex:1;min-width:0">${i.year?`<span class="yr">${esc(i.year)}</span>`:""}<b>${esc(name)}</b>
+        ${i.color?`<small>${esc(i.color)}</small>`:""}
+        ${i.engine?`<div class="spec"><span>Engine</span><span>Output</span><span>0–60</span><em>${esc(i.engine)}</em><em>${esc(i.hp)}</em><em>${esc(i.z60)}</em></div>`:""}
+        ${i.note?`<small style="display:block;margin-top:6px">${esc(i.note)}</small>`:""}</div></button>`;
+  }
+  app.innerHTML = `
+  <div class="vhero" style="background:${x.bg?`linear-gradient(160deg,rgba(14,42,85,.82) 0%,rgba(20,86,184,.55) 55%,rgba(10,26,58,.35) 100%),url(${x.bg}) center/cover`:`linear-gradient(150deg,#5cb3ff 0%,#1f7ae0 50%,#1456b8 100%)`};color:#fff;${x.bg?"min-height:200px":""}">
+    <div class="cat">${esc(x.area)}</div>
+    <h1 class="serif" style="font-size:36px">${esc(x.name)}</h1>
+    <div class="meta">${esc(x.blurb)}</div>
+  </div>
+  ${x.featured?featCard(x.featured):""}
+  ${x.pkgs?x.pkgs.map(id=>venueById(id)).filter(v=>upcoming(v,1).length).map(pkgCard).join(""):""}
+  ${x.pkgs&&x.id==="partybus"?`<label style="margin-top:22px">More rides & private rentals</label>`:""}
+  ${x.items?`<label>${x.id==="cars"?"The fleet":x.id==="yachts"?"Private yacht charters":x.id==="cruises"?"Cruise lines":x.id==="bundles"?"Pick a bundle":x.id==="partybus"?"Rides & rentals":"Pick a sport"}</label>
+    ${x.groupBy?`<div class="chips" style="margin-bottom:4px">${[...new Set(x.items.map(i=>i[x.groupBy]))].sort().map(b=>`<a href="#" data-jump="${esc(b)}" style="padding:8px 12px;border-radius:99px;border:1px solid var(--gold3);background:#fff;font-size:13px;font-weight:600;color:var(--gold2)">${esc(b)}</a>`).join("")}</div>`:""}
+    ${(x.groupBy
+        ? [...new Set(x.items.map(i=>i[x.groupBy]))].sort().map(b=>{ const g=x.items.filter(i=>i[x.groupBy]===b);
+            return `<div class="brandh" id="g-${esc(b).replace(/\W/g,"")}">${esc(b)} <small>${g.length} ${g.length>1?"lots":"lot"}</small></div><div class="items">${g.map(itemCard).join("")}</div>`; }).join("")
+        : `<div class="items">${x.items.map(itemCard).join("")}</div>`)}
+    ${x.itemsNote?`<p class="fine">${esc(x.itemsNote)}</p>`:""}`:""}
+  ${x.chips?`<label>What we book</label><div class="chips">${x.chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div>`:""}
+  ${x.terms?`<div class="box"><h4><span>Good to know</span></h4><ul class="terms">${x.terms.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}
+  <div class="box" id="reqBox">
+    <h4><span>Request a quote</span></h4>
+    <ol class="steps" style="margin-bottom:6px">${(x.steps||STEPS).map(t=>`<li>${esc(t)}</li>`).join("")}</ol>
+    <form id="rf">
+      ${x.fields.map(field).join("")}
+      <label>Full name</label><input name="name" required maxlength="60" autocomplete="name">
+      <label>Phone</label><input name="phone" type="tel" required maxlength="20" autocomplete="tel">
+      <label>Notes (optional)</label><textarea name="notes" rows="2" maxlength="500"></textarea>
+      <div style="height:16px"></div>
+      <button class="btn" id="rsub">Request quote</button>
+      <p class="fine">No payment now. We'll reach out to confirm and quote.</p>
+    </form>
+  </div>`;
+  bindPkgs();
+  app.querySelectorAll("[data-jump]").forEach(a=>a.onclick=e=>{ e.preventDefault(); document.getElementById("g-"+a.dataset.jump.replace(/\W/g,""))?.scrollIntoView({behavior:"smooth",block:"start"}); });
+  app.querySelectorAll("[data-item]").forEach(b=>b.onclick=()=>{
+    picked=b.dataset.item; app.querySelectorAll("[data-item]").forEach(z=>z.classList.toggle("on",z===b));
+    const sel=$('#rf select[name="item"]'); if(sel) sel.value=picked;
+    $("#reqBox").scrollIntoView({behavior:"smooth"});
+  });
+  $("#rf").onsubmit = async e => {
+    e.preventDefault();
+    const fd = new FormData(e.target), details = {};
+    x.fields.forEach(f=>{ const v=(fd.get(f.k)||"").toString().trim(); if(v) details[f.l]=v; });
+    const r = { type:"request", promoter:CONFIG.promoter.name, service:x.id, serviceName:x.name,
+      name:fd.get("name").trim(), phone:fd.get("phone").trim(), notes:(fd.get("notes")||"").trim(), details, status:"new" };
+    $("#rsub").disabled=true; $("#rsub").textContent="Sending…";
+    try{ await saveRequest(r); }catch(err){ console.error(err); $("#rsub").disabled=false; $("#rsub").textContent="Request quote"; return toast("Couldn't send — try again"); }
+    const summary = `GG Elite request — ${x.name}\n${Object.entries(details).map(([k,v])=>`${k}: ${v}`).join("\n")}\nName: ${r.name} · ${r.phone}${r.notes?`\nNotes: ${r.notes}`:""}`;
+    $("#reqBox").innerHTML = `<div style="text-align:center;padding:6px 0"><img src="img/badge.webp" alt="" style="width:84px;border-radius:50%"><h2 style="margin:10px 0 6px">Request received</h2>
+      <p class="lead" style="font-size:14px">We'll reach out to ${esc(r.phone)} with your quote. Want it faster? Text us now.</p></div>
+      <pre class="list">${esc(summary)}</pre>
+      <a class="btn" style="margin-top:12px" href="${sms(CONFIG.promoter.sms, summary)}">Text my request</a>
+      <a class="btn ghost" href="#/concierge">Back to Concierge</a>`;
+  };
+}
+
+async function saveRequest(r){
+  const f = await getFb();
+  if(f){ await f.fs.addDoc(f.fs.collection(f.db,"requests"), {...r, createdAt: f.fs.serverTimestamp()}); }
+  const local = store.get("nl_requests",[]); local.unshift({...r, createdAt: Date.now()}); store.set("nl_requests", local.slice(0,100));
+  notify(`📩 ${r.serviceName}: ${r.name}`, { Request: r.serviceName, Name: r.name, Phone: r.phone, Details: r.details, Notes: r.notes });
+}
+
+/* ===== 4-digit passcode (second lock on the dashboard) ===== */
+const PIN_TTL = 30*60*1000;   // stays unlocked 30 min
+const hashPin = async pin => { const b=await crypto.subtle.digest("SHA-256", new TextEncoder().encode("gg-elite|"+pin)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""); };
+const pinUnlocked = () => { try{ return Date.now() - Number(sessionStorage.getItem("nl_unlocked")||0) < PIN_TTL; }catch{ return false; } };
+const setUnlocked = on => { try{ on ? sessionStorage.setItem("nl_unlocked", String(Date.now())) : sessionStorage.removeItem("nl_unlocked"); }catch{} };
+async function getPinHash(f){ if(f){ const d=await f.fs.getDoc(f.fs.doc(f.db,"settings","admin")); return d.exists()? d.data().pinHash||null : null; } return store.get("nl_pinhash", null); }
+async function savePinHash(f, h){ if(f){ await f.fs.setDoc(f.fs.doc(f.db,"settings","admin"), { pinHash:h }, { merge:true }); } else store.set("nl_pinhash", h); }
+async function pinGate(f, onOk, onReset){
+  if(pinUnlocked()) return onOk();
+  let saved; try{ saved = await getPinHash(f); }catch(e){ console.error(e); saved = null; }
+  let mode = saved ? "enter" : "create", first = "", cur = "";
+  const draw = (msg) => {
+    const lockUntil = Number(store.get("nl_pinlock",0));
+    const locked = Date.now() < lockUntil;
+    app.innerHTML = `<section class="hero" style="padding-bottom:0;text-align:center"><img src="img/badge.webp" alt="" style="width:84px;border-radius:50%"><h1 style="font-size:28px;margin-top:12px">${mode==="enter"?"Enter passcode":mode==="create"?"Create a passcode":"Confirm passcode"}</h1></section>
+      <div class="pin"><p>${locked?`Too many tries. Try again in ${Math.ceil((lockUntil-Date.now())/60000)} min.`:esc(msg|| (mode==="create"?"Pick 4 digits to lock your dashboard.":mode==="confirm"?"Enter the same 4 digits again.":"Your 4-digit dashboard passcode."))}</p>
+        <div class="dots" id="dots">${[0,1,2,3].map(i=>`<i class="${i<cur.length?"on":""}"></i>`).join("")}</div>
+        <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-n="${n}" ${locked?"disabled":""}>${n}</button>`).join("")}
+          <button class="ghost" id="pinReset">${mode==="enter"?"Forgot?":""}</button><button data-n="0" ${locked?"disabled":""}>0</button><button class="ghost" id="pinDel">Delete</button></div></div>`;
+    app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>press(b.dataset.n));
+    $("#pinDel").onclick=()=>{ cur=cur.slice(0,-1); draw(); };
+    $("#pinReset").onclick=()=>{ if(mode==="enter") onReset(); };
+  };
+  const fail = (msg) => { cur=""; draw(msg); const d=$("#dots"); d.classList.add("shake"); setTimeout(()=>d.classList.remove("shake"),400); };
+  const press = async n => {
+    if(cur.length>=4) return; cur+=n; draw(); if(cur.length<4) return;
+    if(mode==="create"){ first=cur; cur=""; mode="confirm"; return draw(); }
+    if(mode==="confirm"){ if(cur!==first){ mode="create"; first=""; return fail("Didn't match — start again."); }
+      try{ await savePinHash(f, await hashPin(cur)); }catch(e){ console.error(e); return fail("Couldn't save — check your connection."); }
+      setUnlocked(true); store.set("nl_pintries",0); return onOk(); }
+    if(await hashPin(cur) === saved){ setUnlocked(true); store.set("nl_pintries",0); return onOk(); }
+    const tries = Number(store.get("nl_pintries",0))+1; store.set("nl_pintries", tries);
+    if(tries>=5){ store.set("nl_pinlock", Date.now()+5*60*1000); store.set("nl_pintries",0); }
+    fail(tries>=5 ? "" : `Wrong passcode — ${5-tries} ${5-tries===1?"try":"tries"} left.`);
+  };
+  draw();
+}
+
+function setAdmin(on){ store.set("nl_admin", !!on); const t=$("#adminTab"); if(t) t.hidden=!on; }
+async function admin(){
+  const f = await getFb().catch(()=>null);
+  const today = iso(nightDate());
+  const shell = (body, user="") => {
+    app.innerHTML = `<section class="hero" style="padding-bottom:4px"><div class="eyebrow">GG Elite · Promoter dashboard ${user?`· ${esc(user)}`:""}</div><h1>My <i>list</i></h1></section>${body}
+      <button class="btn ghost" id="lockAdmin" style="margin-top:28px">Lock dashboard</button>
+      ${user?`<button class="btn ghost" id="soAdmin">Sign out of dashboard</button>`:""}`;
+    $("#lockAdmin").onclick=()=>{ setUnlocked(false); location.hash="#/"; };
+    const so=$("#soAdmin"); if(so) so.onclick=async()=>{ setAdmin(false); setUnlocked(false); try{ await f.au.signOut(f.auth); }catch{} location.hash="#/"; };
+  };
+  if(!f){
+    return pinGate(null, () => { setAdmin(true); renderList(store.get("nl_entries",[]), today, `<div class="banner warn">Demo mode — showing check-ins saved on this phone only. Add your Firebase config to see everyone's.</div>`); },
+      () => { store.set("nl_pinhash", null); setUnlocked(false); toast("Passcode cleared — create a new one"); admin(); });
+  }
+  const { au, auth, fs, db } = f;
+  au.onAuthStateChanged(auth, async user => {
+    if(!user){
+      shell(`<button class="btn" id="si" style="margin-top:20px">Sign in with Google</button>`);
+      $("#si").onclick = () => au.signInWithPopup(auth, new au.GoogleAuthProvider());
+      return;
+    }
+    if(!CONFIG.adminEmails.includes(user.email)){
+      setAdmin(false);
+      shell(`<div class="banner warn">${esc(user.email)} isn't an admin.</div><button class="btn ghost" id="so" style="margin-top:12px">Sign out</button>`);
+      $("#so").onclick = () => au.signOut(auth); return;
+    }
+    if(store.get("nl_resetpin", false)){ store.set("nl_resetpin", false); try{ await savePinHash(f, null); }catch(e){ console.error(e); } }
+    const load = async date => {
+      const q = fs.query(fs.collection(db,"guestlist"), fs.where("date","==",date));
+      const snap = await fs.getDocs(q);
+      return snap.docs.map(d=>({id:d.id,...d.data()}));
+    };
+    const go = async date => renderList(await load(date), date, "", user.email, go);
+    pinGate(f, () => { setAdmin(true); go(today); },
+      async () => { // Forgot: must sign in with Google again, then create a new passcode
+        try{ await au.signOut(auth); }catch{}
+        setUnlocked(false); store.set("nl_resetpin", true); toast("Sign in again to reset your passcode");
+      });
+  });
+
+  async function loadReqs(){
+    if(!f) return store.get("nl_requests",[]);
+    const { fs, db } = f;
+    const snap = await fs.getDocs(fs.query(fs.collection(db,"requests"), fs.orderBy("createdAt","desc"), fs.limit(30)));
+    return snap.docs.map(d=>({id:d.id,...d.data()}));
+  }
+  async function loadRefs(){
+    let referred, owners = {};
+    if(!f){ const all=store.get("nl_entries",[]); referred=all.filter(x=>x.refBy); all.forEach(x=>owners[x.code]=x); }
+    else { const { fs, db } = f;
+      referred = (await fs.getDocs(fs.query(fs.collection(db,"guestlist"), fs.where("refBy","!=",""), fs.limit(1000)))).docs.map(d=>d.data()); }
+    const counts = {}; referred.forEach(x=>{ counts[x.refBy]=(counts[x.refBy]||0)+1; });
+    const top = Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,15);
+    if(f && top.length){ const { fs, db } = f;
+      const snap = await fs.getDocs(fs.query(fs.collection(db,"guestlist"), fs.where("code","in",top.map(t=>t[0]).slice(0,30))));
+      snap.docs.forEach(d=>owners[d.data().code]=d.data()); }
+    return top.map(([c,n])=>({ code:c, count:n, name:owners[c]?.name, phone:owners[c]?.phone }));
+  }
+  function renderList(rows, date, note="", user="", reload=null){
+    let vf = "all";
+    const draw = () => {
+      const list = rows.filter(r=>r.date===date && (vf==="all"||r.venue===vf));
+      const lines = list.map(r=>`${r.name.toUpperCase()}${r.partySize>1?` (+${r.partySize-1})`:""} | ${r.phone} | ${r.gender} | ${r.venueName.toUpperCase()}`).join("\n");
+      const ladies = list.filter(r=>r.gender==="F").reduce((s,r)=>s+(r.partySize||1),0);
+      const online = list.reduce((s,r)=>{ if(r.paidAmount) return s + Number(r.paidAmount); const vv=venueById(r.venue); if(!vv) return s; const n=(r.partySize||1) - (r.groupLeader?1:0); return s + money(vv, r.gender, r.date).dep*n; },0);
+      const venuesTonight = Object.values(VENUES).flat().filter(v=>isOpen(v,date));
+      shell(`${note}
+      <div class="row2" style="margin-top:12px">
+        <div><label>Night</label><input type="date" id="ad" value="${date}"></div>
+        <div><label>Venue</label><select id="av"><option value="all">All venues</option>${venuesTonight.map(v=>`<option value="${v.id}" ${vf===v.id?"selected":""}>${esc(v.name)}</option>`).join("")}</select></div>
+      </div>
+      <div class="box" style="display:flex;justify-content:space-around;text-align:center">
+        <div><div class="serif" style="font-size:30px">${list.length}</div><small style="color:var(--mute)">check-ins</small></div>
+        <div><div class="serif" style="font-size:30px">${ladies}</div><small style="color:var(--mute)">ladies</small></div>
+        <div><div class="serif" style="font-size:30px;color:var(--gold2)">$${online}</div><small style="color:var(--mute)">paid online</small></div>
+      </div>
+      ${list.length?`<table style="margin-top:14px"><tr><th>Guest</th><th>Venue</th><th>Pay</th></tr>
+        ${list.map(r=>`<tr><td><b>${esc(r.name)}</b>${r.partySize>1?` +${r.partySize-1}`:""}<br><span style="color:var(--mute)">${esc(r.phone)} · ${r.gender}${r.occasion?` · ${esc(r.occasion)}`:""}</span><br>
+        ${r.groupLeader?`<span class="tag">Group leader</span>`:""}${r.package?`<span class="tag">${esc((PACKAGES.find(p=>p.id===r.package)||{}).name||r.package)}</span>`:""}${r.refBy?`<span class="tag blue">Ref ${esc(r.refBy)}</span>`:""}</td>
+        <td>${esc(r.venueName)}</td><td><span class="dot" style="background:${r.verified?"var(--ok)":r.paid?"#1f7ae0":"var(--warn)"}"></span>${r.verified?`Verified${r.paidAmount?` $${r.paidAmount}`:""}`:r.paid?"Paid*":"Check"}</td></tr>`).join("")}</table>
+        <pre class="list">${esc(lines)}</pre>
+        <button class="btn" id="cp" style="margin-top:12px">Copy list</button>
+        ${Object.entries(CONFIG.upstream).map(([key,u])=>{
+          const sub = list.filter(r=>(venueById(r.venue)?.via||"main")===key);
+          if(!sub.length) return "";
+          const body = sub.map(r=>`${r.name.toUpperCase()}${r.partySize>1?` (+${r.partySize-1})`:""} | ${r.phone} | ${r.gender} | ${r.venueName.toUpperCase()}`).join("\n");
+          return u.sms ? `<a class="btn ghost" href="${sms(u.sms, body)}">Text ${sub.length} to ${esc(u.name)}</a>` : `<div class="empty" style="margin-top:10px">${sub.length} for ${esc(u.name)} — add their number in CONFIG</div>`;
+        }).join("")}`
+      : `<div class="empty" style="margin-top:14px">No check-ins for ${pretty(date)} yet.</div>`}
+      <p class="fine">Verified = Stripe confirmed the payment. Paid* = came back from Stripe but not confirmed yet. Check = no payment attached — look before sending.</p>
+      <div class="sect" style="margin-top:30px"><h3>Concierge & table requests</h3><span>latest 30</span></div>
+      <div id="reqs"><div class="empty">Loading…</div></div>
+      <div class="sect" style="margin-top:30px"><h3>Top referrers</h3><span>${CONFIG.referral.need}+ = reward</span></div>
+      <div id="refs"><div class="empty">Loading…</div></div>`, user);
+      loadRefs().then(rs=>{ const el=$("#refs"); if(!el) return;
+        el.innerHTML = rs.length ? rs.slice(0,15).map(r=>`<div class="lb"><span><b>${esc(r.name||r.code)}</b> <span class="tag blue">${esc(r.code)}</span>${r.phone?`<br><span style="color:var(--mute);font-size:12.5px">${esc(r.phone)}</span>`:""}</span><span>${r.count} ${r.count>=CONFIG.referral.need?`<span class="tag">Reward earned</span>`:""}</span></div>`).join("") : `<div class="empty">No referrals yet.</div>`;
+      }).catch(()=>{ const el=$("#refs"); if(el) el.innerHTML=`<div class="empty">Couldn't load referrals.</div>`; });
+      loadReqs().then(rs=>{ const el=$("#reqs"); if(!el) return;
+        el.innerHTML = rs.length ? rs.map(q=>`<div class="req"><b>${esc(q.serviceName)}</b> · ${esc(q.name)}<br>
+          <span style="color:var(--mute)">${Object.entries(q.details||{}).map(([k,v])=>`${esc(k)}: ${esc(v)}`).join(" · ")}${q.notes?` · ${esc(q.notes)}`:""}</span><br>
+          <a href="${sms(q.phone, `Hi ${q.name.split(" ")[0]}, this is ${CONFIG.promoter.name} with GG Elite Concierge about your ${q.serviceName} request. `)}" style="color:var(--gold2);font-weight:700">Text ${esc(q.phone)} →</a>
+          ${q.service==="tables"?(CONFIG.tableDepositLink?` &nbsp;·&nbsp; <a href="${sms(q.phone, `Hi ${q.name.split(" ")[0]}, here's your deposit link to lock in your table${q.details?.Night?` for ${q.details.Night}`:""}: ${CONFIG.tableDepositLink}`)}" style="color:#1456b8;font-weight:700">Send deposit link →</a>`:` &nbsp;·&nbsp; <span style="color:var(--mute)">add tableDepositLink in CONFIG</span>`):""}</div>`).join("")
+          : `<div class="empty">No requests yet.</div>`; }).catch(()=>{ const el=$("#reqs"); if(el) el.innerHTML=`<div class="empty">Couldn't load requests.</div>`; });
+      $("#ad").onchange = e => { date = e.target.value; reload ? reload(date) : draw(); };
+      $("#av").onchange = e => { vf = e.target.value; draw(); };
+      const cp = $("#cp"); if(cp) cp.onclick = async () => { try{ await navigator.clipboard.writeText(lines); toast("Copied"); }catch{ toast("Long-press the list to copy"); } };
+    };
+    draw();
+  }
+}
+
+/* =========================================================
+   6) ROUTER
+   ========================================================= */
+function route(){
+  document.querySelectorAll(".modal,.zoom").forEach(m=>m.remove());
+  { const sp=new URLSearchParams(location.search), pp=store.get("nl_pkgpay",null);
+    if(sp.has("session_id") && pp){ store.set("nl_pkgpay",null); const last=store.get("nl_last",null);
+      if(last && last.code===pp.code){ last.packagePaid=true; store.set("nl_last",last);
+        const pk=PACKAGES.find(x=>x.id===pp.pkg)||{name:"Package"};
+        saveRequest({ type:"request", promoter:CONFIG.promoter.name, service:"package", serviceName:`${pk.name} — PAID`, name:last.name, phone:last.phone, notes:"",
+          details:{ Venue:last.venueName, Night:pretty(last.date), Conf:last.code, Stripe:sp.get("session_id") }, status:"paid" }).catch(()=>{}); }
+      history.replaceState(null,"",location.pathname.replace(/checkin\/?$/,"")+"#/done"); } }
+  { const sp=new URLSearchParams(location.search), hp=params(); const ref=normCode(sp.get("ref")||hp.get("ref")); if(ref){ store.set("nl_ref", ref); } }
+  // Stripe redirect lands on /checkin?venue=..&session_id=.. → move into hash route
+  if(/\/checkin\/?$/.test(location.pathname) || new URLSearchParams(location.search).has("session_id")){
+    const q = location.search.slice(1);
+    history.replaceState(null,"", BASE + "#/checkin"+(q?"?"+q:""));
+  }
+  const h = (location.hash.slice(1).split("?")[0] || "/").split("/").filter(Boolean);
+  let tab = "home";
+  window.scrollTo(0,0);
+  if(!h.length) home();
+  else if(h[0]==="checkin"){ tab="checkin"; checkin(); }
+  else if(h[0]==="done"){ tab="checkin"; done(); }
+  else if(h[0]==="admin"){ tab="admin"; admin(); }
+  else if(h[0]==="pkg"){ tab="city"; pkgPage(h[1]); }
+  else if(h[0]==="concierge"){ tab="concierge"; h[1] ? service(h[1]) : concierge(); }
+  else if(h[1]==="v"){ tab="city"; venue(h[0], h[2]); }
+  else { tab="city"; city(h[0]); }
+  document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on", a.dataset.t===tab));
+  $("#hdrRight").innerHTML = h.length ? `<a class="back" href="javascript:history.back()">← Back</a>` : "";
+}
+{ const t=$("#adminTab"); if(t) t.hidden = !store.get("nl_admin", false); }
+addEventListener("hashchange", route);
+route();
+
+/* Website mode: no install / offline. (Switch to the web-app build later.) */
+if("serviceWorker" in navigator){ navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{}); }
+</script>
+</body>
+</html>
