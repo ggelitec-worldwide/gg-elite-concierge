@@ -378,6 +378,13 @@ h1 i,.box h4 .price,.feat-row b{background-image:linear-gradient(110deg,#b8862f 
   .toast{bottom:40px}
   .install{bottom:24px;left:auto;right:24px;max-width:420px}
 }
+@media (min-width:960px){
+  .brand{background:linear-gradient(rgba(251,247,238,.5),rgba(251,247,238,.5)),var(--hero) center/cover;justify-content:flex-end!important;padding-bottom:36px!important}
+  .brand::before{inset:18px 18px 70px;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;opacity:1;
+    filter:drop-shadow(0 24px 40px rgba(0,0,0,.35)) brightness(1.05);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;animation:float 7s ease-in-out infinite}
+  .brand::after{background:radial-gradient(ellipse at center,transparent 55%,rgba(251,247,238,.55))}
+  .brand .orb{display:none}
+}
 /* track record */
 .stats{margin-top:34px;padding:26px 20px;border-radius:26px;text-align:center;position:relative;overflow:hidden;color:#fff;
   background:radial-gradient(circle at 80% 0%,rgba(247,224,154,.35),transparent 50%),linear-gradient(150deg,#0b1f40,#1456b8 70%,#1f7ae0);border:1.5px solid var(--gold);box-shadow:0 24px 60px rgba(20,60,140,.3)}
@@ -652,7 +659,7 @@ const BUDGETS_ALL = ["Under $1,000","$1,000 – $2,000","$2,000 – $3,500","$3,
 const SERVICES = [
   { id:"nightlife", name:"VIP Nightlife", icon:"glass", area:"Miami", link:"#/miami",
     blurb:"Club tables, dinner parties, day parties, yacht parties and party buses." },
-  { id:"partybus", bg:"img/bg/nightlife.jpg", name:"Party Bus", short:"Party Bus", icon:"bus", area:"Miami · 21+ events", pkgs:["crawl","poolcrawl"],
+  { id:"partybus", bg:"img/bg/southbeach.jpg", name:"Party Bus", short:"Party Bus", icon:"bus", area:"Miami · 21+ events", pkgs:["crawl","poolcrawl"],
     blurb:"Private party bus rentals for any occasion, plus party bus rides to Miami's hottest spots.",
     items: BUS_EVENTS.map(b=>({ tag:"Event", name:b.name, note:busWhen(b) })).concat([{ tag:"Private", name:"Private Party Bus Rental", note:"Your group, your route, your music — birthdays, bachelorettes, club hopping, airport runs" }]),
     itemsNote:"Event days and times may change — always confirm your ride before you head out.",
@@ -662,7 +669,7 @@ const SERVICES = [
       {k:"hours",l:"Hours (private rentals)",t:"select",opts:["Not a private rental","3 hours","4 hours","5 hours","6 hours","Full night"]},
       {k:"budget",l:"Budget (private rentals)",t:"select",opts:["Not a private rental"].concat(BUDGETS_ALL)},
       {k:"occasion",l:"Occasion",t:"text",ph:"Birthday, bachelorette, club hopping…",opt:true} ] },
-  { id:"bundles", bg:"img/bg/nightlife.jpg", name:"VIP Bundles", short:"Bundles", icon:"gem", area:"Miami",
+  { id:"bundles", bg:"img/bg/southbeach.jpg", name:"VIP Bundles", short:"Bundles", icon:"gem", area:"Miami",
     blurb:"Stack the night — yacht, club, cars and celebrations in one booking.",
     items:[
       { name:"Yacht + Club Night", note:"Fri/Sat: Hip Hop Yacht Party 9–12, then straight to the club on the GG Elite list" },
@@ -672,7 +679,7 @@ const SERVICES = [
     ],
     itemsNote:"Every bundle is custom-quoted to your group and budget.",
     fields:[ {k:"item",l:"Bundle",t:"select",opts:"items",other:true}, {k:"date",l:"Date",t:"date"}, {k:"guests",l:"Group size",t:"number"}, {k:"budget",l:"Budget",t:"select",opts:BUDGETS_ALL} ] },
-  { id:"cars", bg:"img/bg/cars.jpg", name:"Exotic & Luxury Cars", short:"Exotic Cars", icon:"car", area:"Miami · 19 lots",
+  { id:"cars", bg:"img/bg/cars.jpg", name:"Exotic & Luxury Cars", short:"Exotic Cars", icon:"car", area:"Miami · 29 lots",
     blurb:"29 lots — Ferrari, Lamborghini, G-Wagons, Maybach and Rolls-Royce, plus convertibles, Jeeps and everyday rentals across Miami.",
     groupBy:"brand", photos:"img/cars/",   // drop lot01.jpg … lot19.jpg in public/img/cars/
 
@@ -1562,7 +1569,7 @@ if("serviceWorker" in navigator){ navigator.serviceWorker.getRegistrations().the
   }
 
   /* logo follows the mouse / tilts with the phone */
-  function orbTilt(rx,ry){ var o=app.querySelector('.orb'); if(o){ o.style.setProperty('--rx',rx+'deg'); o.style.setProperty('--ry',ry+'deg'); } }
+  function orbTilt(rx,ry){ app.querySelectorAll('.orb,.brand').forEach(function(o){ o.style.setProperty('--rx',rx+'deg'); o.style.setProperty('--ry',ry+'deg'); }); }
   if(!reduce){
     addEventListener('pointermove',function(e){ orbTilt(((e.clientY/innerHeight)-.5)*-22, ((e.clientX/innerWidth)-.5)*28); },{passive:true});
     addEventListener('deviceorientation',function(e){ if(e.beta==null) return; orbTilt(Math.max(-20,Math.min(20,(e.beta-45)*.5)), Math.max(-24,Math.min(24,e.gamma*.6))); });
