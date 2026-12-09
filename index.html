@@ -447,8 +447,7 @@ const CONFIG = {
   adminEmails: ["ggelitec@gmail.com"], // who can open "My list"
   // Paste your Firebase web config here (Project settings → Your apps → Web app).
   // Leave null to run in demo mode (saves on the phone only).
-  firebase: null
-  // firebase: { apiKey:"...", authDomain:"...", projectId:"...", storageBucket:"...", messagingSenderId:"...", appId:"..." }
+  firebase: { apiKey:"AIzaSyAp148wbp1mrvZlkogQmZz1y7VusoCJKng", authDomain:"gg-elite-concierge.firebaseapp.com", projectId:"gg-elite-concierge", storageBucket:"gg-elite-concierge.firebasestorage.app", messagingSenderId:"752465971350", appId:"1:752465971350:web:e3b9d6d9e51865cc409ab7" }
 };
 
 /* Stripe Payment Links — one per venue ($25, quantity adjustable).
@@ -869,7 +868,7 @@ function notify(subject, obj){
 }
 async function saveEntry(entry){
   const f = await getFb();
-  if(f){ await f.fs.addDoc(f.fs.collection(f.db,"guestlist"), {...entry, createdAt: f.fs.serverTimestamp()}); }
+  if(f){ try{ await f.fs.addDoc(f.fs.collection(f.db,"guestlist"), {...entry, createdAt: f.fs.serverTimestamp()}); }catch(e){ console.warn("Firestore check-in save failed",e); } }
   const local = store.get("nl_entries",[]); local.unshift({...entry, createdAt: Date.now()}); store.set("nl_entries", local.slice(0,200));
   notify(`✅ Check-in: ${entry.name} — ${entry.venueName}, ${pretty(entry.date)}`, {
     Venue: entry.venueName, Night: pretty(entry.date), Session: sessLabel(venueById(entry.venue), entry.date, entry.session),
@@ -1337,7 +1336,7 @@ function service(id){
 
 async function saveRequest(r){
   const f = await getFb();
-  if(f){ await f.fs.addDoc(f.fs.collection(f.db,"requests"), {...r, createdAt: f.fs.serverTimestamp()}); }
+  if(f){ try{ await f.fs.addDoc(f.fs.collection(f.db,"requests"), {...r, createdAt: f.fs.serverTimestamp()}); }catch(e){ console.warn("Firestore request save failed",e); } }
   const local = store.get("nl_requests",[]); local.unshift({...r, createdAt: Date.now()}); store.set("nl_requests", local.slice(0,100));
   notify(`📩 ${r.serviceName}: ${r.name}`, { Request: r.serviceName, Name: r.name, Phone: r.phone, Details: r.details, Notes: r.notes });
 }
