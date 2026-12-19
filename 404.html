@@ -758,25 +758,25 @@ const VENUES = {
       note:"Send a request and we\u2019ll text you to confirm the list, tables and next steps." },
   ],
   "new-york": [
-    { id:"loosies", name:"Loosie\u2019s Nightclub", cat:"club", reqOnly:true, days:[4,5,6,0], time:"11:00 PM – 4:00 AM · Below the Moxy Lower East Side, 145 Bowery",
+    { id:"loosies", name:"Loosie\u2019s Nightclub", cat:"club", reqOnly:true, guys:["Entry with a table reservation only"], days:[4,5,6,0], time:"11:00 PM – 4:00 AM · Below the Moxy Lower East Side, 145 Bowery",
       ladies:["Ladies guest list request","No payment to request","We text you to confirm"], reqFine:"No payment now. We\u2019ll text you to confirm availability.",
       note:"Nights and events vary — send a request and we\u2019ll text you to confirm availability and next steps." },
-    { id:"highlightroom", name:"The Highlight Room", cat:"club", kind:"lounge", reqOnly:true, days:[0,1,2,3,4,5,6], time:"Rooftop · Moxy Lower East Side, 145 Bowery · 5 PM – 12 AM (Thu–Sat until 4 AM)",
+    { id:"highlightroom", name:"The Highlight Room", cat:"club", kind:"lounge", reqOnly:true, guys:["Entry with a table reservation only"], days:[0,1,2,3,4,5,6], time:"Rooftop · Moxy Lower East Side, 145 Bowery · 5 PM – 12 AM (Thu–Sat until 4 AM)",
       ladies:["Ladies guest list request","No payment to request","We text you to confirm"], reqFine:"No payment now. We\u2019ll text you to confirm availability.",
       note:"Nights and events vary — send a request and we\u2019ll text you to confirm availability and next steps." },
-    { id:"marqueeny", name:"Marquee New York", cat:"club", reqOnly:true, days:[3,5,6], time:"11:00 PM – 4:00 AM · 289 10th Ave, Chelsea",
+    { id:"marqueeny", name:"Marquee New York", cat:"club", reqOnly:true, guys:["Entry with a table reservation only"], days:[3,5,6], time:"11:00 PM – 4:00 AM · 289 10th Ave, Chelsea",
       ladies:["Ladies guest list request","No payment to request","We text you to confirm"], reqFine:"No payment now. We\u2019ll text you to confirm availability.",
       note:"Nights and events vary — send a request and we\u2019ll text you to confirm availability and next steps." },
-    { id:"petite", name:"Petite Disco", cat:"club", reqOnly:true, days:[4,5,6], time:"11:00 PM – 4:00 AM · 161 W 23rd St, Chelsea",
+    { id:"petite", name:"Petite Disco", cat:"club", reqOnly:true, guys:["Entry with a table reservation only"], days:[4,5,6], time:"11:00 PM – 4:00 AM · 161 W 23rd St, Chelsea",
       ladies:["Ladies guest list request","No payment to request","We text you to confirm"], reqFine:"No payment now. We\u2019ll text you to confirm availability.",
       note:"Nights and events vary — send a request and we\u2019ll text you to confirm availability and next steps." },
-    { id:"nebula", name:"Nebula", cat:"club", reqOnly:true, days:[2,5,6], time:"11:00 PM – 4:00 AM · 135 W 41st St, Midtown",
+    { id:"nebula", name:"Nebula", cat:"club", reqOnly:true, guys:["Entry with a table reservation only"], days:[2,5,6], time:"11:00 PM – 4:00 AM · 135 W 41st St, Midtown",
       ladies:["Ladies guest list request","No payment to request","We text you to confirm"], reqFine:"No payment now. We\u2019ll text you to confirm availability.",
       note:"Nights and events vary — send a request and we\u2019ll text you to confirm availability and next steps." },
-    { id:"aura", name:"Aura 57", cat:"club", kind:"lounge", reqOnly:true, days:[4,5,6,0], time:"11:00 PM – 4:00 AM · 130 E 57th St, Midtown East",
+    { id:"aura", name:"Aura 57", cat:"club", kind:"lounge", reqOnly:true, guys:["Entry with a table reservation only"], days:[4,5,6,0], time:"11:00 PM – 4:00 AM · 130 E 57th St, Midtown East",
       ladies:["Ladies guest list request","No payment to request","We text you to confirm"], reqFine:"No payment now. We\u2019ll text you to confirm availability.",
       note:"Nights and events vary — send a request and we\u2019ll text you to confirm availability and next steps." },
-    { id:"sapphireny", name:"Sapphire 60", cat:"club", kind:"gentlemen", dressCode:false, reqOnly:true, days:[0,1,2,3,4,5,6], time:"6 PM – 4 AM (Sat–Sun from 7 PM) · 333 E 60th St, Upper East Side",
+    { id:"sapphireny", name:"Sapphire 60", cat:"club", kind:"gentlemen", dressCode:false, reqOnly:true, guys:["Entry with a table reservation only"], days:[0,1,2,3,4,5,6], time:"6 PM – 4 AM (Sat–Sun from 7 PM) · 333 E 60th St, Upper East Side",
       ladies:["Ladies guest list request","No payment to request","We text you to confirm"], reqFine:"No payment now. We\u2019ll text you to confirm availability.",
       note:"Nights and events vary — send a request and we\u2019ll text you to confirm availability and next steps." },
   ],
@@ -1329,7 +1329,7 @@ function venue(cid, vid){
 
     ${v.ladiesOnly?"":`<div class="box" id="tblBox">
       <h4><span>Gentlemen · ${v.cat==="day"?"Bar tab / entry":"Tables & bar tabs"}</span></h4>
-      <ul class="perks">${cat.guys.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+      <ul class="perks">${(v.guys||cat.guys).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
       ${tblOf(v,sel)?(T=>`<p style="font-size:14px;line-height:1.5;margin-bottom:10px">${T.map?"Pick your table from the map":"Pick your table"}. A <b>${T.pct}% reservation deposit</b> holds your table — it\u2019s <b>separate from (on top of) the table price</b>, which is paid in full at the venue. We\u2019ll text you the deposit link after you request.</p>${T.map?`<img src="${FLYERS[T.map]}" alt="Table map" data-zoommap style="width:100%;border-radius:12px;margin-bottom:12px;cursor:zoom-in">`:""}${T.plusNote?`<p class="fine" style="text-align:left;margin:-4px 0 10px">${esc(T.plusNote)}</p>`:""}`)(tblOf(v,sel)):`<p style="font-size:14px;line-height:1.5;margin-bottom:12px">Tell us your budget and group — we'll come back with the best option, then send your deposit link to lock it in.</p>`}
       <form id="tf">
         <div class="row2"><div><label>Guys</label><input name="guys" type="number" min="0" max="50" value="2" required></div>
@@ -1920,7 +1920,7 @@ function route(){
   a.innerHTML='<svg viewBox="0 0 32 32" width="26" height="26" fill="#fff" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.5.7 4.8 2 6.8L3 29l6.8-2.2c1.9 1 4 1.6 6.2 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23c-2 0-3.9-.6-5.6-1.6l-.4-.2-4 1.3 1.3-3.9-.3-.4c-1.2-1.7-1.8-3.6-1.8-5.6C5.2 9.8 10 5.1 16 5.1s10.8 4.7 10.8 10.5S22 26 16 26zm5.9-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1 2.1 3.2 5.1 4.5c1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></svg>';
   const st=document.createElement("style"); st.textContent="#waFab{position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:60;width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}";
   document.head.appendChild(st); document.body.appendChild(a);
-  const upd=()=>{ const h=location.hash; const c=CITIES.find(x=>h.startsWith("#/"+x.id)); a.href=waLink(`Hi ${CONFIG.promoter.name}! I found GG Elite online${c?` and I'm interested in ${c.name}`:""} \u2014 can you help me with the guest list / tables?`); };
+  const upd=()=>{ const h=location.hash; const c=CITIES.find(x=>h.startsWith("#/"+x.id)); a.style.display=(c&&c.id==="paris")?"":"none"; a.href=waLink(`Hi ${CONFIG.promoter.name}! I found GG Elite online${c?` and I'm interested in ${c.name}`:""} \u2014 can you help me with the guest list / tables?`); };
   upd(); addEventListener("hashchange",upd); })();
 /* Google Analytics 4 (set CONFIG.gaId to turn on) */
 (function(){ if(!CONFIG.gaId) return; const g=document.createElement("script"); g.async=true; g.src="https://www.googletagmanager.com/gtag/js?id="+CONFIG.gaId; document.head.appendChild(g);
@@ -1936,9 +1936,10 @@ function route(){
   const PARIS_IDS = (VENUES.paris||[]).map(v=>v.id);
   const isParis = () => { const h=location.hash; if(h.startsWith("#/paris")) return true;
     const m=h.match(/[?&]venue=([^&]+)/); return /^#\/(checkin|done)/.test(h) && m && PARIS_IDS.includes(m[1]); };
-  const getLang = () => { try{ return localStorage.getItem("gg_lang")||"fr"; }catch(e){ return "fr"; } };
-  const setLang = l => { try{ localStorage.setItem("gg_lang", l); }catch(e){} };
-  const on = () => isParis() && getLang()==="fr";
+  const isAdmin = () => /^#\/admin/.test(location.hash);
+  const getLang = () => { try{ return isParis() ? (localStorage.getItem("gg_lang")||"fr") : (localStorage.getItem("gg_lang_us")||"en"); }catch(e){ return isParis()?"fr":"en"; } };
+  const setLang = l => { try{ localStorage.setItem(isParis()?"gg_lang":"gg_lang_us", l); }catch(e){} };
+  const on = () => !isAdmin() && getLang()!=="en";
 
   const D = {
     "Paris":"Paris","Champs-Élysées":"Champs-Élysées","Tonight":"Ce soir","tonight":"ce soir","All venues":"Tous les clubs",
@@ -2015,12 +2016,194 @@ function route(){
     [new RegExp("^("+DW+"|"+DL+")$"), (m,s)=>dates(s)],
     [/^(Jan|Feb|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$/, (m)=>MON[m[1]]],
   ];
-  const tr = raw => { const s=raw.trim(); if(!s) return null; const k=s.replace(/'/g,"’");
+  const trFR = raw => { const s=raw.trim(); if(!s) return null; const k=s.replace(/'/g,"’");
     let out = D[s]!=null?D[s]:D[k]!=null?D[k]:null;
     if(out==null) for(const [re,fn] of RX){ const m=s.match(re); if(m){ const r=fn(m,s); if(r!=null && r!==s){ out=r; break; } } }
     if(out==null || out===s) return null;
     return raw.replace(s,out); };
 
+  /* ---------- SPANISH (all US cities + rest of site) ---------- */
+  const ES = {
+    "Tonight":"Esta noche","tonight":"esta noche","All venues":"Todos los lugares","📅 Plan ahead":"📅 Planea con tiempo","📅 Book further out":"📅 Reserva otra fecha",
+    "Choose your night":"Elige tu noche","Choose your":"Elige tu","Special events":"Eventos especiales","Nightclubs":"Discotecas","Dinner parties":"Cenas fiesta","Dinner Parties":"Cenas fiesta",
+    "☀ Daytime":"☀ De día","Yacht party":"Fiesta en yate","Party bus":"Party bus","Club & pool crawls":"Tours de clubs y piscinas","Coming soon":"Próximamente","Soon":"Pronto",
+    "← Back to tonight":"← Volver a esta noche","← Back":"← Atrás","Back to Miami":"Volver a Miami","Back to Las Vegas":"Volver a Las Vegas",
+    "Cities":"Ciudades","Concierge":"Conserjería","CONCIERGE":"CONSERJERÍA","Check in":"Check-in","Share":"Compartir","My list":"Mi lista","city":"ciudad",
+    "Request":"Solicitar","Ladies":"Damas","Guys":"Caballeros","Gentlemen":"Caballeros","Female":"Mujer","Male":"Hombre",
+    "Ladies · GG Elite list":"Damas · Lista GG Elite","Gentlemen · Tables & bar tabs":"Caballeros · Mesas y cuentas de bar","Gentlemen · Bar tab / entry":"Caballeros · Cuenta de bar / entrada",
+    "Free entry":"Entrada gratis","Poolside table":"Mesa junto a la piscina","Alcohol included":"Alcohol incluido","Bar tab":"Cuenta de bar","General admission":"Entrada general",
+    "Food":"Comida","Champagne":"Champaña","Mixed drinks":"Tragos","$150 minimum spend":"Consumo mínimo de $150","VIP section / table":"Sección / mesa VIP",
+    "Birthday & bachelorette recognition":"Reconocimiento de cumpleaños y despedidas de soltera","Bar tab ($250+)":"Cuenta de bar ($250+)","Table reservation (from $1,311+)":"Reservación de mesa (desde $1,311+)",
+    "Ladies guest list request":"Solicitud de lista de invitadas","Ladies VIP guest list request":"Solicitud de lista VIP para damas","Ladies reservation request":"Solicitud de reservación para damas",
+    "No payment to request":"Sin pago para solicitar","We text you to confirm":"Te confirmamos por mensaje de texto","We text you to confirm + next steps":"Te confirmamos por texto + siguientes pasos",
+    "We text you to confirm + $25 deposit link":"Te confirmamos por texto + enlace de depósito de $25","Ladies guest list (when available)":"Lista de invitadas (cuando esté disponible)",
+    "$25 deposit to request your spot":"Depósito de $25 para solicitar tu lugar","Promoter name texted to you for the door":"Te enviamos por texto el nombre del promotor para la puerta",
+    "No payment now. We’ll text you to confirm availability.":"Sin pago ahora. Te confirmamos la disponibilidad por texto.",
+    "No payment now. We'll text you to confirm, then send your $25 deposit link.":"Sin pago ahora. Te confirmamos por texto y luego te enviamos el enlace del depósito de $25.",
+    "No payment now. We’ll text you to confirm the list or tickets for this event.":"Sin pago ahora. Te confirmamos la lista o los boletos para este evento por texto.",
+    "No payment now. We'll reach out to confirm and quote.":"Sin pago ahora. Te contactamos para confirmar y cotizar.",
+    "No payment now. Deposit only after you approve the quote.":"Sin pago ahora. Depósito solo después de que apruebes la cotización.",
+    "Send a request for any venue — no payment upfront. We’ll text you to confirm.":"Envía una solicitud para cualquier lugar — sin pago por adelantado. Te confirmamos por texto.",
+    "Nights and events vary — send a request and we’ll text you to confirm availability and next steps.":"Las noches y eventos varían — envía una solicitud y te confirmamos disponibilidad y siguientes pasos por texto.",
+    "Guest list isn’t available every weekend — your deposit is a request. We’ll text you to confirm the list and the promoter name for the door.":"La lista no está disponible todos los fines de semana — tu depósito es una solicitud. Te confirmamos por texto la lista y el nombre del promotor para la puerta.",
+    "Ladies must enter before 1:00 AM — after that the list is closed.":"Las damas deben entrar antes de la 1:00 AM — después la lista se cierra.","Ladies arrive before 1:00 AM":"Damas: llegar antes de la 1:00 AM",
+    "Factory Town is an event hall — it’s only open on event nights. Upcoming shows are posted here as they’re announced. 18+ (check each event).":"Factory Town es una sala de eventos — solo abre en noches de evento. Los próximos shows se publican aquí al anunciarse. 18+ (revisa cada evento).",
+    "Arrival time":"Hora de llegada","Full name":"Nombre completo","Phone":"Teléfono","Table":"Mesa","Budget":"Presupuesto","Guests":"Invitados","Date":"Fecha","Notes (optional)":"Notas (opcional)",
+    "Bottles / preferences (optional)":"Botellas / preferencias (opcional)","Your offer ($)":"Tu oferta ($)","Occasion":"Ocasión","Occasion (optional)":"Ocasión (opcional)","None":"Ninguna","Other":"Otra",
+    "Birthday":"Cumpleaños","Bachelorette":"Despedida de soltera","Promoter":"Promotor","Instagram (optional)":"Instagram (opcional)","Names of your group (optional)":"Nombres de tu grupo (opcional)",
+    "Referral code (optional)":"Código de referido (opcional)","Venue":"Lugar","Night":"Noche","I am":"Soy","Party size":"Tamaño del grupo","Group size":"Tamaño del grupo",
+    "Tell us your budget and group — we'll come back with the best option, then send your deposit link to lock it in.":"Dinos tu presupuesto y tu grupo — te damos la mejor opción y luego te enviamos el enlace de depósito para asegurarla.",
+    "Pick your table from the map. A":"Elige tu mesa en el mapa. Un","Pick your table. A":"Elige tu mesa. Un","holds your table — it’s":"aparta tu mesa — es",
+    "separate from (on top of) the table price":"aparte (además) del precio de la mesa",", which is paid in full at the venue. We’ll text you the deposit link after you request.":", que se paga completo en el lugar. Te enviamos el enlace del depósito por texto después de tu solicitud.",
+    "(separate — holds your reservation)":"(aparte — aparta tu reservación)","Request table quote":"Pedir cotización de mesa","Request the list":"Pedir la lista","Sending…":"Enviando…","Couldn't send — try again":"No se pudo enviar — intenta de nuevo",
+    "Request received":"Solicitud recibida","Request received.":"Solicitud recibida.","Already paid?":"¿Ya pagaste?","Check in here":"Haz check-in aquí",
+    "View dress code — required for entry":"Ver código de vestimenta — obligatorio para entrar","DRESS CODE":"CÓDIGO DE VESTIMENTA","Dress code":"Código de vestimenta","Strictly enforced":"Se aplica estrictamente",
+    "What gets in":"Lo que se permite","Not allowed":"No permitido","Read before you book. No exceptions at the door.":"Léelo antes de reservar. No hay excepciones en la puerta.",
+    "I understand — I'll dress to impress":"Entendido — me vestiré para impresionar","Ladies: fitted, classy dresses or sets + heels":"Damas: vestidos o conjuntos ajustados y elegantes + tacones",
+    "Men: collared button-down, dress pants or fitted slacks, dress shoes":"Hombres: camisa de botones con cuello, pantalón de vestir o ajustado, zapatos de vestir",
+    "Cheetah print dresses":"Vestidos de estampado de guepardo","Rompers":"Enterizos cortos","Shorts (ladies & guys)":"Shorts (damas y caballeros)","Ruffled skirts":"Faldas con volantes",
+    "Tank tops & sleeveless shirts":"Camisetas sin mangas","Plain white T-shirts":"Camisetas blancas lisas","Sneakers for ladies":"Tenis para damas","Extremely baggy clothes (ladies)":"Ropa demasiado holgada (damas)","Stomachs hanging out":"Barriga al aire",
+    "Attire must be fitted and flattering. Overly baggy or improperly fitted clothing will not be permitted — the door has the final say, and no refunds for being turned away over dress code.":"La ropa debe ser ajustada y favorecedora. No se permite ropa demasiado holgada o mal ajustada — la puerta tiene la última palabra y no hay reembolsos si te niegan la entrada por la vestimenta.",
+    "Group leader deal:":"Oferta para la organizadora:","bringing 5+ friends? Set the quantity to your friends only —":"¿traes 5+ amigas? Pon la cantidad solo de tus amigas —","your entry is free":"tu entrada es gratis",
+    "$25 per lady online. Booking for your girls? Change the quantity at checkout. After paying you'll check in automatically.":"$25 por dama en línea. ¿Reservas para tus amigas? Cambia la cantidad al pagar. Después de pagar harás check-in automáticamente.",
+    "$35 per lady:":"$35 por dama:","$25 now to reserve your seat, plus":"$25 ahora para reservar tu lugar, más",
+    "Guest list check-in":"Check-in de la lista","Confirm your details so your name is at the door.":"Confirma tus datos para que tu nombre esté en la puerta.",
+    "Text me reminders about this booking (msg & data rates may apply; reply STOP to opt out).":"Envíame recordatorios de esta reserva (pueden aplicar tarifas de mensajes y datos; responde STOP para cancelar).",
+    "Your info only goes to GG Elite Concierge for the guest list.":"Tu información solo va a GG Elite Concierge para la lista.","I've read the":"He leído el",
+    "and understand I can be turned away (no refund) if I don't follow it.":"y entiendo que me pueden negar la entrada (sin reembolso) si no lo cumplo.","You're almost":"¡Ya casi","in.":"entras!","Pay now →":"Pagar ahora →",
+    "Ladies: the $25 VIP list payment comes first.":"Damas: primero va el pago de $25 de la lista VIP.","Paying for your group? Change the quantity at checkout. You'll check in right after.":"¿Pagas por tu grupo? Cambia la cantidad al pagar. Harás check-in justo después.",
+    "Ladies: request the VIP list below. Tables: send your budget and we’ll text you options and a deposit link.":"Damas: pidan la lista VIP abajo. Mesas: envía tu presupuesto y te mandamos opciones y un enlace de depósito por texto.",
+    "Book your night — special events are posted here as they’re announced. We’ll text you to confirm.":"Reserva tu noche — los eventos especiales se publican aquí al anunciarse. Te confirmamos por texto.",
+    "Event nights only":"Solo noches de evento","Days coming soon":"Días próximamente","We’ll text you the check-in spot":"Te enviamos por texto el lugar del check-in","Tap to view & book this night":"Toca para ver y reservar esta noche",
+    "Day parties, dinner parties and the best clubs. Ladies on the GG Elite list get entry, drinks and a table.":"Fiestas de día, cenas fiesta y los mejores clubs. Las damas en la lista GG Elite tienen entrada, tragos y mesa.",
+    "Club tables, dinner parties, day parties, yacht parties and party buses.":"Mesas en clubs, cenas fiesta, fiestas de día, fiestas en yate y party buses.",
+    "GG Elite ladies list is $25 per person, paid online. Dinner parties are $35 total: $25 online + $10 paid at the restaurant.":"La lista de damas GG Elite cuesta $25 por persona, pagado en línea. Las cenas fiesta cuestan $35 en total: $25 en línea + $10 en el restaurante.",
+    "Prices only change for holidays and celebrity events":"Los precios solo cambian en días festivos y eventos con celebridades","Prices only change for holidays and celebrity events. 21+ with valid ID.":"Los precios solo cambian en días festivos y eventos con celebridades. 21+ con identificación válida.",
+    "✦ Prices only change for holidays and celebrity events.":"✦ Los precios solo cambian en días festivos y eventos con celebridades.","✦ 21+ — valid ID required to board.":"✦ 21+ — se requiere identificación válida para abordar.",
+    "✦ Afterparty does not include the headliner's performance.":"✦ El afterparty no incluye la presentación del artista principal.","✦ Club schedule subject to change.":"✦ El horario de los clubs puede cambiar.",
+    "✦ Please confirm your check-in location before you head out — it can change.":"✦ Confirma el lugar del check-in antes de salir — puede cambiar.","✦ Space is limited.":"✦ Cupo limitado.",
+    "✕ Not included: Nightclub entry":"✕ No incluye: entrada a la discoteca","✕ Not included: Party bus transportation":"✕ No incluye: transporte en party bus",
+    "Party bus pickup is 11:00 PM or 12:00 AM depending on the night — confirm your pickup time with us before you head out.":"La recogida del party bus es a las 11:00 PM o 12:00 AM según la noche — confirma tu hora con nosotros antes de salir.",
+    "Always confirm the yacht pickup location before you go — it can change":"Siempre confirma el lugar de salida del yate antes de ir — puede cambiar","Text to confirm pickup location":"Escríbenos para confirmar el lugar de recogida",
+    "Text to confirm pickup time & location":"Escríbenos para confirmar hora y lugar de recogida","Event days and times may change — always confirm your ride before you head out.":"Los días y horarios pueden cambiar — siempre confirma tu viaje antes de salir.",
+    "Event rides are 21+ — valid ID required to board":"Los viajes de evento son 21+ — se requiere identificación válida","Event schedules may change; confirm your pickup time & location before your ride":"Los horarios pueden cambiar; confirma hora y lugar de recogida antes de tu viaje",
+    "BYOB available on the party bus":"Puedes traer tu propio alcohol al party bus","Open bar":"Barra libre","Live hip-hop DJ":"DJ de hip-hop en vivo","3-hour open bar + free food":"3 horas de barra libre + comida gratis","3-hour yacht party":"Fiesta en yate de 3 horas",
+    "Free nightclub entry":"Entrada gratis a la discoteca","Free expedited entry into 2 nightclubs":"Entrada rápida gratis a 2 discotecas","Party bus to the nightclub":"Party bus a la discoteca","Party bus with open bar to Drai’s":"Party bus con barra libre a Drai’s",
+    "1-hour party bus ride with free drinks":"1 hora de party bus con tragos gratis","1-hour party bus ride with unlimited alcohol":"1 hora de party bus con alcohol ilimitado",
+    "1-hour party bus ride with free Bel-Air champagne":"1 hora de party bus con champaña Bel-Air gratis","1-hour party bus ride with free Hennessy & Casamigos":"1 hora de party bus con Hennessy y Casamigos gratis",
+    "After the bus — 2nd nightclub (free entry)":"Después del bus — 2.ª discoteca (entrada gratis)","Party times":"Horarios","Check-in location":"Lugar de check-in","Check-in:":"Check-in:","Nightclub schedule":"Horario de discotecas",
+    "Friday:":"Viernes:","Saturday:":"Sábado:","Sunday:":"Domingo:","Per person":"Por persona","Riders":"Pasajeros","Full night":"Noche completa","Good to know":"Bueno saber","How it works":"Cómo funciona",
+    "Partied with GG Elite?":"¿Saliste de fiesta con GG Elite?","⭐ Leave us a Google review":"⭐ Déjanos una reseña en Google","Your review helps more people find the list.":"Tu reseña ayuda a que más gente encuentre la lista.",
+    "Scan for VIP access":"Escanea para acceso VIP","Let your friends scan this code from your phone, or send them the link.":"Deja que tus amigos escaneen este código desde tu teléfono o envíales el enlace.",
+    "Tip: turn your screen brightness up so it scans fast.":"Consejo: sube el brillo de la pantalla para que escanee rápido.","Copy link":"Copiar enlace","Share link":"Compartir enlace","Text it to a friend":"Envíaselo a un amigo",
+    "Under $1,000":"Menos de $1,000","Live":"En vivo","Exclusive":"Exclusivo","Private":"Privado","Flexible":"Flexible","Bundle":"Paquete","Bundles":"Paquetes","Booking":"Reserva","Event":"Evento",
+    "What we book":"Lo que reservamos","The GG Elite track record":"El historial de GG Elite","Nights we've handled":"Noches que hemos manejado","Guests hosted":"Invitados atendidos","Nights a week":"Noches por semana",
+    "VIP Nightlife":"Vida nocturna VIP","VIP Nightlife · Hosted by Gwaup":"Vida nocturna VIP · Con Gwaup","VIP Guest List":"Lista VIP","Plan your night":"Planea tu noche","GG Elite presents":"GG Elite presenta",
+    "VIP travel, exotic cars, yachts, tickets and nightlife — request it, get a quote, approve. Nothing is charged until you confirm.":"Viajes VIP, autos exóticos, yates, boletos y vida nocturna — pídelo, recibe una cotización, apruébala. No se cobra nada hasta que confirmes.",
+    "GG Elite Concierge is an independent booking service, not affiliated with any brand, venue, league or team listed. Quotes are confirmed before you pay. Package prices only change for holidays and celebrity events.":"GG Elite Concierge es un servicio de reservas independiente, sin afiliación con ninguna marca, lugar, liga o equipo mencionado. Las cotizaciones se confirman antes de pagar. Los precios de paquetes solo cambian en días festivos y eventos con celebridades.",
+    "Request a quote":"Pedir cotización","Request quote":"Pedir cotización","Send your request":"Envía tu solicitud","Get your quote — confirmed before you commit":"Recibe tu cotización — confirmada antes de comprometerte","Approve and we lock it in":"Apruébala y la aseguramos",
+    "Don't see it? Request it anyway.":"¿No lo ves? Pídelo de todos modos.","Other lines on request.":"Otras líneas a pedido.","Destination or hotel":"Destino u hotel","Rooms":"Habitaciones","Travelers":"Viajeros",
+    "Flights":"Vuelos","Flying from":"Desde","Flying to":"Hacia","Depart":"Salida","Return (optional)":"Regreso (opcional)","Return date":"Fecha de regreso","Domestic":"Nacional","International":"Internacional","Worldwide":"Todo el mundo","Group & family fares":"Tarifas para grupos y familias",
+    "Discounted domestic and international airfare on major airlines. Group & family fares too.":"Vuelos nacionales e internacionales con descuento en las principales aerolíneas. También tarifas para grupos y familias.",
+    "Hotels":"Hoteles","Luxury Stays":"Estadías de lujo","Resorts":"Resorts","City hotels":"Hoteles en la ciudad","Extended stays":"Estadías largas","Check-out":"Check-out",
+    "Resorts, city hotels and extended stays through private booking access. Name the property you want.":"Resorts, hoteles en la ciudad y estadías largas con acceso privado de reserva. Dinos la propiedad que quieres.",
+    "Cruises":"Cruceros","Cruise line":"Línea de cruceros","Cruise lines":"Líneas de cruceros","Sail dates":"Fechas de navegación","Interior to suite on the major lines, at discounted rates.":"De cabina interior a suite en las principales líneas, con tarifas de descuento.",
+    "Short getaways & Caribbean from Florida ports":"Escapadas cortas y Caribe desde puertos de Florida","Caribbean, Alaska, Europe":"Caribe, Alaska, Europa","Alaska, Mediterranean, Caribbean":"Alaska, Mediterráneo, Caribe",
+    "Caribbean, Bahamas, Disney's private island":"Caribe, Bahamas, isla privada de Disney","Caribbean, Bahamas, Mexico, international":"Caribe, Bahamas, México, internacional","Caribbean, Europe, Galápagos":"Caribe, Europa, Galápagos",
+    "Game Tickets":"Boletos para juegos","Sports & Events":"Deportes y eventos","Sport":"Deporte","Pick a sport":"Elige un deporte","Event or teams":"Evento o equipos","Live & premium live events":"Eventos en vivo y premium",
+    "Single seats to groups — regular season, playoffs, majors and bowl games.":"Desde asientos individuales hasta grupos — temporada regular, playoffs, majors y bowl games.",
+    "Football":"Fútbol americano","College Football":"Fútbol americano universitario","Basketball":"Baloncesto","Baseball":"Béisbol","Soccer":"Fútbol","Golf":"Golf","Tennis":"Tenis","Auto Racing":"Automovilismo","Rodeo":"Rodeo",
+    "NFL regular season & playoffs":"Temporada regular y playoffs de la NFL","NBA regular season & playoffs":"Temporada regular y playoffs de la NBA","MLB regular season & postseason":"Temporada regular y postemporada de MLB",
+    "MLS regular season & playoffs":"Temporada regular y playoffs de MLS","Rivalry games & bowl games":"Clásicos y bowl games","PGA Tour & majors":"PGA Tour y majors","Tour events & Grand Slams":"Torneos y Grand Slams",
+    "NASCAR, IndyCar, race weekends":"NASCAR, IndyCar, fines de semana de carreras","PRCA & major circuits":"PRCA y circuitos principales","USA · any state":"EE. UU. · cualquier estado",
+    "Yachts":"Yates","Yacht":"Yate","Yacht parties":"Fiestas en yate","Yacht Rentals & Yacht Party":"Alquiler de yates y fiesta en yate","Private yacht charters":"Alquiler privado de yates","Charter":"Alquiler",
+    "Captain included on every charter":"Capitán incluido en cada alquiler","Daytime or evening charters, 4 or 6 hours — captain included.":"Alquileres de día o de noche, 4 o 6 horas — capitán incluido.",
+    "Available year-round, day or evening":"Disponible todo el año, de día o de noche","Rate depends on boat, hours and date — confirmed before you pay":"La tarifa depende del barco, las horas y la fecha — se confirma antes de pagar",
+    "Up to 13 guests · 2 bottles of champagne on 4 hrs, 4 bottles on 6 hrs":"Hasta 13 invitados · 2 botellas de champaña en 4 h, 4 botellas en 6 h","Not a private rental":"No es alquiler privado",
+    "Fri/Sat: Hip Hop Yacht Party 9–12, then straight to the club on the GG Elite list":"Vie/Sáb: Hip Hop Yacht Party 9–12, luego directo al club en la lista GG Elite","Miami · Biscayne Bay":"Miami · Bahía Biscayne",
+    "High season & major events — FIFA World Cup Miami, Art Basel, F1, NYE and peak summer are quoted at event-tier pricing, confirmed when you book":"Temporada alta y grandes eventos — Mundial FIFA Miami, Art Basel, F1, Nochevieja y pleno verano se cotizan con precio de evento, confirmado al reservar",
+    "Party Bus":"Party bus","Rides & rentals":"Viajes y alquileres","More rides & private rentals":"Más viajes y alquileres privados","Private Party Bus Rental":"Alquiler privado de party bus",
+    "Private party bus rentals for any occasion, plus party bus rides to Miami's hottest spots.":"Alquiler privado de party bus para cualquier ocasión, además de viajes en party bus a los lugares más calientes de Miami.",
+    "Your group, your route, your music — birthdays, bachelorettes, club hopping, airport runs":"Tu grupo, tu ruta, tu música — cumpleaños, despedidas, recorridos de clubs, viajes al aeropuerto",
+    "Private rentals are quoted by hours, date and group size — nothing is charged until you approve":"Los alquileres privados se cotizan por horas, fecha y tamaño del grupo — no se cobra nada hasta que apruebes",
+    "Budget (private rentals)":"Presupuesto (alquileres privados)","Hours (private rentals)":"Horas (alquileres privados)","Pickup date":"Fecha de recogida","Pickup location":"Lugar de recogida","Pickup time":"Hora de recogida",
+    "Birthday parties":"Fiestas de cumpleaños","Bachelor parties":"Despedidas de soltero","Bachelor Parties":"Despedidas de soltero","Birthdays":"Cumpleaños","Girls' nights out":"Noches de chicas","Dinner VIP experiences":"Experiencias VIP de cena","Exotic car days":"Días de auto exótico","Bring the squad":"Trae al grupo",
+    "Exotic Cars":"Autos exóticos","Exotic & Luxury Cars":"Autos exóticos y de lujo","The fleet":"La flota","Engine":"Motor","Output":"Potencia","Seats":"Asientos","Driver age":"Edad del conductor",
+    "Tap a car to request a quote. We'll confirm availability for your dates.":"Toca un auto para pedir cotización. Confirmamos disponibilidad para tus fechas.",
+    "29 lots — Ferrari, Lamborghini, G-Wagons, Maybach and Rolls-Royce, plus convertibles, Jeeps and everyday rentals across Miami.":"29 lotes — Ferrari, Lamborghini, G-Wagons, Maybach y Rolls-Royce, además de convertibles, Jeeps y autos de uso diario en todo Miami.",
+    "Driver age minimums vary by car (21+ to 28+) — valid license required":"La edad mínima del conductor varía por auto (21+ a 28+) — se requiere licencia válida",
+    "Exotics & luxury (Lots 1–19): $1,000 refundable security deposit at pickup + full-coverage insurance required":"Exóticos y lujo (lotes 1–19): depósito de seguridad reembolsable de $1,000 al recoger + seguro de cobertura total obligatorio",
+    "Convertibles, Jeeps & everyday rentals (Lots 20–29): pickup and return between 7:30 AM and 5:00 PM":"Convertibles, Jeeps y autos diarios (lotes 20–29): recogida y devolución entre 7:30 AM y 5:00 PM",
+    "Security deposit and insurance for other lots confirmed with your quote":"El depósito y el seguro de otros lotes se confirman con tu cotización","Taxes and insurance are not included in quotes unless stated":"Impuestos y seguro no incluidos en las cotizaciones salvo que se indique",
+    "Request — tell us the lot, the dates and the occasion. We confirm availability directly with the fleet.":"Solicita — dinos el lote, las fechas y la ocasión. Confirmamos disponibilidad directamente con la flota.",
+    "Confirm — we send you two numbers: the rental total (paid to the fleet partner at pickup, plus refundable security deposit) and our concierge booking fee (paid to GG Elite to confirm).":"Confirma — te enviamos dos cifras: el total del alquiler (se paga al socio de la flota al recoger, más depósito reembolsable) y nuestra tarifa de reserva (se paga a GG Elite para confirmar).",
+    "Drive — you pick up, insured and ready. Full-coverage insurance and the deposit are handled at pickup.":"Maneja — recoges el auto asegurado y listo. El seguro de cobertura total y el depósito se manejan al recoger.",
+    "Color based on availability":"Color según disponibilidad","Matte Black":"Negro mate","Black, Gloss":"Negro brillante","Blue":"Azul","Purple":"Morado","White":"Blanco","Silver":"Plateado","Silver / Grey":"Plateado / Gris","Dark Grey":"Gris oscuro","Nardo Grey":"Gris Nardo","Maroon":"Granate","Rosso Corsa Red":"Rojo Rosso Corsa",
+    "Black / Red":"Negro / Rojo","Black / Orange":"Negro / Naranja","Black / Gold":"Negro / Dorado","White / Red":"Blanco / Rojo","White / Purple":"Blanco / Morado",
+    "Convertible. The drophead grand tourer of the fleet.":"Convertible. El gran turismo descapotable de la flota.","Convertible. The flagship lot — book ahead for weekends.":"Convertible. El lote estrella — reserva con tiempo para fines de semana.",
+    "Rolls-Royce's SUV. Starlight headliner available.":"La SUV de Rolls-Royce. Techo Starlight disponible.","Super-SUV. Seats 4, daily-drivable, still a Lambo.":"Súper SUV. 4 asientos, para el día a día, y sigue siendo un Lambo.",
+    "Naturally aspirated V10 — one of the last of its kind.":"V10 atmosférico — uno de los últimos de su tipo.","Open-top EVO. Rear-wheel steering, sharper everything.":"EVO descapotable. Dirección en las ruedas traseras, todo más preciso.",
+    "Matte wrap, blacked-out trim.":"Vinil mate, detalles en negro.","Matte finish, blacked-out Maybach grille.":"Acabado mate, parrilla Maybach en negro.","Contrast interior stitching.":"Costuras interiores en contraste.","Two-tone interior accents.":"Detalles interiores en dos tonos.",
+    "Gold trim accents — frequently requested for events.":"Detalles dorados — muy pedido para eventos.","Factory Lamborghini heritage color.":"Color histórico de fábrica Lamborghini.","Custom Rocket-edition styling package.":"Paquete de estilo personalizado edición Rocket.",
+    "Widebody Brabus kit over the G-Class platform.":"Kit Brabus widebody sobre la plataforma Clase G.","Second unit — same spec, often available when Lot 08 is booked.":"Segunda unidad — misma especificación, suele estar disponible cuando el lote 08 está reservado.",
+    "Status edition trim. Boxy classic G silhouette.":"Acabado edición Status. Silueta clásica cuadrada de la G.","Status edition. Full-size Maybach luxury SUV.":"Edición Status. SUV de lujo Maybach de tamaño completo.",
+    "Status edition. Reclining rear captain's chairs.":"Edición Status. Asientos traseros reclinables tipo capitán.","Status edition. The most aggressive G in the lineup.":"Edición Status. La G más agresiva de la línea.",
+    "Convertible · automatic · drivers 28+ · valid U.S. license only · 100 miles/day · full-coverage insurance · major credit card required (no debit) · security deposit · limited availability":"Convertible · automático · conductores 28+ · solo licencia válida de EE. UU. · 100 millas/día · seguro de cobertura total · tarjeta de crédito principal (no débito) · depósito de seguridad · disponibilidad limitada",
+    "Pull up in a Lambo, G-Wagon, Maybach or Rolls — then the club":"Llega en un Lambo, G-Wagon, Maybach o Rolls — y luego al club","Exotic Car + Club Night":"Auto exótico + noche de club","Yacht + Club Night":"Yate + noche de club",
+    "VIP Bundles":"Paquetes VIP","Pick a bundle":"Elige un paquete","Every bundle is custom-quoted to your group and budget.":"Cada paquete se cotiza a la medida de tu grupo y presupuesto.",
+    "Stack the night — yacht, club, cars and celebrations in one booking.":"Arma la noche completa — yate, club, autos y celebraciones en una sola reserva.","Hotel + club nights + car — built for out-of-town groups":"Hotel + noches de club + auto — hecho para grupos de fuera",
+    "Yacht party, club table, exotic car and a birthday package":"Fiesta en yate, mesa en club, auto exótico y paquete de cumpleaños","Miami Weekend Getaway":"Escapada de fin de semana en Miami","Birthday Weekend":"Fin de semana de cumpleaños",
+    "Guest list / ticket request for the event":"Solicitud de lista / boletos para el evento","Miami · 21+ events":"Miami · eventos 21+","Event venue · 18+ (age may vary by event)":"Sala de eventos · 18+ (la edad puede variar según el evento)",
+    "From $50":"Desde $50","From $75":"Desde $75","From $125":"Desde $125","Reserve — $50 deposit":"Reservar — depósito de $50","Ladies · $25 deposit":"Damas · depósito de $25","Guys · $50 deposit":"Caballeros · depósito de $50","Guys · $100 deposit":"Caballeros · depósito de $100","Ladies $25":"Damas $25","Ladies $35":"Damas $35",
+    "Every night · Check-in 10:00 PM · Bus pickup 11 PM or 12 AM":"Todas las noches · Check-in 10:00 PM · Recogida del bus 11 PM o 12 AM","Early 6 PM or 9:30 PM":"Temprano 6 PM o 9:30 PM",
+    "4 hours":"4 horas","5 hours":"5 horas","6 hours":"6 horas","3 hours":"3 horas","4 hours — daytime":"4 horas — de día","4 hours — evening":"4 horas — de noche","6 hours — daytime":"6 horas — de día","6 hours — evening":"6 horas — de noche",
+    "e.g. 11 PM":"ej. 11 PM","e.g. 2 Don Julio 1942, birthday":"ej. 2 Don Julio 1942, cumpleaños","e.g. 30000":"ej. 30000","First & last name":"Nombre y apellido","One per line":"Uno por línea","Friend's code":"Código de un amigo",
+    "Hotel, address or area":"Hotel, dirección o zona","e.g. Faena Miami Beach, or Cancún":"ej. Faena Miami Beach, o Cancún","e.g. Heat vs Knicks":"ej. Heat vs Knicks","Birthday, bachelorette, club hopping…":"Cumpleaños, despedida, recorrido de clubs…","Birthday, photo shoot, just because…":"Cumpleaños, sesión de fotos, porque sí…",
+    "Entry with a table reservation only":"Entrada solo con reservación de mesa","Text me when it's back":"Avísame cuando regrese","Text me when it’s back":"Avísame cuando regrese"
+  };
+  const ESD={Mon:"Lun",Tue:"Mar",Wed:"Mié",Thu:"Jue",Fri:"Vie",Sat:"Sáb",Sun:"Dom"}, ESL={Monday:"lunes",Tuesday:"martes",Wednesday:"miércoles",Thursday:"jueves",Friday:"viernes",Saturday:"sábado",Sunday:"domingo"};
+  const ESM={Jan:"ene",Feb:"feb",Mar:"mar",Apr:"abr",May:"may",Jun:"jun",Jul:"jul",Aug:"ago",Sep:"sep",Oct:"oct",Nov:"nov",Dec:"dic"};
+  const cap=x=>x[0].toUpperCase()+x.slice(1);
+  const esDates = s => s
+    .replace(new RegExp(DW+", "+MN+" (\\d{1,2})","g"),(_,d,m,n)=>`${ESD[d]} ${n} ${ESM[m]}`)
+    .replace(new RegExp(DL+" "+MN+" (\\d{1,2})","g"),(_,d,m,n)=>`${cap(ESL[d])} ${n} ${ESM[m]}`)
+    .replace(new RegExp(MN+" (\\d{1,2}), (\\d{4})","g"),(_,m,n,y)=>`${n} ${ESM[m]} ${y}`)
+    .replace(new RegExp("\\b"+MN+" (\\d{1,2})\\b","g"),(_,m,n)=>`${n} ${ESM[m]}`)
+    .replace(/\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/g,x=>cap(ESL[x]))
+    .replace(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/g,x=>ESD[x]);
+  const ESCAT={"Nightclub":"Discoteca","Day Party":"Fiesta de día","Dinner Party":"Cena fiesta","Party Bus Crawl":"Tour en party bus","Yacht Party":"Fiesta en yate"};
+  const ESTOK=[["Book early:","Reserva temprano:"],["deposit online now","de depósito en línea ahora"],["deposit online","de depósito en línea"],["at check-in","en el check-in"],["at pickup","en la recogida"],["at the boat","en el barco"],
+    ["Bus pickup","Recogida del bus"],["Every night","Todas las noches"],["per person","por persona"],["Party bus with open bar","Party bus con barra libre"],["party bus with open bar","party bus con barra libre"],["Yacht party with open bar","Fiesta en yate con barra libre"],
+    ["VIP skip-the-line entry at","Entrada VIP sin fila en"],["Free VIP entry to 1st nightclub","Entrada VIP gratis a la 1.ª discoteca"],["Free VIP entry to 2nd nightclub","Entrada VIP gratis a la 2.ª discoteca"],["Free VIP entry to","Entrada VIP gratis a"],["Free club entry","Entrada gratis al club"],
+    ["Party bus to the next club","Party bus al siguiente club"],["Party bus to the nightclub","Party bus a la discoteca"],["Party bus pickup (confirm your time with us)","Recogida del party bus (confirma tu hora con nosotros)"],["Party bus with open bar","Party bus con barra libre"],
+    ["bus pickup","recogida del bus"],["50% off drinks","50% de descuento en tragos"],["Yacht party","Fiesta en yate"],["until","hasta cerrar"],["Packages:","Paquetes:"],["book under Party bus or Yacht","reserva en Party bus o Yate"],
+    ["Ladies arrive before 1:00 AM","Damas: llegar antes de la 1:00 AM"],["Open 24/7","Abierto 24/7"],["Locals get free entry & a drink with guest list sign-up","Los locales entran gratis y con un trago al registrarse en la lista"],
+    ["(Sat–Sun from 7 PM)","(sáb–dom desde las 7 PM)"],["(Thu–Sat until 4 AM)","(jue–sáb hasta las 4 AM)"],["Below the Moxy","Debajo del Moxy"],["Rooftop","Azotea"],["Brickell rooftop","Azotea en Brickell"],
+    ["Event venue","Sala de eventos"],["(age may vary by event)","(la edad puede variar según el evento)"],["Offset birthday celebration","Cumpleaños de Offset"],["Reopens 9:00 PM – late for","Reabre 9:00 PM – tarde para"],
+    ["NYE on Biscayne Bay","Nochevieja en la Bahía Biscayne"],["NYE yacht + party bus + club","Yate de Nochevieja + party bus + club"],["New Year’s Eve","Nochevieja"],["New Year's Eve","Nochevieja"],["Christmas Eve","Nochebuena"],
+    ["This Week:","Esta semana:"],["Music by","Música:"],["Sounds by","Música:"],["Doors","Puertas"],["Daytime","De día"],["Dayclub","Dayclub"],["Open bar","Barra libre"],["5-hour set","Set de 5 horas"],
+    ["Yacht Party","Fiesta en yate"],["Ladies","Damas"],["Guys","Caballeros"],["Nightclub","Discoteca"],["Day Party","Fiesta de día"],["Dinner Party","Cena fiesta"],["Yacht","Yate"],["Hosted by","Presentado por"],[" hosts "," presenta "],[" with "," con "],[" or "," o "],["General Admission","Entrada general"],["Party Bus + Club","Party bus + club"],
+    ["Runs every night","Sale todas las noches"],["Runs","Sale"],["book up to a year ahead","reserva hasta con un año de anticipación"],["drivers","conductores"],["seats","asientos"],["doors","puertas"],["unlimited mileage","millaje ilimitado"],["miles/day","millas/día"],["automatic roof","techo automático"],["Hardtop convertible","Convertible de techo rígido"],["Convertible","Convertible"],["(Mid-size Economy)","(Económico mediano)"],
+    ["Check-in","Check-in"]];
+  const esTok = s => { let t=esDates(s); for(const [a,b] of ESTOK){ t=t.split(a).join(b); } return t; };
+  const ESRX = [
+    [new RegExp("^"+DW+", "+MN+" \\d{1,2}$"), (m,s)=>esDates(s)],[/^Not in season right now — check back soon or text (.+) to get on the list for opening weekend\.$/, m=>`Fuera de temporada por ahora — vuelve pronto o escríbele a ${m[1]} para entrar a la lista del fin de semana de apertura.`],[/^Pool Party with (.+)$/, m=>`Pool party con ${m[1]}`],[/^(.+) hosts (.+)$/, m=>`${m[1]} presenta ${m[2]}`],
+    [/^Get on the list — (.+)$/, m=>`Entra a la lista — ${esDates(m[1])}`],[/^Request the list — (.+)$/, m=>`Pedir la lista — ${esDates(m[1])}`],[/^Request table quote — (.+)$/, m=>`Pedir cotización de mesa — ${esDates(m[1])}`],
+    [/^Pay \$(\d+) · (.+)$/, m=>`Pagar $${m[1]} · ${esDates(m[2])}`],[/^Nothing on (\w+)$/, m=>`Nada el ${ESL[m[1]]||m[1]}`],
+    [/^\$(\d+) paid when you arrive at (.+)$/, m=>`$${m[1]} se paga al llegar a ${m[2]}`],[/^(\d+) lots?$/, m=>`${m[1]} ${m[1]==="1"?"lote":"lotes"}`],[/^Miami · (\d+) lots$/, m=>`Miami · ${m[1]} lotes`],
+    [/^Lot (\d+) — (.+)$/, m=>`Lote ${m[1]} — ${m[2].replace("(Color based on availability)","(Color según disponibilidad)").replace(/\((Blue|Purple|White|Silver|Maroon|Matte Black|Dark Grey|Nardo Grey|Black, Gloss|Rosso Corsa Red|Silver \/ Grey|Black \/ Red|Black \/ Orange|Black \/ Gold|White \/ Red|White \/ Purple)\)/,(x,c)=>`(${ES[c]})`).replace("Lifted & Doorless","elevado y sin puertas")}`],
+    [/^(.+) — (Nightclub|Day Party|Dinner Party|Party Bus Crawl|Yacht Party)$/, m=>`${esTok(m[1])} — ${ESCAT[m[2]]}`],
+    [/^(.+) dress code$/, m=>`código de vestimenta de ${m[1]}`],[/^\+ (\d+)% deposit: (.+)$/, m=>`+ depósito de ${m[1]}%: ${m[2]}`],[/^Total: (.+)$/, m=>`Total: ${m[1]}`],
+    [/^(\d+)% reservation deposit$/, m=>`depósito de reservación de ${m[1]}%`],
+    [/[·→★—]|deposit|Check-in|seats|\d+ (AM|PM)/, (m,s)=>{ const t=esTok(s); return t===s?null:t; }],
+    [new RegExp("^("+DW+"|"+DL+")$"), (m,s)=>esDates(s)],[/^(Jan|Feb|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$/, m=>ESM[m[1]]],
+    [/^(.+) at (.+)$/, m=>`${m[1]} en ${m[2]}`]
+  ];
+  const trES = raw => { const s=raw.trim(); if(!s) return null; let out=ES[s]!=null?ES[s]:ES[s.replace(/'/g,"’")]!=null?ES[s.replace(/'/g,"’")]:ES[s.replace(/’/g,"'")];
+    if(out==null) for(const [re,fn] of ESRX){ const m=s.match(re); if(m){ const r=fn(m,s); if(r!=null && r!==s){ out=r; break; } } }
+    if(out==null||out===s) return null; return raw.replace(s,out); };
+
+  const tr = raw => getLang()==="fr" ? trFR(raw) : trES(raw);
   let busy=false; const done=new WeakMap();
   const apply = () => { if(!on()) return; busy=true;
     const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT); let n;
@@ -2035,11 +2218,11 @@ function route(){
   const st=document.createElement("style");
   st.textContent="#langFab{position:fixed;left:16px;bottom:calc(100px + env(safe-area-inset-bottom));z-index:61;display:none;align-items:center;gap:6px;padding:11px 16px;border-radius:999px;border:2px solid #e9b95a;background:#111;color:#fff;font:700 14px/1 system-ui,-apple-system,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer}#langFab.show{display:flex}";
   document.head.appendChild(st); document.body.appendChild(b);
-  const sync = () => { const p=isParis(); b.classList.toggle("show",p); const fr=getLang()==="fr";
-    b.textContent = fr ? "🇬🇧 English" : "🇫🇷 Français"; b.setAttribute("aria-label", fr?"Switch to English":"Passer en français");
-    document.documentElement.lang = p&&fr ? "fr" : "en"; };
-  b.onclick = () => { setLang(getLang()==="fr"?"en":"fr"); location.reload(); };
-  addEventListener("hashchange", ()=>{ sync(); }); sync();
+  const sync = () => { const p=isParis(), L=getLang(); b.classList.toggle("show",!isAdmin());
+    if(p){ b.textContent = L==="fr" ? "🇬🇧 English" : "🇫🇷 Français"; } else { b.textContent = L==="es" ? "🇺🇸 English" : "🇪🇸 Español"; }
+    document.documentElement.lang = L; };
+  b.onclick = () => { const p=isParis(), L=getLang(); setLang(p ? (L==="fr"?"en":"fr") : (L==="es"?"en":"es")); location.reload(); };
+  let lastP=isParis(), lastL=getLang(); addEventListener("hashchange", ()=>{ const p=isParis(), L=getLang(); sync(); if(p!==lastP){ const r=(lastL!=="en"||L!=="en"); lastP=p; lastL=L; if(r) location.reload(); } }); sync();
   window.__frApply = apply;
 })();
 
