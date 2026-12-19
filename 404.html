@@ -1929,6 +1929,120 @@ function route(){
   document.addEventListener("click",e=>{ const a=e.target.closest("a"); if(!a) return; const h=a.getAttribute("href")||"";
     if(h.includes("buy.stripe.com")) gtag("event","begin_checkout",{link_url:h}); else if(h.startsWith("sms:")) gtag("event","contact",{method:"sms"}); else if(h.includes("wa.me")) gtag("event","contact",{method:"whatsapp"}); else if(h.includes("g.page")) gtag("event","review_click"); },true);
 })();
+/* =========================================================
+   PARIS — French by default, with a visible EN / FR toggle
+   ========================================================= */
+(function(){
+  const PARIS_IDS = (VENUES.paris||[]).map(v=>v.id);
+  const isParis = () => { const h=location.hash; if(h.startsWith("#/paris")) return true;
+    const m=h.match(/[?&]venue=([^&]+)/); return /^#\/(checkin|done)/.test(h) && m && PARIS_IDS.includes(m[1]); };
+  const getLang = () => { try{ return localStorage.getItem("gg_lang")||"fr"; }catch(e){ return "fr"; } };
+  const setLang = l => { try{ localStorage.setItem("gg_lang", l); }catch(e){} };
+  const on = () => isParis() && getLang()==="fr";
+
+  const D = {
+    "Paris":"Paris","Champs-Élysées":"Champs-Élysées","Tonight":"Ce soir","tonight":"ce soir","All venues":"Tous les clubs",
+    "📅 Plan ahead":"📅 Réserver à l’avance","📅 Book further out":"📅 Choisir une autre date","Choose your night":"Choisissez votre soirée",
+    "Special events":"Soirées spéciales","Nightclubs":"Boîtes de nuit","Coming soon":"Bientôt","← Back to tonight":"← Retour à ce soir",
+    "Cities":"Villes","Concierge":"Conciergerie","CONCIERGE":"CONCIERGERIE","Check in":"Check-in","Share":"Partager","My list":"Ma liste","← Back":"← Retour",
+    "Nightclub · Paris":"Boîte de nuit · Paris","Nightclub":"Boîte de nuit","Request":"Sur demande",
+    "Ladies · GG Elite list":"Filles · Guest list GG Elite","Ladies guest list request":"Demande de guest list (filles)",
+    "No payment to request":"Aucun paiement pour faire la demande","We text you to confirm":"On vous confirme par SMS / WhatsApp",
+    "No payment now. We’ll text you to confirm availability.":"Aucun paiement maintenant. On vous confirme la disponibilité par SMS / WhatsApp.",
+    "Send a request and we’ll text you to confirm the list, tables and next steps.":"Envoyez une demande : on vous confirme la guest list, les tables et la suite par SMS / WhatsApp.",
+    "Send a request for any venue — no payment upfront. We’ll text you to confirm.":"Envoyez une demande pour n’importe quel club — aucun paiement d’avance. On vous confirme par SMS / WhatsApp.",
+    "Ladies":"Filles","Guys":"Garçons","Arrival time":"Heure d’arrivée","Full name":"Nom complet","Phone":"Téléphone","Table":"Table","Budget":"Budget",
+    "Gentlemen · Tables & bar tabs":"Messieurs · Tables","Bar tab ($250+)":"Ardoise bar ($250+)","Table reservation (from $1,311+)":"Réservation de table",
+    "Pick your table from the map. A":"Choisissez votre table sur le plan. Un","Pick your table. A":"Choisissez votre table. Un",
+    "15% reservation deposit":"acompte de réservation de 15 %","holds your table — it’s":"bloque votre table — il est",
+    "separate from (on top of) the table price":"en plus du prix de la table",
+    ", which is paid in full at the venue. We’ll text you the deposit link after you request.":", qui se règle en totalité sur place. On vous envoie le lien d’acompte par SMS / WhatsApp après votre demande.",
+    "(separate — holds your reservation)":"(en plus — bloque votre réservation)",
+    "Prices are minimum spend in euros, credited toward bottles at the venue.":"Prix = minimum de consommation en euros, déduit de vos bouteilles sur place.",
+    "Your offer ($)":"Votre offre ($)","Bottles / preferences (optional)":"Bouteilles / préférences (facultatif)",
+    "No payment now. Deposit only after you approve the quote.":"Aucun paiement maintenant. L’acompte seulement après validation du devis.",
+    "Tell us your budget and group — we'll come back with the best option, then send your deposit link to lock it in.":"Dites-nous votre budget et votre groupe — on revient vers vous avec la meilleure option, puis le lien d’acompte pour confirmer.",
+    "Request table quote":"Demander un devis de table","Request the list":"Demander la guest list","Sending…":"Envoi…","Couldn't send — try again":"Échec de l’envoi — réessayez",
+    "Request received":"Demande reçue","Request received.":"Demande reçue.","Already paid?":"Déjà payé ?","Check in here":"Faites votre check-in ici",
+    "View dress code — required for entry":"Voir le dress code — obligatoire pour entrer",
+    "DRESS CODE":"DRESS CODE","Dress code":"Dress code","Strictly enforced":"Strictement appliqué","What gets in":"Accepté","Not allowed":"Refusé",
+    "Read before you book. No exceptions at the door.":"À lire avant de réserver. Aucune exception à l’entrée.",
+    "I understand — I'll dress to impress":"Compris — je m’habille pour impressionner",
+    "Ladies: fitted, classy dresses or sets + heels":"Filles : robes ou ensembles ajustés et chics + talons",
+    "Men: collared button-down, dress pants or fitted slacks, dress shoes":"Hommes : chemise à col, pantalon habillé ou ajusté, chaussures de ville",
+    "Cheetah print dresses":"Robes imprimé guépard","Rompers":"Combishorts","Shorts (ladies & guys)":"Shorts (filles et garçons)","Ruffled skirts":"Jupes à volants",
+    "Tank tops & sleeveless shirts":"Débardeurs et hauts sans manches","Plain white T-shirts":"T-shirts blancs unis","Sneakers for ladies":"Baskets pour les filles",
+    "Extremely baggy clothes (ladies)":"Vêtements trop amples (filles)","Stomachs hanging out":"Ventre à l’air",
+    "Attire must be fitted and flattering. Overly baggy or improperly fitted clothing will not be permitted — the door has the final say, and no refunds for being turned away over dress code.":"La tenue doit être ajustée et mettre en valeur. Les vêtements trop amples ou mal ajustés sont refusés — la porte a le dernier mot, et aucun remboursement en cas de refus pour la tenue.",
+    "Under $1,000":"Moins de $1,000","Monsieur Cirque at Boum Boum":"Monsieur Cirque au Boum Boum","New Year’s Eve American Ball":"Bal américain du Nouvel An",
+    "Guest list check-in":"Check-in guest list","Confirm your details so your name is at the door.":"Confirmez vos infos pour que votre nom soit à la porte.",
+    "Venue":"Club","Night":"Soirée","I am":"Je suis","Female":"Femme","Male":"Homme","Party size":"Nombre de personnes","Occasion":"Occasion","None":"Aucune",
+    "Birthday":"Anniversaire","Bachelorette":"EVJF","Promoter":"Promoteur","Instagram (optional)":"Instagram (facultatif)",
+    "Names of your group (optional)":"Noms de votre groupe (facultatif)","Referral code (optional)":"Code de parrainage (facultatif)",
+    "Text me reminders about this booking (msg & data rates may apply; reply STOP to opt out).":"Recevoir des rappels par SMS pour cette réservation (frais opérateur possibles ; répondez STOP pour arrêter).",
+    "Your info only goes to GG Elite Concierge for the guest list.":"Vos infos vont uniquement à GG Elite Concierge pour la guest list.",
+    "I've read the":"J’ai lu le","and understand I can be turned away (no refund) if I don't follow it.":"et je comprends que l’entrée peut m’être refusée (sans remboursement) si je ne le respecte pas.",
+    "You're almost":"Vous y êtes","in.":"presque.","Pay now →":"Payer →","Ladies: the $25 VIP list payment comes first.":"Filles : le paiement de $25 pour la liste VIP passe en premier.",
+    "e.g. 11 PM":"ex. 23h","e.g. 2 Don Julio 1942, birthday":"ex. 2 Don Julio 1942, anniversaire","e.g. 30000":"ex. 30000",
+    "First & last name":"Prénom et nom","One per line":"Un par ligne","Friend's code":"Code d’un ami","(305) 555-0123":"+33 6 12 34 56 78"
+  };
+  const DOWS={Mon:"Lun",Tue:"Mar",Wed:"Mer",Thu:"Jeu",Fri:"Ven",Sat:"Sam",Sun:"Dim"};
+  const DOWL={Monday:"Lundi",Tuesday:"Mardi",Wednesday:"Mercredi",Thursday:"Jeudi",Friday:"Vendredi",Saturday:"Samedi",Sunday:"Dimanche"};
+  const MON={Jan:"janv.",Feb:"févr.",Mar:"mars",Apr:"avr.",May:"mai",Jun:"juin",Jul:"juil.",Aug:"août",Sep:"sept.",Oct:"oct.",Nov:"nov.",Dec:"déc."};
+  const CATFR={"Nightclub":"Boîte de nuit","Day Party":"Day party","Dinner Party":"Dîner","Party Bus Crawl":"Tournée en party bus","Yacht Party":"Soirée yacht"};
+  const DW="(Mon|Tue|Wed|Thu|Fri|Sat|Sun)", MN="(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)", DL="(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)";
+  const dates = s => s
+    .replace(new RegExp(DW+", "+MN+" (\\d{1,2})","g"),(_,d,m,n)=>`${DOWS[d]} ${n} ${MON[m]}`)
+    .replace(new RegExp(DL+" "+MN+" (\\d{1,2})","g"),(_,d,m,n)=>`${DOWL[d]} ${n} ${MON[m]}`)
+    .replace(new RegExp(MN+" (\\d{1,2}), (\\d{4})","g"),(_,m,n,y)=>`${n} ${MON[m]} ${y}`)
+    .replace(/\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/g,x=>DOWL[x])
+    .replace(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/g,x=>DOWS[x]);
+  const times = s => s
+    .replace(/(\d{1,2}):(\d{2}) ?(AM|PM)/g,(_,h,m,ap)=>{ h=+h%12+(ap==="PM"?12:0); return `${h}h${m}`; })
+    .replace(/\bMidnight\b/g,"Minuit").replace(/\bNoon\b/g,"Midi").replace(/\(under (.+?)\)/,"(sous le $1)");
+  const RX = [
+    [/^Request the list — (.+)$/, (m)=>`Demander la guest list — ${dates(m[1])}`],
+    [/^Request table quote — (.+)$/, (m)=>`Demander un devis de table — ${dates(m[1])}`],
+    [/^(Dance floor|VIP|Backstage) table — (.+?) min spend(.*)$/, (m)=>`${{"Dance floor":"Table piste de danse","VIP":"Table VIP","Backstage":"Table backstage"}[m[1]]} — ${m[2]} minimum de conso${m[3]}`],
+    [/^\+ (\d+)% deposit: (.+)$/, (m)=>`+ acompte de ${m[1]} % : ${m[2]}`],
+    [/^Table (.+?) minimum spend(.*) \(paid at the venue\)$/, (m)=>`Table ${m[1]} minimum de conso${m[2]} (payé sur place)`],
+    [/^Total: (.+)$/, (m)=>`Total : ${m[1]}`],
+    [/^Nightclub · (.+)$/, (m)=>`Boîte de nuit · ${times(dates(m[1]))}`],
+    [/^(.+) dress code$/, (m)=>`dress code de ${m[1]}`],
+    [/^(.+) — (Nightclub|Day Party|Dinner Party|Party Bus Crawl|Yacht Party)$/, (m)=>`${m[1]} — ${CATFR[m[2]]}`],
+    [/^(Midnight|\d{1,2}:\d{2} (AM|PM)) – /, (m,s)=>times(s)],
+    [/·/, (m,s)=>{ const t=times(dates(s)).replace(/Music by /g,"Musique : "); return t===s?null:t; }],
+    [new RegExp("^("+DW+"|"+DL+")$"), (m,s)=>dates(s)],
+    [/^(Jan|Feb|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$/, (m)=>MON[m[1]]],
+  ];
+  const tr = raw => { const s=raw.trim(); if(!s) return null; const k=s.replace(/'/g,"’");
+    let out = D[s]!=null?D[s]:D[k]!=null?D[k]:null;
+    if(out==null) for(const [re,fn] of RX){ const m=s.match(re); if(m){ const r=fn(m,s); if(r!=null && r!==s){ out=r; break; } } }
+    if(out==null || out===s) return null;
+    return raw.replace(s,out); };
+
+  let busy=false; const done=new WeakMap();
+  const apply = () => { if(!on()) return; busy=true;
+    const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT); let n;
+    while(n=w.nextNode()){ const p=n.parentElement; if(!p||p.closest("script,style,pre,#langFab,[data-noi18n]")) continue; if(done.get(n)===n.nodeValue) continue; const r=tr(n.nodeValue); if(r!=null){ n.nodeValue=r; done.set(n,r); } }
+    document.querySelectorAll("[placeholder]").forEach(e=>{ const r=tr(e.placeholder); if(r!=null) e.placeholder=r; });
+    busy=false; };
+  let q=false; const mo=new MutationObserver(()=>{ if(busy||q) return; q=true; requestAnimationFrame(()=>{ q=false; apply(); }); });
+  mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+
+  // Visible language switch
+  const b=document.createElement("button"); b.id="langFab"; b.type="button";
+  const st=document.createElement("style");
+  st.textContent="#langFab{position:fixed;left:16px;bottom:calc(100px + env(safe-area-inset-bottom));z-index:61;display:none;align-items:center;gap:6px;padding:11px 16px;border-radius:999px;border:2px solid #e9b95a;background:#111;color:#fff;font:700 14px/1 system-ui,-apple-system,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer}#langFab.show{display:flex}";
+  document.head.appendChild(st); document.body.appendChild(b);
+  const sync = () => { const p=isParis(); b.classList.toggle("show",p); const fr=getLang()==="fr";
+    b.textContent = fr ? "🇬🇧 English" : "🇫🇷 Français"; b.setAttribute("aria-label", fr?"Switch to English":"Passer en français");
+    document.documentElement.lang = p&&fr ? "fr" : "en"; };
+  b.onclick = () => { setLang(getLang()==="fr"?"en":"fr"); location.reload(); };
+  addEventListener("hashchange", ()=>{ sync(); }); sync();
+  window.__frApply = apply;
+})();
+
 addEventListener("hashchange", route);
 route();
 
