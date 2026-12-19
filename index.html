@@ -459,7 +459,8 @@ const CONFIG = {
   // Referrals: every guest gets a code; when this many friends check in with it, they earn the reward
   referral: { need: 3, reward: "free entry on your next night out" },
   // Social buttons (leave blank to hide)
-  social: { instagram: "", whatsapp: "" },   // e.g. instagram:"ggelite.vip", whatsapp:"https://whatsapp.com/channel/..."
+  social: { instagram: "", whatsapp: "" },
+  parisWaGroup: "https://chat.whatsapp.com/DPxSIdYAds3H1l6oNOJo10",   // e.g. instagram:"ggelite.vip", whatsapp:"https://whatsapp.com/channel/..."
   // Track record on the home page — only put numbers you can back up. Update them as you grow.
   trackRecord: {
     stats: [ {n:500, suffix:"+", label:"Guests hosted"}, {n:4, label:"Cities"}, {n:7, label:"Nights a week"} ],
@@ -1111,6 +1112,7 @@ const reviewMsgs = (name, venue) => { const fn=(name||"").trim().split(" ")[0]||
   ]; };
 const reviewLinks = (phone, name, venue) => CONFIG.reviewUrl && phone ? `<span class="revl">\u2B50 Review text: ${reviewMsgs(name, venue).map(([l,m])=>`<a href="${sms(phone, m)}">${l}</a>`).join(" · ")}</span>` : "";
 const waLink = (body) => `https://wa.me/${CONFIG.promoter.wa}?text=${encodeURIComponent(body)}`;
+const waGroupBox = () => CONFIG.parisWaGroup ? `<a class="box" href="${CONFIG.parisWaGroup}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;margin-top:14px;text-decoration:none;color:inherit;border:2px solid #25d366"><span style="font-size:30px">💬</span><span style="flex:1"><b style="display:block;font-size:16px">Join the GG Elite VIP Network on WhatsApp</b><small style="opacity:.8">Paris guest lists, tables and events — updates every week</small></span><span style="background:#25d366;color:#fff;font-weight:700;padding:10px 14px;border-radius:999px;font-size:14px">Join</span></a>` : "";
 const socialBtns = () => { const s=CONFIG.social||{}; const b=[];
   if(s.instagram) b.push(`<a class="btn ghost" href="https://instagram.com/${encodeURIComponent(s.instagram.replace(/^@/,""))}" target="_blank" rel="noopener">Follow @${esc(s.instagram.replace(/^@/,""))} on Instagram</a>`);
   if(s.whatsapp) b.push(`<a class="btn ghost" href="${esc(s.whatsapp)}" target="_blank" rel="noopener">Join our WhatsApp for tonight's lineup</a>`);
@@ -1285,6 +1287,7 @@ function city(cid){
       return `<div class="sect"><h3>Yacht party</h3><span>401 Biscayne Blvd</span></div>`+ys.map(v=>`<a class="venue" href="#/concierge/yachts">${mono(v)}<div class="t"><b>${esc(v.name)}</b><small>${esc(sessionsFor(v,sel)?sessionsFor(v,sel).map(x=>x.label.split(" · ")[0]==="Early"?"Early 6 PM":"9:30 PM").join(" or "):v.time)}</small></div><span class="pill">${v.price.F.dep+v.price.F.due===v.price.M.dep+v.price.M.due?"":"From "}$${Math.min(v.price.F.dep+v.price.F.due, v.price.M.dep+v.price.M.due)}</span></a>`).join(""); })()}
   ${tonight.filter(v=>v.cat==="bus").length||BUS_EVENTS.filter(b=>b.days.includes(dow)).length?`<div class="sect"><h3>${cid==="miami"?"Party bus":"Club & pool crawls"}</h3><span>21+</span></div>${tonight.filter(v=>v.cat==="bus").map(v0=>{ const v=vFor(v0,sel); const a=v.price.F.dep+v.price.F.due, b=v.price.M.dep+v.price.M.due; return `<a class="venue" href="#/pkg/${v.id}?d=${sel}">${v.photos&&VPHOTO[v.photos[0]]?`<div class="mono" style="background:#111 center/cover no-repeat url(${VPHOTO[v.photos[0]]})"></div>`:`<div class="mono" style="background:var(--metal)">B</div>`}<div class="t"><b>${esc(v.eventName||v.name)}</b><small>${esc(v.time)} · ${esc(byDay(v.clubs, sel))}</small></div><span class="pill">${a===b?"":"From "}$${Math.min(a,b)}</span></a>`; }).join("")}${BUS_EVENTS.filter(b=>b.days.includes(dow)).map(b=>`<a class="venue" href="#/concierge/partybus?item=${encodeURIComponent(b.name)}"><div class="mono" style="background:var(--metal)">B</div><div class="t"><b>${esc(b.name)}</b><small>${esc(busWhen(b))}</small></div><span class="pill">Ride</span></a>`).join("")}`:""}
   ${group("dinner","Dinner parties")}
+  ${cid==="paris"?waGroupBox():""}
   ${group("club","Nightclubs")}
   ${c.soon&&c.soon.length?`<div class="sect"><h3>Coming soon</h3><span>${c.soon.length} clubs</span></div><div class="box" style="padding:6px 16px">${c.soon.map(n=>`<div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)"><b>${esc(n)}</b><span style="font-size:11px;color:var(--mute)">Soon</span></div>`).join("")}</div>`:""}
   ${list.every(v=>v.reqOnly)?`<p class="fine" style="margin-top:22px">Send a request for any venue — no payment upfront. We\u2019ll text you to confirm.</p>`:list.some(v=>["club","dinner","day"].includes(v.cat))?`<p class="fine" style="margin-top:22px">GG Elite ladies list is $${CONFIG.ladiesFee} per person, paid online. Dinner parties are $35 total: $${CONFIG.ladiesFee} online + $${CATS.dinner.atVenue} paid at the restaurant.</p>`:`<p class="fine" style="margin-top:22px">Prices only change for holidays and celebrity events. 21+ with valid ID.</p>`}`;
@@ -1301,6 +1304,7 @@ function venue(cid, vid){
       <h1 class="serif">${esc(v.name)}</h1>
       <div class="meta">${v.days.length?v.days.map(d=>DOWL[d]).join(" · "):"Event nights only"}<br>${esc((eventOn(v.id,sel)||{}).time||vTime(v))}</div>
     </div>
+    ${cityOf(v.id)==="paris"?waGroupBox():""}
     ${v.note?`<div class="banner warn" style="margin-top:12px">⏰ <div><b>${esc(v.note)}</b></div></div>`:""}
     ${needsDress(v)?`<a href="#" class="btn ghost" id="dcJump" style="margin-top:12px">View dress code — required for entry</a>`:""}
     ${(GALLERY[v.id]||[]).length?`<div class="gal">${GALLERY[v.id].map(src=>`<img src="${esc(src)}" alt="${esc(v.name)}" loading="lazy" onerror="this.remove()">`).join("")}</div>`:""}
@@ -1975,7 +1979,7 @@ function route(){
     "Tank tops & sleeveless shirts":"Débardeurs et hauts sans manches","Plain white T-shirts":"T-shirts blancs unis","Sneakers for ladies":"Baskets pour les filles",
     "Extremely baggy clothes (ladies)":"Vêtements trop amples (filles)","Stomachs hanging out":"Ventre à l’air",
     "Attire must be fitted and flattering. Overly baggy or improperly fitted clothing will not be permitted — the door has the final say, and no refunds for being turned away over dress code.":"La tenue doit être ajustée et mettre en valeur. Les vêtements trop amples ou mal ajustés sont refusés — la porte a le dernier mot, et aucun remboursement en cas de refus pour la tenue.",
-    "Under $1,000":"Moins de $1,000","Monsieur Cirque at Boum Boum":"Monsieur Cirque au Boum Boum","New Year’s Eve American Ball":"Bal américain du Nouvel An",
+    "Under $1,000":"Moins de $1,000","Join the GG Elite VIP Network on WhatsApp":"Rejoignez le GG Elite VIP Network sur WhatsApp","Paris guest lists, tables and events — updates every week":"Guest lists, tables et soirées à Paris — mises à jour chaque semaine","Join":"Rejoindre","Monsieur Cirque at Boum Boum":"Monsieur Cirque au Boum Boum","New Year’s Eve American Ball":"Bal américain du Nouvel An",
     "Guest list check-in":"Check-in guest list","Confirm your details so your name is at the door.":"Confirmez vos infos pour que votre nom soit à la porte.",
     "Venue":"Club","Night":"Soirée","I am":"Je suis","Female":"Femme","Male":"Homme","Party size":"Nombre de personnes","Occasion":"Occasion","None":"Aucune",
     "Birthday":"Anniversaire","Bachelorette":"EVJF","Promoter":"Promoteur","Instagram (optional)":"Instagram (facultatif)",
