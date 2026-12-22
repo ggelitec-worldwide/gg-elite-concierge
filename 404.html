@@ -517,6 +517,18 @@ const CLOSED = [
    { venue:"vendome", date:"2026-12-31", name:"New Year's Eve at Vendôme", note:"Holiday pricing — ladies $50", fee:50 } */
 /* Event flyers (shown only on the event date, then hidden automatically) */
 const FLYERS = {
+  jones_map:"/img/x/jones_map-7208dd4f.jpg",
+  daerday_nye:"/img/x/daerday_nye-678a84f9.jpg",
+  e11_nye:"/img/x/e11_nye-c3702d45.jpg",
+  gekko_nye:"/img/x/gekko_nye-a3a3f327.jpg",
+  bb_rockwell_xmas:"/img/x/bb_rockwell_xmas-30c61946.jpg",
+  tao_week:"/img/x/tao_week-121b92b2.jpg",
+  tao_hiphop:"/img/x/tao_hiphop-67908072.jpg",
+  daer_alex:"/img/x/daer_alex-0f50559e.jpg",
+  daer_nyemap:"/img/x/daer_nyemap-21a1ac6c.jpg",
+  daerday_nyemap:"/img/x/daerday_nyemap-e44d2065.jpg",
+  liv_matzo:"/img/x/liv_matzo-910b8228.jpg",
+  daer_sunkiss:"/img/x/daer_sunkiss-fdedcd35.jpg",
   suttun:"/img/x/suttun-8be03524.jpg",
   fabolous:"/img/x/fabolous-54e1c412.jpg",
   daerlineup:"/img/x/daerlineup-3301a68a.jpg",
@@ -562,6 +574,31 @@ const FLYERS = {
   dontoliver:"/img/x/dontoliver-53ccffb5.jpg",
 };
 const EVENTS = [
+  // ── Dec 23 – 31 updates ──
+  { venue:"daer", date:"2026-12-25", name:"DAER Nightclub — Christmas Night (Locals)", note:"Friday Dec 25 · Ladies-only guest list · List closes at 12 AM", time:"Doors 10:00 PM · Ladies list closes 12:00 AM" },
+  { venue:"daer", date:"2026-12-26", img:"daer_alex", name:"Alex Sensation — Official Bebeshito After Party", note:"Saturday Dec 26 · Last Saturday of 2026 · Ladies-only guest list · List closes at 12 AM", time:"Doors 10:00 PM · Ladies list closes 12:00 AM" },
+  { venue:"daerday", date:"2026-12-26", name:"DAER Dayclub — Saturday Pool Party (Locals)", note:"Saturday Dec 26 · Ladies-only guest list · List closes at 3 PM", time:"Daytime · Ladies list closes 3:00 PM" },
+  { venue:"daerday", date:"2026-12-27", img:"daer_sunkiss", name:"Sunkiss Sundays at DAER Dayclub", note:"Sunday Dec 27 · Doors 12 PM · Guest list closes at 3 PM", time:"Doors 12:00 PM · Guest list closes 3:00 PM" },
+  { venue:"daer", date:"2026-12-31", img:"daer_nyemap", name:"deadmau5 — New Year\u2019s Eve at DAER Nightclub", note:"Thursday Dec 31 · New Year\u2019s Eve", time:"New Year\u2019s Eve · Hard Rock Hollywood", guys:["NYE table reservations — pick your section below"],
+    tables:{ map:"daer_nyemap", pct:15, plusNote:"Rear sectionals are sold out. Service fee & tax added at the venue.", tiers:[
+      { label:"Side Sectional · up to 8 guests", price:3000 }, { label:"Front Sectional · up to 10 guests", price:4500 },
+      { label:"Rear Dance Floor · up to 10 guests", price:6000 }, { label:"Main Dance Floor · up to 12 guests", price:8000 }, { label:"Rear DJ Booth · up to 12 guests", price:10000 },
+      { label:"Outer VIP DJ Booth · up to 15 guests", price:12500 }, { label:"Inner VIP DJ Booth · up to 15 guests", price:15000 } ] } },
+  { venue:"daerday", date:"2026-12-31", img:"daerday_nye", name:"Wiz Khalifa — NYE 2027 at DAER Dayclub Afterdark", note:"Thursday Dec 31 · Doors 9 PM · Premium open bar 9 PM – 12 AM", time:"Doors 9:00 PM · Premium open bar 9 PM – 12 AM", guys:["NYE table reservations — pick your section below"],
+    tables:{ map:"daerday_nyemap", pct:15, tiers:[
+      { label:"Orbital Section · up to 6 guests", price:1000 }, { label:"Rear Poolside Daybed · up to 6 guests", price:1500 }, { label:"Front Poolside Daybed · up to 8 guests", price:2000 },
+      { label:"Rear Pool Deck Sectional · up to 8 guests", price:3000 }, { label:"Front Pool Deck Sectional · up to 10 guests", price:3500 }, { label:"Cabana · up to 12 guests", price:4000 },
+      { label:"Bungalow · up to 15 guests", price:5000 }, { label:"Front DJ Booth VIP · up to 15 guests", price:6000 } ] } },
+  { venue:"e11even", date:"2026-12-31", img:"e11_nye", name:"Wiz Khalifa — New Year\u2019s Eve at E11EVEN", note:"Thursday Dec 31 · Late-night live performance · Special guest DJ Irie + resident Mister Gray" },
+  { venue:"gekko", date:"2026-12-31", img:"gekko_nye", name:"New Year\u2019s Eve at Gekko — Purple & Mady Minton", note:"Thursday Dec 31 · Sections · Sounds by Purple & Mady Minton" },
+  { venue:"livmia", date:"2026-12-24", img:"liv_matzo", name:"Matzoball x Disco Dreidel ft. Matisyahu at LIV", note:"Thursday Dec 24 · Sounds by Alejandro Glatt, Sam Baroni & DJ Unkommon" },
+  { venue:"boumboum", date:"2026-12-24", img:"bb_rockwell_xmas", name:"Rockwell Hip Hop Quality — Christmas Edition", note:"Thursday Dec 24 · Music by Killerz & Rplay · with Kevin Mic Now" },
+  { venue:"vegascrawl", date:"2026-12-24", img:"tao_hiphop", name:"This Week in Vegas — Worship Thursdays", note:"Thursday Dec 24 · TAO: CLA (Worship Thursdays) · We text you the night\u2019s 2 clubs" },
+  { venue:"vegascrawl", date:"2026-12-25", img:"tao_hiphop", name:"This Week in Vegas — LVP Party 2026", note:"Friday Dec 25 · Marquee: LVP Party 2026 with special guest Sasy · We text you the night\u2019s 2 clubs" },
+  { venue:"vegascrawl", date:"2026-12-26", img:"tao_hiphop", name:"This Week in Vegas — Saturday Lineup", note:"Saturday Dec 26 · TAO: Greg Lopez · Hakkasan: Mike Attack · Omnia: LVP Party 2026 ft. Mashbit & Sijal · We text you the night\u2019s 2 clubs" },
+  { venue:"vegascrawl", date:"2026-12-27", img:"tao_hiphop", name:"This Week in Vegas — Ritual Sundays", note:"Sunday Dec 27 · TAO: Ritual Sundays with DJ Franzen · We text you the night\u2019s 2 clubs" },
+  { venue:"vegasedm", date:"2026-12-25", img:"tao_week", name:"This Week in Vegas — EDM Lineup", note:"Friday Dec 25 · Marquee: LVP Party 2026 with Sasy · We text you the night\u2019s 2 clubs" },
+  { venue:"vegasedm", date:"2026-12-26", img:"tao_week", name:"This Week in Vegas — EDM Lineup", note:"Saturday Dec 26 · Hakkasan: Mike Attack · Omnia: LVP Party 2026 ft. Mashbit & Sijal · Marquee Dayclub Dome: Mike Attack · We text you the night\u2019s 2 clubs" },
   { venue:"goodtime", date:"2026-12-31", img:"gt_nye", time:"Reopens 9:00 PM – late for New Year\u2019s Eve", name:"New Year\u2019s Eve on the Goodtime Rooftop", note:"Thursday Dec 31 · 9 PM – late · PMF, Max Minardi, Sam Brown",
     tables:{ map:"gt_nyemap", pct:15, tiers:[
       { label:"Beach Couch · 601–603, 611–613, 615", quote:true }, { label:"Back Daybed · 401, 701–704", quote:true },
@@ -788,7 +825,10 @@ const VENUES = {
     { id:"habibi",   name:"Habibi",         cat:"dinner", days:[4] },
     { id:"vendome",  name:"Vendôme",        cat:"club",   days:[1,5,6] },
     { id:"mona",     name:"Mona",           cat:"club",   days:[2,4,0] },
-    { id:"jones",    name:"Jones",          cat:"club",   days:[2,5,6] },
+    { id:"jones",    name:"Jones",          cat:"club",   days:[2,5,6],
+      tables:{ map:"jones_map", pct:15, plusNote:"Plus 9% tax and 24% service charge at the venue.", tiers:[
+        { label:"Silver · up to 5 guests", price:1000 }, { label:"Blue · up to 5 guests", price:1500 }, { label:"Red · up to 7 guests", price:2000 },
+        { label:"Purple · up to 10 guests", price:2500 }, { label:"Yellow · up to 10 guests", price:3000 }, { label:"Green · up to 15 guests", price:4000 }, { label:"Pink · up to 15 guests", price:5000 } ] } },
     { id:"coco",     name:"Coco",           cat:"club",   days:[3,5,6] },
     { id:"mynt",     name:"Mynt",           cat:"club",   days:[3,4,5,6] },
     { id:"space",    name:"Club Space",     cat:"club",   days:[5,6], dressCode:false, time:"Ladies arrive before 1:00 AM",
@@ -1331,9 +1371,9 @@ function venue(cid, vid){
       <div class="banner ok" style="margin-top:10px">♛ <div><b>Group leader deal:</b> bringing ${CONFIG.groupDeal.minParty - 1}+ friends? Set the quantity to your friends only — <b>your entry is free</b>.</div></div>`}
     </div>
 
-    ${v.ladiesOnly?"":`<div class="box" id="tblBox">
+    ${v.ladiesOnly&&!tblOf(v,sel)?"":`<div class="box" id="tblBox">
       <h4><span>Gentlemen · ${v.cat==="day"?"Bar tab / entry":"Tables & bar tabs"}</span></h4>
-      <ul class="perks">${(v.guys||cat.guys).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+      <ul class="perks">${((eventOn(v.id,sel)||{}).guys||v.guys||cat.guys).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
       ${tblOf(v,sel)?(T=>`<p style="font-size:14px;line-height:1.5;margin-bottom:10px">${T.map?"Pick your table from the map":"Pick your table"}. A <b>${T.pct}% reservation deposit</b> holds your table — it\u2019s <b>separate from (on top of) the table price</b>, which is paid in full at the venue. We\u2019ll text you the deposit link after you request.</p>${T.map?`<img src="${FLYERS[T.map]}" alt="Table map" data-zoommap style="width:100%;border-radius:12px;margin-bottom:12px;cursor:zoom-in">`:""}${T.plusNote?`<p class="fine" style="text-align:left;margin:-4px 0 10px">${esc(T.plusNote)}</p>`:""}`)(tblOf(v,sel)):`<p style="font-size:14px;line-height:1.5;margin-bottom:12px">Tell us your budget and group — we'll come back with the best option, then send your deposit link to lock it in.</p>`}
       <form id="tf">
         <div class="row2"><div><label>Guys</label><input name="guys" type="number" min="0" max="50" value="2" required></div>
