@@ -577,6 +577,17 @@ const FLYERS = {
   dontoliver:"/img/x/dontoliver-53ccffb5.jpg",
 };
 const EVENTS = [
+  // ── Las Vegas TAO Group week Dec 23–29 ──
+  { venue:"hakkasan", date:"2026-12-23", img:"tao_hiphop", name:"R&BAE Wednesdays with DJ Franzen", note:"Wednesday Dec 23 · Hakkasan" },
+  { venue:"marquee", date:"2026-12-23", img:"tao_week", name:"DMTRI at Marquee", note:"Wednesday Dec 23 · Marquee Las Vegas" },
+  { venue:"tao", date:"2026-12-24", img:"tao_week", name:"Worship Thursdays with CLA", note:"Thursday Dec 24 · TAO Nightclub" },
+  { venue:"marquee", date:"2026-12-25", img:"tao_hiphop", name:"LVP Party 2026 — special guest Sasy", note:"Friday Dec 25 · Marquee Las Vegas" },
+  { venue:"tao", date:"2026-12-26", img:"tao_week", name:"The Night Goes On — Greg Lopez", note:"Saturday Dec 26 · TAO Nightclub" },
+  { venue:"hakkasan", date:"2026-12-26", img:"tao_hiphop", name:"Mike Attack at Hakkasan", note:"Saturday Dec 26 · Hakkasan" },
+  { venue:"omnia", date:"2026-12-26", img:"tao_hiphop", name:"LVP Party 2026 ft. Mashbit & Sijal", note:"Saturday Dec 26 · Omnia" },
+  { venue:"tao", date:"2026-12-27", img:"tao_hiphop", name:"Ritual Sundays with DJ Franzen", note:"Sunday Dec 27 · TAO Nightclub" },
+  { venue:"marquee", date:"2026-12-28", img:"tao_hiphop", name:"Marquee Mondays — DJ Konflikt", note:"Monday Dec 28 · Marquee Las Vegas" },
+  { venue:"omnia", date:"2026-12-29", img:"tao_week", name:"Luis Torres at Omnia", note:"Tuesday Dec 29 · Omnia" },
   // ── Dec 23 – 31 updates ──
   { venue:"daer", date:"2026-12-25", name:"DAER Nightclub — Christmas Night (Locals)", note:"Friday Dec 25 · Ladies-only guest list · List closes at 12 AM", time:"Doors 10:00 PM · Ladies list closes 12:00 AM" },
   { venue:"daer", date:"2026-12-26", img:"daer_alex", name:"Alex Sensation — Official Bebeshito After Party", note:"Saturday Dec 26 · Last Saturday of 2026 · Ladies-only guest list · List closes at 12 AM", time:"Doors 10:00 PM · Ladies list closes 12:00 AM" },
@@ -596,12 +607,6 @@ const EVENTS = [
   { venue:"gekko", date:"2026-12-31", img:"gekko_nye", name:"New Year\u2019s Eve at Gekko — Purple & Mady Minton", note:"Thursday Dec 31 · Sections · Sounds by Purple & Mady Minton" },
   { venue:"livmia", date:"2026-12-24", img:"liv_matzo", name:"Matzoball x Disco Dreidel ft. Matisyahu at LIV", note:"Thursday Dec 24 · Sounds by Alejandro Glatt, Sam Baroni & DJ Unkommon" },
   { venue:"boumboum", date:"2026-12-24", img:"bb_rockwell_xmas", name:"Rockwell Hip Hop Quality — Christmas Edition", note:"Thursday Dec 24 · Music by Killerz & Rplay · with Kevin Mic Now" },
-  { venue:"vegascrawl", date:"2026-12-24", img:"tao_hiphop", name:"This Week in Vegas — Worship Thursdays", note:"Thursday Dec 24 · TAO: CLA (Worship Thursdays) · We text you the night\u2019s 2 clubs" },
-  { venue:"vegascrawl", date:"2026-12-25", img:"tao_hiphop", name:"This Week in Vegas — LVP Party 2026", note:"Friday Dec 25 · Marquee: LVP Party 2026 with special guest Sasy · We text you the night\u2019s 2 clubs" },
-  { venue:"vegascrawl", date:"2026-12-26", img:"tao_hiphop", name:"This Week in Vegas — Saturday Lineup", note:"Saturday Dec 26 · TAO: Greg Lopez · Hakkasan: Mike Attack · Omnia: LVP Party 2026 ft. Mashbit & Sijal · We text you the night\u2019s 2 clubs" },
-  { venue:"vegascrawl", date:"2026-12-27", img:"tao_hiphop", name:"This Week in Vegas — Ritual Sundays", note:"Sunday Dec 27 · TAO: Ritual Sundays with DJ Franzen · We text you the night\u2019s 2 clubs" },
-  { venue:"vegasedm", date:"2026-12-25", img:"tao_week", name:"This Week in Vegas — EDM Lineup", note:"Friday Dec 25 · Marquee: LVP Party 2026 with Sasy · We text you the night\u2019s 2 clubs" },
-  { venue:"vegasedm", date:"2026-12-26", img:"tao_week", name:"This Week in Vegas — EDM Lineup", note:"Saturday Dec 26 · Hakkasan: Mike Attack · Omnia: LVP Party 2026 ft. Mashbit & Sijal · Marquee Dayclub Dome: Mike Attack · We text you the night\u2019s 2 clubs" },
   { venue:"goodtime", date:"2026-12-31", img:"gt_nye", time:"Reopens 9:00 PM – late for New Year\u2019s Eve", name:"New Year\u2019s Eve on the Goodtime Rooftop", note:"Thursday Dec 31 · 9 PM – late · PMF, Max Minardi, Sam Brown",
     tables:{ map:"gt_nyemap", pct:15, tiers:[
       { label:"Beach Couch · 601–603, 611–613, 615", quote:true }, { label:"Back Daybed · 401, 701–704", quote:true },
@@ -899,6 +904,10 @@ const VENUES = {
     */
   ],
   "las-vegas": [
+    { id:"tao", ladies:["Ladies VIP guest list","$25 deposit holds your spot","We text you to confirm + check-in details"], name:"TAO Nightclub", cat:"club", ladiesOnly:true, days:[4,6,0], time:"10:30 PM – 4:00 AM · The Venetian, Las Vegas" },
+    { id:"hakkasan", ladies:["Ladies VIP guest list","$25 deposit holds your spot","We text you to confirm + check-in details"], name:"Hakkasan", cat:"club", ladiesOnly:true, days:[3,6], time:"10:30 PM – 4:00 AM · MGM Grand, Las Vegas" },
+    { id:"omnia", ladies:["Ladies VIP guest list","$25 deposit holds your spot","We text you to confirm + check-in details"], name:"Omnia", cat:"club", ladiesOnly:true, days:[2,6], time:"10:30 PM – 4:00 AM · Caesars Palace, Las Vegas" },
+    { id:"marquee", ladies:["Ladies VIP guest list","$25 deposit holds your spot","We text you to confirm + check-in details"], name:"Marquee Las Vegas", cat:"club", ladiesOnly:true, days:[1,3,5], time:"10:30 PM – 4:00 AM · The Cosmopolitan, Las Vegas" },
     { photos:["tao","drais","marquee","hakkasan","zouk","liv"], id:"vegascrawl", name:"Las Vegas Club Crawl", cat:"bus", days:[4,5,6,0], via:"own", time:"Check-in 10:00 PM",
       price:{ F:{dep:25,due:50}, M:{dep:50,due:50} }, pay:{ F:"vegas_f", M:"vegas_m" }, dueWhere:"at check-in",
       incl:["Free expedited entry into 2 nightclubs","1-hour party bus ride with unlimited alcohol","BYOB available on the party bus"],
