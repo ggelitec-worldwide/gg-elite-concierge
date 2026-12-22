@@ -736,26 +736,26 @@ const VENUES = {
   "paris": [
     { id:"boumboum", name:"Boum Boum", cat:"club", reqOnly:true, days:[2,3,4,5,6], time:"Midnight – 6:00 AM · 37 Av. de Friedland, Paris 8e",
       tables:{ map:"bb_map", pct:15, cur:"\u20ac", minSpend:true, plusNote:"Prices are minimum spend in euros, credited toward bottles at the venue.", tiers:[ { label:"Dance floor table", price:500 }, { label:"VIP table", price:1500 }, { label:"Backstage table", price:3000 } ] },
-      ladies:["Ladies guest list request","No payment to request","We text you to confirm"], reqFine:"No payment now. We\u2019ll text you to confirm availability.",
+      ladiesPrice:"\u20ac25", ladies:["Ladies VIP guest list (girls only)","\u20ac25 deposit per lady to hold your spot","We text you to confirm + deposit link"], reqFine:"No payment now. We\u2019ll text you to confirm, then send your \u20ac25 deposit link.",
       note:"Send a request and we\u2019ll text you to confirm the list, tables and next steps." },
     { id:"larc", name:"L\u2019Arc Paris", cat:"club", reqOnly:true, days:[4,5,6,0], time:"Midnight – 6:00 AM · 12 Rue de Presbourg, Paris 16e (Arc de Triomphe)",
-      ladies:["Ladies guest list request","No payment to request","We text you to confirm"], reqFine:"No payment now. We\u2019ll text you to confirm availability.",
+      ladiesPrice:"\u20ac25", ladies:["Ladies VIP guest list (girls only)","\u20ac25 deposit per lady to hold your spot","We text you to confirm + deposit link"], reqFine:"No payment now. We\u2019ll text you to confirm, then send your \u20ac25 deposit link.",
       note:"Send a request and we\u2019ll text you to confirm the list, tables and next steps." },
     { id:"bridge", name:"Bridge Club", cat:"club", reqOnly:true, days:[0,1,2,3,4,5], time:"Midnight – 6:00 AM · 3 Port des Champs-\u00c9lys\u00e9es, Paris 8e (under Pont Alexandre III)",
-      ladies:["Ladies guest list request","No payment to request","We text you to confirm"], reqFine:"No payment now. We\u2019ll text you to confirm availability.",
+      ladiesPrice:"\u20ac25", ladies:["Ladies VIP guest list (girls only)","\u20ac25 deposit per lady to hold your spot","We text you to confirm + deposit link"], reqFine:"No payment now. We\u2019ll text you to confirm, then send your \u20ac25 deposit link.",
       note:"Send a request and we\u2019ll text you to confirm the list, tables and next steps." },
     { id:"deflower", name:"Deflower", cat:"club", reqOnly:true, days:[1,2,3,4,5,6], time:"11:30 PM – 5:00 AM · 23 Rue de Ponthieu, Paris 8e",
-      ladies:["Ladies guest list request","No payment to request","We text you to confirm"], reqFine:"No payment now. We\u2019ll text you to confirm availability.",
+      ladiesPrice:"\u20ac25", ladies:["Ladies VIP guest list (girls only)","\u20ac25 deposit per lady to hold your spot","We text you to confirm + deposit link"], reqFine:"No payment now. We\u2019ll text you to confirm, then send your \u20ac25 deposit link.",
       note:"Send a request and we\u2019ll text you to confirm the list, tables and next steps." },
     { id:"cova", name:"Cova", cat:"club", reqOnly:true, days:[4,5,6], time:"11:30 PM – 5:30 AM · 67 Rue Pierre Charron, Paris 8e",
       tables:{ pct:15, cur:"\u20ac", minSpend:true, plusNote:"Prices are minimum spend in euros, credited toward bottles at the venue.", tiers:[ { label:"Dance floor table", price:1000 }, { label:"VIP table", price:2500 } ] },
-      ladies:["Ladies guest list request","No payment to request","We text you to confirm"], reqFine:"No payment now. We\u2019ll text you to confirm availability.",
+      ladiesPrice:"\u20ac25", ladies:["Ladies VIP guest list (girls only)","\u20ac25 deposit per lady to hold your spot","We text you to confirm + deposit link"], reqFine:"No payment now. We\u2019ll text you to confirm, then send your \u20ac25 deposit link.",
       note:"Send a request and we\u2019ll text you to confirm the list, tables and next steps." },
     { id:"yoyo", name:"YOYO – Palais de Tokyo", cat:"club", reqOnly:true, days:[4,5,6], time:"11:00 PM – 5:00 AM · 13 Av. du Pr\u00e9sident Wilson, Paris 16e",
-      ladies:["Ladies guest list request","No payment to request","We text you to confirm"], reqFine:"No payment now. We\u2019ll text you to confirm availability.",
+      ladiesPrice:"\u20ac25", ladies:["Ladies VIP guest list (girls only)","\u20ac25 deposit per lady to hold your spot","We text you to confirm + deposit link"], reqFine:"No payment now. We\u2019ll text you to confirm, then send your \u20ac25 deposit link.",
       note:"Send a request and we\u2019ll text you to confirm the list, tables and next steps." },
     { id:"lanua", name:"La Nua", cat:"club", reqOnly:true, days:[6], time:"11:30 PM – 5:30 AM · 32 Rue de Tilsitt, Paris 17e",
-      ladies:["Ladies guest list request","No payment to request","We text you to confirm"], reqFine:"No payment now. We\u2019ll text you to confirm availability.",
+      ladiesPrice:"\u20ac25", ladies:["Ladies VIP guest list (girls only)","\u20ac25 deposit per lady to hold your spot","We text you to confirm + deposit link"], reqFine:"No payment now. We\u2019ll text you to confirm, then send your \u20ac25 deposit link.",
       note:"Send a request and we\u2019ll text you to confirm the list, tables and next steps." },
   ],
   "new-york": [
@@ -1315,7 +1315,7 @@ function venue(cid, vid){
     ${!eventOn(v.id,sel)&&v.weekly&&v.weekly[fromIso(sel).getDay()]?(w=>`<a class="ev" style="margin-top:14px"><b>${esc(w.name)}</b><small>Every ${DOWL[fromIso(sel).getDay()]}</small>${evImg(w)}</a>`)(v.weekly[fromIso(sel).getDay()]):""}
     ${eventOn(v.id,sel)?`<a class="ev" style="margin-top:14px"><b>${esc(eventOn(v.id,sel).name)}</b><small>${pretty(sel)}${eventOn(v.id,sel).note?` · ${esc(eventOn(v.id,sel).note)}`:""}</small>${evImg(eventOn(v.id,sel))}</a>`:""}
     <div class="box">
-      <h4><span>Ladies · GG Elite list</span><span class="price">${v.reqOnly?"Request":`$${feeFor(v.id,sel)+(cat.atVenue||0)}`}</span></h4>
+      <h4><span>Ladies · GG Elite list</span><span class="price">${v.ladiesPrice?esc(v.ladiesPrice):v.reqOnly?"Request":`$${feeFor(v.id,sel)+(cat.atVenue||0)}`}</span></h4>
       <ul class="perks">${(v.ladies||cat.ladies).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
       ${cat.atVenue?`<div class="banner warn" style="margin:0 0 14px">✦ <div><b>$${total(v)} per lady:</b> $${CONFIG.ladiesFee} now to reserve your seat, plus <b>$${cat.atVenue} paid when you arrive at ${esc(v.name)}</b>.</div></div>`:""}
       ${v.reqOnly?`<form id="lf">
@@ -1979,7 +1979,7 @@ function route(){
     "Tank tops & sleeveless shirts":"Débardeurs et hauts sans manches","Plain white T-shirts":"T-shirts blancs unis","Sneakers for ladies":"Baskets pour les filles",
     "Extremely baggy clothes (ladies)":"Vêtements trop amples (filles)","Stomachs hanging out":"Ventre à l’air",
     "Attire must be fitted and flattering. Overly baggy or improperly fitted clothing will not be permitted — the door has the final say, and no refunds for being turned away over dress code.":"La tenue doit être ajustée et mettre en valeur. Les vêtements trop amples ou mal ajustés sont refusés — la porte a le dernier mot, et aucun remboursement en cas de refus pour la tenue.",
-    "Under $1,000":"Moins de $1,000","Join the GG Elite VIP Network on WhatsApp":"Rejoignez le GG Elite VIP Network sur WhatsApp","Paris guest lists, tables and events — updates every week":"Guest lists, tables et soirées à Paris — mises à jour chaque semaine","Join":"Rejoindre","Monsieur Cirque at Boum Boum":"Monsieur Cirque au Boum Boum","New Year’s Eve American Ball":"Bal américain du Nouvel An",
+    "Under $1,000":"Moins de $1,000","Ladies VIP guest list (girls only)":"Guest list VIP (filles uniquement)","€25 deposit per lady to hold your spot":"Acompte de 25 € par fille pour garder votre place","We text you to confirm + deposit link":"On vous confirme + lien d’acompte par SMS / WhatsApp","No payment now. We’ll text you to confirm, then send your €25 deposit link.":"Aucun paiement maintenant. On vous confirme, puis on vous envoie le lien d’acompte de 25 €.","Join the GG Elite VIP Network on WhatsApp":"Rejoignez le GG Elite VIP Network sur WhatsApp","Paris guest lists, tables and events — updates every week":"Guest lists, tables et soirées à Paris — mises à jour chaque semaine","Join":"Rejoindre","Monsieur Cirque at Boum Boum":"Monsieur Cirque au Boum Boum","New Year’s Eve American Ball":"Bal américain du Nouvel An",
     "Guest list check-in":"Check-in guest list","Confirm your details so your name is at the door.":"Confirmez vos infos pour que votre nom soit à la porte.",
     "Venue":"Club","Night":"Soirée","I am":"Je suis","Female":"Femme","Male":"Homme","Party size":"Nombre de personnes","Occasion":"Occasion","None":"Aucune",
     "Birthday":"Anniversaire","Bachelorette":"EVJF","Promoter":"Promoteur","Instagram (optional)":"Instagram (facultatif)",
