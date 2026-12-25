@@ -416,6 +416,17 @@ body[data-r=narrow] .qrbox ~ .btn{max-width:380px;margin-left:auto;margin-right:
 .stats .btn{margin-top:18px}
 @media (min-width:960px){.stats{padding:44px 48px;margin-top:48px}.nums b{font-size:56px}.nums span{font-size:12px}.occ{grid-template-columns:repeat(3,1fr)}}
 
+
+.photoBox{margin-top:6px}
+.photoPick{display:flex;gap:12px;align-items:center;padding:12px;border:1.5px dashed var(--gold2,#b8862f);border-radius:14px;cursor:pointer;text-transform:none;letter-spacing:0;color:var(--text);font-weight:500;font-size:14px;line-height:1.35}
+.photoPick small{color:var(--mute);font-size:12px}
+.photoPrev{flex:0 0 64px;width:64px;height:64px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(184,134,47,.12)}
+.photoPrev img{width:100%;height:100%;object-fit:cover}
+.photoBox.need .photoPick{border-color:#d33;background:rgba(221,51,51,.06)}
+img.doorPic{width:46px;height:46px;border-radius:50%;object-fit:cover;float:left;margin:0 10px 4px 0;cursor:zoom-in;border:2px solid var(--gold2,#b8862f)}
+.picView{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:zoom-out}
+.picView img{max-width:92vw;max-height:80vh;border-radius:12px}
+.picView small{color:#fff;font-size:16px}
 </style>
 <script>window.QR_SITE="/img/x/qr_site-df22f7c7.webp";window.QR_CHECKIN="/img/x/qr_checkin-d2fadf7f.webp";</script>
 <script>window.LOGO="/img/x/logo-17f0f041.webp";(function(r){r.setProperty("--logo","url("+LOGO+")");r.setProperty("--hero","url(/img/x/hero-e3f7f1d7.jpg)")})(document.documentElement.style);</script>
@@ -1208,13 +1219,13 @@ function notify(subject, obj){
 async function saveEntry(entry){
   const f = await getFb();
   if(f){ try{ await f.fs.addDoc(f.fs.collection(f.db,"guestlist"), {...entry, createdAt: f.fs.serverTimestamp()}); }catch(e){ console.warn("Firestore check-in save failed",e); } }
-  const local = store.get("nl_entries",[]); local.unshift({...entry, createdAt: Date.now()}); store.set("nl_entries", local.slice(0,200));
+  const local = store.get("nl_entries",[]); local.unshift({...entry, photo: entry.photo?"(uploaded)":undefined, createdAt: Date.now()}); store.set("nl_entries", local.slice(0,200));
   notify(`✅ Check-in: ${entry.name} — ${entry.venueName}, ${pretty(entry.date)}`, {
     Venue: entry.venueName, Night: pretty(entry.date), Session: sessLabel(venueById(entry.venue), entry.date, entry.session),
     Name: entry.name, Phone: entry.phone, Gender: entry.gender==="M"?"Male":"Female", Party: entry.partySize, Guests: entry.guests,
     Occasion: entry.occasion, Package: entry.package, "Group leader": entry.groupLeader?"Yes":"", Instagram: entry.instagram,
     "Referred by": entry.refBy, Paid: entry.paid?"Yes (Stripe)":"NO PAYMENT — check", "Stripe session": entry.stripeSession,
-    Confirmation: entry.code, "Line for promoter": `${entry.name.toUpperCase()}${entry.partySize>1?` (+${entry.partySize-1})`:""} | ${entry.phone} | ${entry.gender} | ${entry.venueName.toUpperCase()}` });
+    Photo: entry.photo?"Uploaded — see dashboard":"", Confirmation: entry.code, "Line for promoter": `${entry.name.toUpperCase()}${entry.partySize>1?` (+${entry.partySize-1})`:""} | ${entry.phone} | ${entry.gender} | ${entry.venueName.toUpperCase()}` });
 }
 
 /* =========================================================
@@ -1386,6 +1397,7 @@ function venue(cid, vid){
         <div><label>Arrival time</label><input name="arrive" maxlength="20" placeholder="e.g. 11 PM"></div></div>
         <label>Full name</label><input name="name" required maxlength="60" autocomplete="name">
         <label>Phone</label><input name="phone" type="tel" required maxlength="20" autocomplete="tel">
+        ${photoField("lPhoto")}
         <div style="height:14px"></div>
         <button class="btn rose" id="lsub">Request the list — ${pretty(sel)}</button>
         <p class="fine">${v.reqFine?esc(v.reqFine):`No payment now. We'll text you to confirm, then send your $${CONFIG.ladiesFee} deposit link.`}</p>
@@ -1437,11 +1449,13 @@ function venue(cid, vid){
       const summary = `GG Elite table request — ${v.name}, ${pretty(sel)}\n${r.details.Guys} guys / ${r.details.Ladies} ladies ${r.details.Table?`· ${r.details.Table} (${r.details.Price}) · Deposit ${r.details[Object.keys(r.details).find(k=>/deposit/i.test(k))]}`:`· Budget ${r.details.Budget}`}${r.details.Bottles?`\n${r.details.Bottles}`:""}\n${r.name} · ${r.phone}`;
       $("#tblBox").innerHTML = `<h4><span>Request received</span></h4><p class="lead" style="font-size:14px">We'll text ${esc(r.phone)} with options for your budget. Once you approve, you'll get a deposit link to lock in the table.</p><pre class="list">${esc(summary)}</pre><a class="btn" style="margin-top:12px" href="${sms(CONFIG.promoter.sms, summary)}">Text it to ${esc(CONFIG.promoter.name)} now</a>`;
     };
+    const lPic = wirePhoto("lPhoto");
     if($("#lf")) $("#lf").onsubmit = async e => {
       e.preventDefault(); const fd=new FormData(e.target);
+      if(!lPic()){ $("#lPhotoBox").classList.add("need"); $("#lPhotoBox").scrollIntoView({block:"center",behavior:"smooth"}); return toast("Please upload your photo for the door"); }
       const r = { type:"request", promoter:CONFIG.promoter.name, service:"ladies", serviceName:`Ladies list — ${v.name}`, venue:v.id, date:sel,
         name:fd.get("name").trim(), phone:fd.get("phone").trim(), notes:"",
-        details:{ Night:pretty(sel), Ladies:fd.get("ladies"), ...(fd.get("arrive").trim()?{Arrival:fd.get("arrive").trim()}:{}) }, status:"new" };
+        details:{ Night:pretty(sel), Ladies:fd.get("ladies"), ...(fd.get("arrive").trim()?{Arrival:fd.get("arrive").trim()}:{}) }, photo:lPic(), status:"new" };
       $("#lsub").disabled=true; $("#lsub").textContent="Sending…";
       try{ await saveRequest(r); }catch(err){ console.error(err); $("#lsub").disabled=false; $("#lsub").textContent="Request the list"; return toast("Couldn't send — try again"); }
       const summary = `GG Elite ladies request — ${v.name}, ${pretty(sel)}\n${r.details.Ladies} ladies${r.details.Arrival?` · arriving ${r.details.Arrival}`:""}\n${r.name} · ${r.phone}`;
@@ -1500,6 +1514,7 @@ function checkin(){
     <label>Names of your group (optional)</label>
     <textarea name="guests" rows="2" maxlength="400" placeholder="One per line"></textarea>
     <div id="pkgBox"></div>
+    <div id="fPhotoWrap">${photoField("fPhoto")}</div>
     <label>Instagram (optional)</label>
     <input name="ig" maxlength="40" placeholder="@handle">
     <label>Referral code (optional)</label>
@@ -1517,6 +1532,9 @@ function checkin(){
     $("#pkgBox").innerHTML = pk && !v.price ? `<label class="pkg" style="display:block;text-transform:none;letter-spacing:0;color:var(--text);font-weight:500"><input type="checkbox" name="pkg" value="${pk.id}" style="width:20px;height:20px;accent-color:#b8862f;vertical-align:middle;margin-right:8px"><b>Add the ${esc(pk.name)} — $${pk.price}</b><ul class="perks">${pk.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></label>` : ""; };
   const drawGrp = () => { const n=Number($('#f input[name="party"]').value)||1;
     $("#grpNote").innerHTML = gender==="F" && !v.price && n>=CONFIG.groupDeal.minParty ? `♛ <b>Group leader deal applies</b> — you pay for ${n-1}, your entry is free.` : ""; };
+  const fPic = wirePhoto("fPhoto");
+  const drawPhoto = () => { $("#fPhotoWrap").style.display = gender==="F" ? "" : "none"; };
+  drawPhoto();
   $('#f select[name="occasion"]').onchange = drawPkg;
   $('#f input[name="party"]').oninput = drawGrp;
   const drawSess = () => { const ss = sessionsFor(v, $("#dSel").value);
@@ -1524,9 +1542,10 @@ function checkin(){
   guardDate($("#dSel"), v, ()=>drawSess()); drawSess();
   drawChk();
   $("#vSel").onchange = e => { v = venueById(e.target.value); $("#dSel").value = startD(v); guardDate($("#dSel"), v, ()=>drawSess()); drawSess(); drawChk(); drawPkg(); drawGrp(); };
-  $("#g").onclick = e => { const b=e.target.closest("[data-g]"); if(!b) return; gender=b.dataset.g; $("#g").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); drawGrp(); };
+  $("#g").onclick = e => { const b=e.target.closest("[data-g]"); if(!b) return; gender=b.dataset.g; $("#g").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); drawGrp(); drawPhoto(); };
   $("#f").onsubmit = async e => {
     e.preventDefault();
+    if(gender==="F" && !fPic()){ $("#fPhotoBox").classList.add("need"); $("#fPhotoBox").scrollIntoView({block:"center",behavior:"smooth"}); return toast("Please upload your photo for the door"); }
     const f = new FormData(e.target);
     const entry = {
       promoter: CONFIG.promoter.name, city: cityOf(v.id), venue: v.id, venueName: v.name,
@@ -1536,7 +1555,8 @@ function checkin(){
       occasion: f.get("occasion")||"", package: f.get("pkg")||"", refBy: normCode(f.get("ref")), smsOptIn: !!f.get("remind"),
       session: (f.get("sess") || (sessionsFor(v, f.get("date"))||[{}])[0].k || ""),
       groupLeader: gender==="F" && !v.price && (Number(f.get("party"))||1) >= CONFIG.groupDeal.minParty,
-      dressCodeAgreed: needsDress(v) ? !!f.get("dress") : null, stripeSession: sid, paid: !!sid, code: code()
+      dressCodeAgreed: needsDress(v) ? !!f.get("dress") : null, stripeSession: sid, paid: !!sid, code: code(),
+      ...(gender==="F" && fPic() ? { photo: fPic() } : {})
     };
     $("#sub").disabled = true; $("#sub").textContent = "Saving…";
     try { await saveEntry(entry); }
@@ -1774,11 +1794,41 @@ function service(id){
   };
 }
 
+/* ===== Ladies door photo (compressed in the browser, saved with the booking) ===== */
+const photoField = (id) => `<div class="photoBox" id="${id}Box">
+  <label>Your photo (required for ladies)</label>
+  <label class="photoPick" for="${id}"><span class="photoPrev" id="${id}Prev">📷</span><span><b>Upload a clear selfie</b><br><small>So the door knows exactly who you are when you arrive.</small></span></label>
+  <input type="file" id="${id}" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px">
+</div>`;
+function readPhoto(file, max=480, q=0.7){
+  return new Promise((res,rej)=>{
+    if(!file || !/^image\//.test(file.type||"image/")) return rej(new Error("not an image"));
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { const k = Math.min(1, max/Math.max(img.width,img.height));
+      const c = document.createElement("canvas"); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
+      let d = c.toDataURL("image/jpeg", q); if(d.length>300000) d = c.toDataURL("image/jpeg", 0.5); res(d); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("bad image")); };
+    img.src = url;
+  });
+}
+function wirePhoto(id){
+  const inp = $("#"+id); if(!inp) return () => null;
+  let data = null;
+  inp.onchange = async () => { const f = inp.files && inp.files[0]; if(!f) return;
+    try{ data = await readPhoto(f); $("#"+id+"Prev").innerHTML = `<img src="${data}" alt="">`; $("#"+id+"Box").classList.remove("need"); }
+    catch{ data = null; toast("That file isn't a photo — try another"); } };
+  return () => data;
+}
+const photoThumb = (src, name="") => src ? `<img class="doorPic" src="${src}" alt="${esc(name)}" data-big="1">` : "";
+
+document.addEventListener("click", e => { const im = e.target.closest && e.target.closest("img.doorPic[data-big]"); if(!im) return;
+  const o = document.createElement("div"); o.className="picView"; o.innerHTML=`<img src="${im.src}" alt=""><small>${esc(im.alt||"")}</small>`; o.onclick=()=>o.remove(); document.body.appendChild(o); });
 async function saveRequest(r){
   const f = await getFb();
   if(f){ try{ await f.fs.addDoc(f.fs.collection(f.db,"requests"), {...r, createdAt: f.fs.serverTimestamp()}); }catch(e){ console.warn("Firestore request save failed",e); } }
-  const local = store.get("nl_requests",[]); local.unshift({...r, createdAt: Date.now()}); store.set("nl_requests", local.slice(0,100));
-  notify(`📩 ${r.serviceName}: ${r.name}`, { Request: r.serviceName, Name: r.name, Phone: r.phone, Details: r.details, Notes: r.notes });
+  const local = store.get("nl_requests",[]); local.unshift({...r, photo: r.photo?"(uploaded)":undefined, createdAt: Date.now()}); store.set("nl_requests", local.slice(0,100));
+  notify(`📩 ${r.serviceName}: ${r.name}`, { Request: r.serviceName, Name: r.name, Phone: r.phone, Details: r.details, Notes: r.notes, Photo: r.photo?"Uploaded — see dashboard":"" });
 }
 
 /* ===== 4-digit passcode (second lock on the dashboard) ===== */
@@ -1897,7 +1947,7 @@ async function admin(){
         <div><div class="serif" style="font-size:30px;color:var(--gold2)">$${online}</div><small style="color:var(--mute)">paid online</small></div>
       </div>
       ${list.length?`<table style="margin-top:14px"><tr><th>Guest</th><th>Venue</th><th>Pay</th></tr>
-        ${list.map(r=>`<tr><td><b>${esc(r.name)}</b>${r.partySize>1?` +${r.partySize-1}`:""}<br><span style="color:var(--mute)">${esc(r.phone)} · ${r.gender}${r.occasion?` · ${esc(r.occasion)}`:""}</span><br>${reviewLinks(r.phone, r.name, r.venueName)}<br>
+        ${list.map(r=>`<tr><td>${photoThumb(r.photo&&r.photo.startsWith("data:")?r.photo:"", r.name)}<b>${esc(r.name)}</b>${r.partySize>1?` +${r.partySize-1}`:""}<br><span style="color:var(--mute)">${esc(r.phone)} · ${r.gender}${r.occasion?` · ${esc(r.occasion)}`:""}</span><br>${reviewLinks(r.phone, r.name, r.venueName)}<br>
         ${r.groupLeader?`<span class="tag">Group leader</span>`:""}${r.package?`<span class="tag">${esc((PACKAGES.find(p=>p.id===r.package)||{}).name||r.package)}</span>`:""}${r.refBy?`<span class="tag blue">Ref ${esc(r.refBy)}</span>`:""}</td>
         <td>${esc(r.venueName)}</td><td><span class="dot" style="background:${r.verified?"var(--ok)":r.paid?"#1f7ae0":"var(--warn)"}"></span>${r.verified?`Verified${r.paidAmount?` $${r.paidAmount}`:""}`:r.paid?"Paid*":"Check"}</td></tr>`).join("")}</table>
         <pre class="list">${esc(lines)}</pre>
@@ -1918,7 +1968,7 @@ async function admin(){
         el.innerHTML = rs.length ? rs.slice(0,15).map(r=>`<div class="lb"><span><b>${esc(r.name||r.code)}</b> <span class="tag blue">${esc(r.code)}</span>${r.phone?`<br><span style="color:var(--mute);font-size:12.5px">${esc(r.phone)}</span>`:""}</span><span>${r.count} ${r.count>=CONFIG.referral.need?`<span class="tag">Reward earned</span>`:""}</span></div>`).join("") : `<div class="empty">No referrals yet.</div>`;
       }).catch(()=>{ const el=$("#refs"); if(el) el.innerHTML=`<div class="empty">Couldn't load referrals.</div>`; });
       loadReqs().then(rs=>{ const el=$("#reqs"); if(!el) return;
-        el.innerHTML = rs.length ? rs.map(q=>`<div class="req"><b>${esc(q.serviceName)}</b> · ${esc(q.name)}<br>
+        el.innerHTML = rs.length ? rs.map(q=>`<div class="req">${photoThumb(q.photo&&q.photo.startsWith("data:")?q.photo:"", q.name)}<b>${esc(q.serviceName)}</b> · ${esc(q.name)}<br>
           <span style="color:var(--mute)">${Object.entries(q.details||{}).map(([k,v])=>`${esc(k)}: ${esc(v)}`).join(" · ")}${q.notes?` · ${esc(q.notes)}`:""}</span><br>
           <a href="${sms(q.phone, `Hi ${q.name.split(" ")[0]}, this is ${CONFIG.promoter.name} with GG Elite Concierge about your ${q.serviceName} request. `)}" style="color:var(--gold2);font-weight:700">Text ${esc(q.phone)} →</a><br>${reviewLinks(q.phone, q.name, (q.serviceName||"").split(" — ").slice(1).join(" — ").replace(/ — PAID$/,""))}
           ${q.service==="ladies"?` &nbsp;·&nbsp; <a href="${sms(q.phone, `Hi ${q.name.split(" ")[0]}, you're confirmed for the GG Elite list${q.details?.Night?` for ${q.details.Night}`:""}. Here's your $${CONFIG.ladiesFee} deposit link to lock it in: ${L25}`)}" style="color:#1456b8;font-weight:700">Send $${CONFIG.ladiesFee} deposit →</a>`:""}
@@ -2045,7 +2095,7 @@ function route(){
     "Under $1,000":"Moins de $1,000","Ladies VIP guest list (girls only)":"Guest list VIP (filles uniquement)","€25 deposit per lady to hold your spot":"Acompte de 25 € par fille pour garder votre place","We text you to confirm + deposit link":"On vous confirme + lien d’acompte par SMS / WhatsApp","No payment now. We’ll text you to confirm, then send your €25 deposit link.":"Aucun paiement maintenant. On vous confirme, puis on vous envoie le lien d’acompte de 25 €.","Join the GG Elite VIP Network on WhatsApp":"Rejoignez le GG Elite VIP Network sur WhatsApp","Paris guest lists, tables and events — updates every week":"Guest lists, tables et soirées à Paris — mises à jour chaque semaine","Join":"Rejoindre","Monsieur Cirque at Boum Boum":"Monsieur Cirque au Boum Boum","New Year’s Eve American Ball":"Bal américain du Nouvel An",
     "Guest list check-in":"Check-in guest list","Confirm your details so your name is at the door.":"Confirmez vos infos pour que votre nom soit à la porte.",
     "Venue":"Club","Night":"Soirée","I am":"Je suis","Female":"Femme","Male":"Homme","Party size":"Nombre de personnes","Occasion":"Occasion","None":"Aucune",
-    "Birthday":"Anniversaire","Bachelorette":"EVJF","Promoter":"Promoteur","Instagram (optional)":"Instagram (facultatif)",
+    "Birthday":"Anniversaire","Bachelorette":"EVJF","Promoter":"Promoteur","Instagram (optional)":"Instagram (facultatif)","Your photo (required for ladies)":"Votre photo (obligatoire pour les filles)","Upload a clear selfie":"Ajoutez un selfie bien net","So the door knows exactly who you are when you arrive.":"Pour que la porte sache exactement qui vous êtes à votre arrivée.","Please upload your photo for the door":"Merci d'ajouter votre photo pour la porte","That file isn't a photo — try another":"Ce fichier n'est pas une photo — essayez-en une autre",
     "Names of your group (optional)":"Noms de votre groupe (facultatif)","Referral code (optional)":"Code de parrainage (facultatif)",
     "Text me reminders about this booking (msg & data rates may apply; reply STOP to opt out).":"Recevoir des rappels par SMS pour cette réservation (frais opérateur possibles ; répondez STOP pour arrêter).",
     "Your info only goes to GG Elite Concierge for the guest list.":"Vos infos vont uniquement à GG Elite Concierge pour la guest list.",
@@ -2117,7 +2167,7 @@ function route(){
     "Factory Town is an event hall — it’s only open on event nights. Upcoming shows are posted here as they’re announced. 18+ (check each event).":"Factory Town es una sala de eventos — solo abre en noches de evento. Los próximos shows se publican aquí al anunciarse. 18+ (revisa cada evento).",
     "Arrival time":"Hora de llegada","Full name":"Nombre completo","Phone":"Teléfono","Table":"Mesa","Budget":"Presupuesto","Guests":"Invitados","Date":"Fecha","Notes (optional)":"Notas (opcional)",
     "Bottles / preferences (optional)":"Botellas / preferencias (opcional)","Your offer ($)":"Tu oferta ($)","Occasion":"Ocasión","Occasion (optional)":"Ocasión (opcional)","None":"Ninguna","Other":"Otra",
-    "Birthday":"Cumpleaños","Bachelorette":"Despedida de soltera","Promoter":"Promotor","Instagram (optional)":"Instagram (opcional)","Names of your group (optional)":"Nombres de tu grupo (opcional)",
+    "Birthday":"Cumpleaños","Bachelorette":"Despedida de soltera","Promoter":"Promotor","Instagram (optional)":"Instagram (opcional)","Your photo (required for ladies)":"Tu foto (obligatoria para chicas)","Upload a clear selfie":"Sube una selfie clara","So the door knows exactly who you are when you arrive.":"Para que en la puerta sepan exactamente quién eres al llegar.","Please upload your photo for the door":"Sube tu foto para la puerta","That file isn't a photo — try another":"Ese archivo no es una foto — prueba otra","Names of your group (optional)":"Nombres de tu grupo (opcional)",
     "Referral code (optional)":"Código de referido (opcional)","Venue":"Lugar","Night":"Noche","I am":"Soy","Party size":"Tamaño del grupo","Group size":"Tamaño del grupo",
     "Tell us your budget and group — we'll come back with the best option, then send your deposit link to lock it in.":"Dinos tu presupuesto y tu grupo — te damos la mejor opción y luego te enviamos el enlace de depósito para asegurarla.",
     "Pick your table from the map. A":"Elige tu mesa en el mapa. Un","Pick your table. A":"Elige tu mesa. Un","holds your table — it’s":"aparta tu mesa — es",
