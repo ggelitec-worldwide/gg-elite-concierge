@@ -494,7 +494,7 @@ const L50 = "https://buy.stripe.com/eVq6oGcze3fNdpb1wv0Ny0l";   // $50 deposit (
 const LPKG = "https://buy.stripe.com/28EdR89n217Fcl71wv0Ny0m";  // $50 Celebration Package
 const PAY = {
   // Ladies VIP list — $25
-  goodtime: L25, baoli: L25, queen: L25, habibi: L25, vendome: L25,
+  goodtime: L25, baoli: L25, kiki: L25, queen: L25, habibi: L25, vendome: L25,
   mona: L25, jones: L25, coco: L25, mynt: L25, space: L25,
   daer: L25, daerday: L25, gekko: L25, rosasky: L25, livmia: L25, factorytown: L25,
   // Yacht party
@@ -528,6 +528,14 @@ const CLOSED = [
    { venue:"vendome", date:"2026-12-31", name:"New Year's Eve at Vendôme", note:"Holiday pricing — ladies $50", fee:50 } */
 /* Event flyers (shown only on the event date, then hidden automatically) */
 const FLYERS = {
+  m2_resistance:"/img/x/m2_resistance-993b0e3f.jpg",
+  m2_devault:"/img/x/m2_devault-a9843ca2.jpg",
+  daer_allday:"/img/x/daer_allday-89b1aed9.jpg",
+  bb_cirque26:"/img/x/bb_cirque26-4887af54.jpg",
+  crawl_weekend:"/img/x/crawl_weekend-c7e2ba52.jpg",
+  gekko_melo1:"/img/x/gekko_melo1-c2983315.jpg",
+  gekko_mario29:"/img/x/gekko_mario29-08dd1b05.jpg",
+  gekko_nyeweek:"/img/x/gekko_nyeweek-66614b0d.jpg",
   daer_map:"/img/x/daer_map-270b0494.jpg",
   daerday_map:"/img/x/daerday_map-47789dee.jpg",
   vendome_map:"/img/x/vendome_map-a238497d.jpg",
@@ -588,6 +596,18 @@ const FLYERS = {
   dontoliver:"/img/x/dontoliver-53ccffb5.jpg",
 };
 const EVENTS = [
+  { venue:"gekko", date:"2026-12-29", img:"gekko_mario29", name:"NYE Week: Mario Duran at Gekko", note:"Tuesday Dec 29 · Sounds by Mario Duran" },
+  { venue:"gekko", date:"2027-01-01", img:"gekko_melo1", name:"NYE Week: Melo at Gekko", note:"Friday Jan 1 · Sounds by Melo" },
+  { venue:"gekko", date:"2027-01-02", img:"gekko_nyeweek", name:"NYE Week: Ritual · Purple at Gekko", note:"Saturday Jan 2 · Ritual presents Purple" },
+  { venue:"m2", date:"2026-12-31", img:"m2_devault", name:"Devault — New Year\u2019s Eve at M2", note:"Thursday Dec 31 · with Doubletapp · Doors 9 PM – 5 AM · 21+" },
+  { venue:"m2", date:"2027-01-02", img:"m2_resistance", name:"Resistance Miami: CamelPhat (3-hour set)", note:"Saturday Jan 2 · with Dreya V & Rod B" },
+  { venue:"boumboum", date:"2026-12-26", img:"bb_cirque26", name:"Monsieur Cirque — Christmas Edition", note:"Saturday Dec 26 · Music by Scipion" },
+  { venue:"crawl", date:"2026-12-25", img:"crawl_weekend", name:"Miami Club Crawl — Clevelander → Revenge", note:"Friday · Clevelander 10 PM – 12 AM · Party bus 12 – 1 AM · Revenge 1 AM – close", clubs:"Clevelander → Revenge" },
+  { venue:"crawl", date:"2026-12-26", name:"Miami Club Crawl — Clevelander → Booby Trap", note:"Saturday · Clevelander 10 PM – 12 AM · Party bus 12 – 1 AM · Booby Trap 1 AM – close", clubs:"Clevelander → Booby Trap" },
+  { venue:"crawl", date:"2026-12-27", name:"Miami Club Crawl — Clevelander → Revenge", note:"Sunday · Clevelander 10 PM – 12 AM · Party bus 12 – 1 AM · Revenge 1 AM – close", clubs:"Clevelander → Revenge" },
+  { venue:"crawl", date:"2027-01-01", name:"Miami Club Crawl — Clevelander → Revenge", note:"Friday · Clevelander 10 PM – 12 AM · Party bus 12 – 1 AM · Revenge 1 AM – close", clubs:"Clevelander → Revenge" },
+  { venue:"crawl", date:"2027-01-02", name:"Miami Club Crawl — Clevelander → Booby Trap", note:"Saturday · Clevelander 10 PM – 12 AM · Party bus 12 – 1 AM · Booby Trap 1 AM – close", clubs:"Clevelander → Booby Trap" },
+  { venue:"crawl", date:"2027-01-03", name:"Miami Club Crawl — Clevelander → Revenge", note:"Sunday · Clevelander 10 PM – 12 AM · Party bus 12 – 1 AM · Revenge 1 AM – close", clubs:"Clevelander → Revenge" },
   // ── Las Vegas TAO Group week Dec 23–29 ──
   { venue:"hakkasan", date:"2026-12-23", img:"tao_hiphop", name:"R&BAE Wednesdays with DJ Franzen", note:"Wednesday Dec 23 · Hakkasan" },
   { venue:"marquee", date:"2026-12-23", img:"tao_week", name:"DMTRI at Marquee", note:"Wednesday Dec 23 · Marquee Las Vegas" },
@@ -600,7 +620,7 @@ const EVENTS = [
   { venue:"marquee", date:"2026-12-28", img:"tao_hiphop", name:"Marquee Mondays — DJ Konflikt", note:"Monday Dec 28 · Marquee Las Vegas" },
   { venue:"omnia", date:"2026-12-29", img:"tao_week", name:"Luis Torres at Omnia", note:"Tuesday Dec 29 · Omnia" },
   // ── Dec 23 – 31 updates ──
-  { venue:"daer", date:"2026-12-25", name:"DAER Nightclub — Christmas Night (Locals)", note:"Friday Dec 25 · Ladies-only guest list · List closes at 12 AM", time:"Doors 10:00 PM · Ladies list closes 12:00 AM" },
+  { venue:"daer", date:"2026-12-25", img:"daer_allday", name:"All Day K at DAER Nightclub — Christmas Night", note:"Friday Dec 25 · Doors 10 PM · Ladies-only guest list · List closes at 12 AM", time:"Doors 10:00 PM · Ladies list closes 12:00 AM" },
   { venue:"daer", date:"2026-12-26", img:"daer_alex", name:"Alex Sensation — Official Bebeshito After Party", note:"Saturday Dec 26 · Last Saturday of 2026 · Ladies-only guest list · List closes at 12 AM", time:"Doors 10:00 PM · Ladies list closes 12:00 AM" },
   { venue:"daerday", date:"2026-12-26", name:"DAER Dayclub — Saturday Pool Party (Locals)", note:"Saturday Dec 26 · Ladies-only guest list · List closes at 3 PM", time:"Daytime · Ladies list closes 3:00 PM" },
   { venue:"daerday", date:"2026-12-27", img:"daer_sunkiss", name:"Sunkiss Sundays at DAER Dayclub", note:"Sunday Dec 27 · Doors 12 PM · Guest list closes at 3 PM", time:"Doors 12:00 PM · Guest list closes 3:00 PM" },
@@ -615,7 +635,7 @@ const EVENTS = [
       { label:"Rear Pool Deck Sectional · up to 8 guests", price:3000 }, { label:"Front Pool Deck Sectional · up to 10 guests", price:3500 }, { label:"Cabana · up to 12 guests", price:4000 },
       { label:"Bungalow · up to 15 guests", price:5000 }, { label:"Front DJ Booth VIP · up to 15 guests", price:6000 } ] } },
   { venue:"e11even", date:"2026-12-31", img:"e11_nye", name:"Wiz Khalifa — New Year\u2019s Eve at E11EVEN", note:"Thursday Dec 31 · Late-night live performance · Special guest DJ Irie + resident Mister Gray" },
-  { venue:"gekko", date:"2026-12-31", img:"gekko_nye", name:"New Year\u2019s Eve at Gekko — Purple & Mady Minton", note:"Thursday Dec 31 · Sections · Sounds by Purple & Mady Minton" },
+  { venue:"gekko", date:"2026-12-31", img:"gekko_nyeweek", name:"New Year\u2019s Eve at Gekko — Purple & Mady Minton", note:"Thursday Dec 31 · Sections · Sounds by Purple & Mady Minton" },
   { venue:"livmia", date:"2026-12-24", img:"liv_matzo", name:"Matzoball x Disco Dreidel ft. Matisyahu at LIV", note:"Thursday Dec 24 · Sounds by Alejandro Glatt, Sam Baroni & DJ Unkommon" },
   { venue:"boumboum", date:"2026-12-24", img:"bb_rockwell_xmas", name:"Rockwell Hip Hop Quality — Christmas Edition", note:"Thursday Dec 24 · Music by Killerz & Rplay · with Kevin Mic Now" },
   { venue:"goodtime", date:"2026-12-31", img:"gt_nye", time:"Reopens 9:00 PM – late for New Year\u2019s Eve", name:"New Year\u2019s Eve on the Goodtime Rooftop", note:"Thursday Dec 31 · 9 PM – late · PMF, Max Minardi, Sam Brown",
@@ -638,7 +658,7 @@ const EVENTS = [
       { label:"106, 204, 304, 406", price:8000 }, { label:"501, 502, 503, 504", price:5000 }, { label:"601, 602", price:3000 } ] } },
   { venue:"boumboum", date:"2026-12-16", img:"bb_tamtam", name:"TamTam at Boum Boum", note:"Wednesday Dec 16 · Music by Scipion & Lenz" },
   { venue:"boumboum", date:"2026-12-17", img:"bb_rockwell", name:"Rockwell — Hip Hop Quality", note:"Thursday Dec 17 · Killerz & Rplay · with Kevin Mic Now" },
-  { venue:"boumboum", date:"2026-12-31", img:"bb_nye", name:"New Year\u2019s Eve American Ball", note:"Thursday Dec 31 · Rockwell Hip Hop Quality" },
+  { venue:"boumboum", date:"2026-12-31", img:"bb_nye", name:"New Year\u2019s Eve x Rockwell", note:"Thursday Dec 31 · Rockwell Hip Hop Quality · Very few tables left — only tables with a deposit are confirmed" },
   { venue:"marqueeny", date:"2026-12-16", img:"mq_week", name:"Vice — #MarqueeWednesdays", note:"Wednesday Dec 16 · Vice + Neil Jackson" },
   { venue:"marqueeny", date:"2026-12-18", img:"mq_week", name:"DJ Pauly D at Marquee", note:"Friday Dec 18" },
   { venue:"marqueeny", date:"2026-12-19", img:"mq_week", name:"Gryffin at Marquee", note:"Saturday Dec 19" },
@@ -788,6 +808,8 @@ const CATS = {
             deposit:50, atVenue:75, perPerson:true, ladies:[], guys:[] }
 };
 
+const RESTAURANTS = ["1986 Steakhouse", "Abbale Mediterranean", "Habibi", "The Amalfi Llama", "Amazónico Miami", "Tanuki River Landing", "AVA MediterrAegean", "Havana 1957", "Azabu", "Baires Grill Brickell", "Baires Grill Coral Gables", "Baires Grill Miami Beach", "Barsecco", "Bayshore Club", "Beauty & The Butcher", "Bellagio Terrace", "Bellini", "Bistro 8", "Brooklyn Chop House", "Bâoli Miami", "Cactus Club Cafe", "Cafe Americano", "Casa MX", "Casa Neos", "Casablanca on the River", "Casadonna", "Catch Miami", "Cha Cha Cha", "Claudie", "Cotoa", "The Den Omakase", "Donatella", "A Fish Called Avalon", "Fooq’s", "Forte dei Marmi", "Francesco Martucci", "Gekko", "Giselle Miami", "Glass & Vine", "Jaja", "The Joyce", "Kiki on the River", "Klaw", "Komodo", "El Patio & Bar", "La Vie Belle", "Lafayette Steakhouse", "Latin on Ocean", "Le Jardinier", "Le Specialità", "Leonardo", "Lique Restaurant", "Lira House", "Los Félix", "LPM", "L’Atelier de Joël Robuchon", "Mamo", "Mandolin Aegean Bistro", "Maple & Ash", "Marabú", "Mareva 1939", "Marion", "Mastro’s Ocean Club", "Matador Room", "Mayami", "Mercato della Pescheria", "Mercato di Mare", "Mila", "Milos Miami Beach", "Mr. Omakase", "News Cafe", "Niu Kitchen", "Novikov", "Nusr-Et Steakhouse", "Oh Mexico", "Orilla Bar & Grill", "Osaka", "Ossobuco", "Otto & Pepe", "Palma", "Paperfish Brickell", "Paperfish Española Way", "Papi Steak", "Pasta e Basta", "Pauline", "Porterhouse", "Portosole", "Pubbelly Sushi", "Queen Miami", "Rosaluna", "Rosanegra", "Salty Flame", "Seaspice", "Semilla", "Sexy Fish Miami", "The Social Club", "Sofia", "Sparrow", "Stubborn Seed", "Sushi Bar Miami", "Hutong Miami", "Via Emilia 9", "Vilebrequin La Plage", "The Wagyu Bar", "The Wagyu House", "Zuma Miami"];
+CONFIG.primaLink = "https://primaapp.com/2137/YIVYL8";
 const VENUES = {
   "paris": [
     { id:"boumboum", name:"Boum Boum", cat:"club", reqOnly:true, days:[2,3,4,5,6], time:"Midnight – 6:00 AM · 37 Av. de Friedland, Paris 8e",
@@ -842,6 +864,7 @@ const VENUES = {
     { id:"baoli",    name:"Bâoli",          cat:"dinner", days:[1,3] },
     { id:"queen",    name:"Queen",          cat:"dinner", days:[3] },
     { id:"habibi",   name:"Habibi",         cat:"dinner", days:[4] },
+    { id:"kiki",     name:"Kiki on the River", cat:"dinner", days:[3], time:"Miami River" },
     { id:"vendome",  name:"Vendôme",        cat:"club",   days:[1,5,6],
       tables:{ map:"vendome_map", pct:15, tiers:[
         { label:"Artist tables · 101, 102", quote:true }, { label:"201, 202, 301, 302", price:5000 }, { label:"103, 104, 403, 404", price:4500 },
@@ -882,6 +905,10 @@ const VENUES = {
     { id:"gekko", name:"Gekko", cat:"club", kind:"lounge", dressCode:false, reqOnly:true, days:[0,1,2,3,4,5,6], ladiesOnly:true, request:true, time:"Brickell",
       ladies:["Ladies reservation request","No payment to request","We text you to confirm + $25 deposit link"],
       note:"Book your night — special events are posted here as they\u2019re announced. We\u2019ll text you to confirm." },
+    { id:"m2", name:"M2 Miami Beach", cat:"club", dressCode:false, reqOnly:true, days:[4,5,6], request:true, time:"1235 Washington Ave, Miami Beach · 21+",
+      ladies:["Ladies VIP guest list request","$25 deposit per lady to hold your spot","We text you to confirm + $25 deposit link"],
+      guys:["Table reservations only — tell us your group size and budget below"],
+      note:"Special events are posted here as they\u2019re announced. We\u2019ll text you to confirm." },
     { id:"rosasky", name:"Rosa Sky Rooftop", cat:"club", kind:"lounge", dressCode:false, reqOnly:true, days:[0,1,2,3,4,5,6], ladiesOnly:true, request:true, time:"Brickell rooftop",
       weekly:{ 2:{ img:"martesrosa", name:"Martes de Rosa — DJ Nice & Guy Erwin" } },
       ladies:["Ladies reservation request","No payment to request","We text you to confirm + $25 deposit link"],
@@ -902,9 +929,9 @@ const VENUES = {
     { weekly:{ 1:{ img:"industrymon", name:"Industry Mondays at Booby Trap on the River" } }, photos:["boobytrap","revenge","e11even"], id:"crawl", name:"Miami Nightclub Crawl", cat:"bus", days:[0,1,2,3,4,5,6], via:"own", time:"Check-in 10:00 PM · Bus pickup 11 PM or 12 AM", pickupNote:"Party bus pickup is 11:00 PM or 12:00 AM depending on the night — confirm your pickup time with us before you head out.",
       price:{ F:{dep:25,due:25}, M:{dep:50,due:50} }, pay:{ F:"crawl_f", M:"crawl_m" }, dueWhere:"at pickup",
       incl:["Free expedited entry into 2 nightclubs","1-hour party bus ride with free Hennessy & Casamigos"],
-      timeline:["10:00 PM — Check-in","10:00 PM – bus pickup — 50% off drinks","11:00 PM or 12:00 AM — Party bus pickup (confirm your time with us)","1-hour party bus ride with free drinks","After the bus — 2nd nightclub (free entry)"],
-      clubs:{ 1:"Booby Trap on the River", 2:"Booby Trap on the River", 3:"Booby Trap on the River", 4:"Booby Trap or E11EVEN", 5:"Revenge & Booby Trap", 6:"Revenge & Booby Trap", 0:"Booby Trap or E11EVEN" },
-      where:{ 4:"Bar Idol", 0:"Bar Idol", all:"Voodoo Lounge, 928 Ocean Dr, Miami Beach, FL 33139" } },
+      timeline:["10:00 PM – 12:00 AM — 1st club (Voodoo Lounge Thu · Clevelander Fri–Sun)","12:00 – 1:00 AM — Party bus with open bar","1:00 AM – close — 2nd club with VIP entry (Booby Trap Thu & Sat · Revenge Fri & Sun)"],
+      clubs:{ 1:"Booby Trap on the River", 2:"Booby Trap on the River", 3:"Booby Trap on the River", 4:"Voodoo Lounge → Booby Trap", 5:"Clevelander → Revenge", 6:"Clevelander → Booby Trap", 0:"Clevelander → Revenge" },
+      where:{ 5:"Clevelander, 1020 Ocean Dr, Miami Beach, FL 33139", 6:"Clevelander, 1020 Ocean Dr, Miami Beach, FL 33139", 0:"Clevelander, 1020 Ocean Dr, Miami Beach, FL 33139", all:"Voodoo Lounge, 928 Ocean Dr, Miami Beach, FL 33139" } },
     { id:"poolcrawl", name:"Miami Pool Crawl", cat:"bus", days:[], via:"own", time:"Check-in 11:00 AM",
       price:{ F:{dep:25,due:25}, M:{dep:50,due:50} }, pay:{ F:"crawl_f", M:"crawl_m" }, dueWhere:"at check-in",
       incl:["Open bar","Party bus","VIP entry"],
@@ -1318,7 +1345,7 @@ function allVenues(cid, list){
   const live = list.filter(v=>v.days.length || EVENTS.some(e=>e.venue===v.id && e.date>=iso(nightDate())));
   app.innerHTML = `
   <section class="hero" style="padding-bottom:6px"><div class="eyebrow">${esc(c.sub)}</div><h1>${esc(c.name)} <i>all venues</i></h1></section>
-  <div class="vtabs" style="display:flex;gap:8px;margin:4px 0 12px"><a class="day" style="flex:1;text-align:center" href="#/${cid}">Tonight</a><a class="day on" style="flex:1;text-align:center" href="#/${cid}?view=all">All venues</a></div>
+  <div class="vtabs" style="display:flex;gap:8px;margin:4px 0 12px"><a class="day" style="flex:1;text-align:center" href="#/${cid}">Tonight</a><a class="day on" style="flex:1;text-align:center" href="#/${cid}?view=all">All venues</a>${cid==="miami"?`<a class="day" style="flex:1;text-align:center" href="#/miami/restaurants">Restaurants</a>`:""}</div>
   ${groups.map(([k,t])=>{ const vs=live.filter(v=>kindOf(v)===k); return vs.length?`<div class="sect"><h3>${t}</h3><span>${vs.length}</span></div>${vs.map(row).join("")}`:""; }).join("")}
   <p class="fine" style="margin-top:22px">Tap any venue to see its nights, events and how to book.</p>`;
 }
@@ -1351,7 +1378,7 @@ function city(cid){
     <div class="eyebrow">${esc(c.sub)}</div>
     <h1>${esc(c.name)} <i>${sel===iso(today)?"tonight":`${DOWL[dow]}<br><span style="font-size:.6em">${MON[fromIso(sel).getMonth()]} ${fromIso(sel).getDate()}, ${fromIso(sel).getFullYear()}</span>`}</i></h1>
   </section>
-  <div class="vtabs" style="display:flex;gap:8px;margin:4px 0 12px"><a class="day on" style="flex:1;text-align:center" href="#/${cid}">Tonight</a><a class="day" style="flex:1;text-align:center" href="#/${cid}?view=all">All venues</a></div>
+  <div class="vtabs" style="display:flex;gap:8px;margin:4px 0 12px"><a class="day on" style="flex:1;text-align:center" href="#/${cid}">Tonight</a><a class="day" style="flex:1;text-align:center" href="#/${cid}?view=all">All venues</a>${cid==="miami"?`<a class="day" style="flex:1;text-align:center" href="#/miami/restaurants">Restaurants</a>`:""}</div>
   <div class="days">${week.map((d,i)=>{const x=fromIso(d);return `<a class="day ${d===sel?"on":""}" href="#/${cid}?d=${d}">${i===0&&!far?"Tonight":DOW[x.getDay()]}<b>${x.getDate()}</b>${far&&i===0?`<small style="display:block;font-size:10px">${MON[x.getMonth()]}</small>`:""}</a>`}).join("")}</div>
   <label class="cal"><span>📅 Plan ahead</span>${calInput('id="cityCal"', sel)}</label>
   ${far?`<p class="fine" style="text-align:left"><a href="#/${cid}" style="color:var(--gold2);font-weight:700">← Back to tonight</a></p>`:""}
@@ -1365,6 +1392,48 @@ function city(cid){
   ${group("club","Nightclubs")}
   ${c.soon&&c.soon.length?`<div class="sect"><h3>Coming soon</h3><span>${c.soon.length} clubs</span></div><div class="box" style="padding:6px 16px">${c.soon.map(n=>`<div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)"><b>${esc(n)}</b><span style="font-size:11px;color:var(--mute)">Soon</span></div>`).join("")}</div>`:""}
   ${list.every(v=>v.reqOnly)?`<p class="fine" style="margin-top:22px">Send a request for any venue — no payment upfront. We\u2019ll text you to confirm.</p>`:list.some(v=>["club","dinner","day"].includes(v.cat))?`<p class="fine" style="margin-top:22px">GG Elite ladies list is $${CONFIG.ladiesFee} per person, paid online. Dinner parties are $35 total: $${CONFIG.ladiesFee} online + $${CATS.dinner.atVenue} paid at the restaurant.</p>`:`<p class="fine" style="margin-top:22px">Prices only change for holidays and celebrity events. 21+ with valid ID.</p>`}`;
+}
+
+function restaurantsPage(){
+  const p = params(); let picked = p.get("r") || "";
+  const draw = (q="") => {
+    const ql=q.trim().toLowerCase(), rs = RESTAURANTS.filter(n=>!ql||n.toLowerCase().includes(ql));
+    $("#rList").innerHTML = rs.length ? rs.map(n=>`<button type="button" class="venue rpick${n===picked?" on":""}" data-r="${esc(n)}" style="width:100%;text-align:left;border:0;cursor:pointer"><div class="mono" style="background:var(--metal)">${esc(n.replace(/^The /,"")[0])}</div><div class="t"><b>${esc(n)}</b><small>Miami · dinner reservation</small></div><span class="pill">${n===picked?"Selected":"Pick"}</span></button>`).join("") : `<div class="empty">No match — type the restaurant name in the form below.</div>`;
+  };
+  app.innerHTML = `
+  <section class="hero" style="padding-bottom:6px">
+    <div class="eyebrow">Miami · Reservations</div>
+    <h1>Restaurants <i>we book</i></h1>
+    <p class="lead">Pick a restaurant, choose your night, and we’ll lock in your reservation and text you to confirm.</p>
+  </section>
+  <div class="vtabs" style="display:flex;gap:8px;margin:4px 0 12px"><a class="day" style="flex:1;text-align:center" href="#/miami">Tonight</a><a class="day" style="flex:1;text-align:center" href="#/miami?view=all">All venues</a><a class="day on" style="flex:1;text-align:center" href="#/miami/restaurants">Restaurants</a></div>
+  <input id="rSearch" placeholder="Search ${RESTAURANTS.length} restaurants" style="margin:8px 0">
+  <div id="rList" style="max-height:52vh;overflow:auto;border-radius:14px"></div>
+  <form id="rf" class="box" style="margin-top:16px">
+    <h4><span>Reservation request</span></h4>
+    <label>Restaurant</label><input name="rest" id="rName" required maxlength="60" value="${esc(picked)}" placeholder="Pick from the list or type it">
+    <div class="row2"><div><label>Date</label>${calInput('name="date" required', iso(new Date()))}</div><div><label>Time</label><input name="time" required maxlength="20" placeholder="e.g. 8:30 PM"></div></div>
+    <div class="row2"><div><label>Guests</label><input name="party" type="number" min="1" max="40" value="2" required></div><div><label>Occasion</label><select name="occ"><option value="">None</option><option>Birthday</option><option>Bachelorette</option><option>Anniversary</option><option>Business</option></select></div></div>
+    <label>Full name</label><input name="name" required maxlength="60" autocomplete="name">
+    <label>Phone</label><input name="phone" type="tel" required maxlength="20" autocomplete="tel">
+    <label>Notes (optional)</label><input name="notes" maxlength="200" placeholder="Seating, allergies, celebration…">
+    <div style="height:14px"></div>
+    <button class="btn" id="rsub">Request reservation</button>
+    <p class="fine">No payment to request. Reservations depend on availability — we text you to confirm.</p>
+  </form>`;
+  draw();
+  $("#rSearch").oninput = e => draw(e.target.value);
+  $("#rList").onclick = e => { const b=e.target.closest("[data-r]"); if(!b) return; picked=b.dataset.r; $("#rName").value=picked; draw($("#rSearch").value); $("#rf").scrollIntoView({behavior:"smooth",block:"start"}); };
+  $("#rf").onsubmit = async e => {
+    e.preventDefault(); const fd=new FormData(e.target);
+    const r = { type:"request", promoter:CONFIG.promoter.name, service:"restaurant", serviceName:`Restaurant — ${fd.get("rest").trim()}`, date:fd.get("date"),
+      name:fd.get("name").trim(), phone:fd.get("phone").trim(), notes:(fd.get("notes")||"").trim(),
+      details:{ Restaurant:fd.get("rest").trim(), Date:pretty(fd.get("date")), Time:fd.get("time").trim(), Guests:fd.get("party"), ...(fd.get("occ")?{Occasion:fd.get("occ")}:{}) }, status:"new" };
+    $("#rsub").disabled=true; $("#rsub").textContent="Sending…";
+    try{ await saveRequest(r); }catch(err){ console.error(err); $("#rsub").disabled=false; $("#rsub").textContent="Request reservation"; return toast("Couldn't send — try again"); }
+    const summary = `GG Elite reservation request — ${r.details.Restaurant}\n${r.details.Date} at ${r.details.Time} · ${r.details.Guests} guests${r.details.Occasion?` · ${r.details.Occasion}`:""}\n${r.name} · ${r.phone}${r.notes?`\n${r.notes}`:""}`;
+    $("#rf").innerHTML = `<h4><span>Request received</span></h4><p class="lead" style="font-size:14px">We’ll book it and text ${esc(r.phone)} to confirm.</p><pre class="list">${esc(summary)}</pre><a class="btn" style="margin-top:12px" href="${sms(CONFIG.promoter.sms, summary)}">Text it to ${esc(CONFIG.promoter.name)} now</a>`;
+  };
 }
 
 function venue(cid, vid){
@@ -1937,6 +2006,7 @@ async function admin(){
       const online = list.reduce((s,r)=>{ if(r.paidAmount) return s + Number(r.paidAmount); const vv=venueById(r.venue); if(!vv) return s; const n=(r.partySize||1) - (r.groupLeader?1:0); return s + money(vv, r.gender, r.date).dep*n; },0);
       const venuesTonight = Object.values(VENUES).flat().filter(v=>isOpen(v,date));
       shell(`${note}
+      <a class="btn" style="margin-top:12px" href="${CONFIG.primaLink}" target="_blank" rel="noopener">🍽 Book a restaurant reservation (Prima) →</a>
       <div class="row2" style="margin-top:12px">
         <div><label>Night</label><input type="date" id="ad" value="${date}"></div>
         <div><label>Venue</label><select id="av"><option value="all">All venues</option>${venuesTonight.map(v=>`<option value="${v.id}" ${vf===v.id?"selected":""}>${esc(v.name)}</option>`).join("")}</select></div>
@@ -1971,6 +2041,7 @@ async function admin(){
         el.innerHTML = rs.length ? rs.map(q=>`<div class="req">${photoThumb(q.photo&&q.photo.startsWith("data:")?q.photo:"", q.name)}<b>${esc(q.serviceName)}</b> · ${esc(q.name)}<br>
           <span style="color:var(--mute)">${Object.entries(q.details||{}).map(([k,v])=>`${esc(k)}: ${esc(v)}`).join(" · ")}${q.notes?` · ${esc(q.notes)}`:""}</span><br>
           <a href="${sms(q.phone, `Hi ${q.name.split(" ")[0]}, this is ${CONFIG.promoter.name} with GG Elite Concierge about your ${q.serviceName} request. `)}" style="color:var(--gold2);font-weight:700">Text ${esc(q.phone)} →</a><br>${reviewLinks(q.phone, q.name, (q.serviceName||"").split(" — ").slice(1).join(" — ").replace(/ — PAID$/,""))}
+          ${q.service==="restaurant"?` &nbsp;·&nbsp; <a href="${CONFIG.primaLink}" target="_blank" rel="noopener" style="color:#1456b8;font-weight:700">Book on Prima →</a>`:""}
           ${q.service==="ladies"?` &nbsp;·&nbsp; <a href="${sms(q.phone, `Hi ${q.name.split(" ")[0]}, you're confirmed for the GG Elite list${q.details?.Night?` for ${q.details.Night}`:""}. Here's your $${CONFIG.ladiesFee} deposit link to lock it in: ${L25}`)}" style="color:#1456b8;font-weight:700">Send $${CONFIG.ladiesFee} deposit →</a>`:""}
           ${q.service==="tables"?(()=>{ const deps=(CONFIG.tableDeposits||[]).filter(d=>d.url); const msg=(amt,url)=>`Hi ${q.name.split(" ")[0]}, here's your $${amt} deposit link to lock in your table${q.details?.Night?` for ${q.details.Night}`:""}: ${url}`;
             return deps.length ? deps.map(d=>` &nbsp;·&nbsp; <a href="${sms(q.phone, msg(d.amt,d.url))}" style="color:#1456b8;font-weight:700">Send $${d.amt} deposit →</a>`).join("")
@@ -2014,9 +2085,10 @@ function route(){
   else if(h[0]==="pkg"){ tab="city"; pkgPage(h[1]); }
   else if(h[0]==="concierge"){ tab="concierge"; h[1] ? service(h[1]) : concierge(); }
   else if(h[1]==="v"){ tab="city"; venue(h[0], h[2]); }
+  else if(h[1]==="restaurants"){ tab="city"; restaurantsPage(); }
   else { tab="city"; city(h[0]); }
   document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on", a.dataset.t===tab));
-  document.body.dataset.r = !h.length ? "home" : h[0]==="concierge" ? (h[1]?"service":"concierge") : ["checkin","done","admin","pkg","share"].includes(h[0])||h[1]==="v" ? "narrow" : "city";
+  document.body.dataset.r = !h.length ? "home" : h[0]==="concierge" ? (h[1]?"service":"concierge") : ["checkin","done","admin","pkg","share"].includes(h[0])||h[1]==="v"||h[1]==="restaurants" ? "narrow" : "city";
   $("#hdrRight").innerHTML = h.length ? `<a class="back" href="javascript:history.back()">← Back</a>` : "";
 }
 { const t=$("#adminTab"); if(t) t.hidden = !store.get("nl_admin", false); }
@@ -2167,7 +2239,7 @@ function route(){
     "Factory Town is an event hall — it’s only open on event nights. Upcoming shows are posted here as they’re announced. 18+ (check each event).":"Factory Town es una sala de eventos — solo abre en noches de evento. Los próximos shows se publican aquí al anunciarse. 18+ (revisa cada evento).",
     "Arrival time":"Hora de llegada","Full name":"Nombre completo","Phone":"Teléfono","Table":"Mesa","Budget":"Presupuesto","Guests":"Invitados","Date":"Fecha","Notes (optional)":"Notas (opcional)",
     "Bottles / preferences (optional)":"Botellas / preferencias (opcional)","Your offer ($)":"Tu oferta ($)","Occasion":"Ocasión","Occasion (optional)":"Ocasión (opcional)","None":"Ninguna","Other":"Otra",
-    "Birthday":"Cumpleaños","Bachelorette":"Despedida de soltera","Promoter":"Promotor","Instagram (optional)":"Instagram (opcional)","Your photo (required for ladies)":"Tu foto (obligatoria para chicas)","Upload a clear selfie":"Sube una selfie clara","So the door knows exactly who you are when you arrive.":"Para que en la puerta sepan exactamente quién eres al llegar.","Please upload your photo for the door":"Sube tu foto para la puerta","That file isn't a photo — try another":"Ese archivo no es una foto — prueba otra","Names of your group (optional)":"Nombres de tu grupo (opcional)",
+    "Birthday":"Cumpleaños","Bachelorette":"Despedida de soltera","Promoter":"Promotor","Instagram (optional)":"Instagram (opcional)","Restaurants":"Restaurantes","Request reservation":"Solicitar reserva","Reservation request":"Solicitud de reserva","Restaurant":"Restaurante","Guests":"Invitados","Your photo (required for ladies)":"Tu foto (obligatoria para chicas)","Upload a clear selfie":"Sube una selfie clara","So the door knows exactly who you are when you arrive.":"Para que en la puerta sepan exactamente quién eres al llegar.","Please upload your photo for the door":"Sube tu foto para la puerta","That file isn't a photo — try another":"Ese archivo no es una foto — prueba otra","Names of your group (optional)":"Nombres de tu grupo (opcional)",
     "Referral code (optional)":"Código de referido (opcional)","Venue":"Lugar","Night":"Noche","I am":"Soy","Party size":"Tamaño del grupo","Group size":"Tamaño del grupo",
     "Tell us your budget and group — we'll come back with the best option, then send your deposit link to lock it in.":"Dinos tu presupuesto y tu grupo — te damos la mejor opción y luego te enviamos el enlace de depósito para asegurarla.",
     "Pick your table from the map. A":"Elige tu mesa en el mapa. Un","Pick your table. A":"Elige tu mesa. Un","holds your table — it’s":"aparta tu mesa — es",
