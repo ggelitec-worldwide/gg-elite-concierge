@@ -458,6 +458,8 @@ img.doorPic{width:46px;height:46px;border-radius:50%;object-fit:cover;float:left
 @keyframes ldGlow{0%,100%{box-shadow:0 0 0 3px rgba(233,196,106,.18),0 12px 30px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 6px rgba(233,196,106,.35),0 12px 34px rgba(233,196,106,.35)}}
 .ldStrip{margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#1a1205,#3a2a08);color:#f6e7bd;font-size:13.5px;border:1px solid #c9962f;text-align:center}
 .ldStrip b{color:#f6d36b}
+
+.igal{display:flex;gap:6px;margin-top:8px}.igal img{width:31%;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
 </style>
 <script>window.QR_SITE="/img/x/qr_site-df22f7c7.webp";window.QR_CHECKIN="/img/x/qr_checkin-d2fadf7f.webp";</script>
 <script>window.LOGO="/img/x/logo-17f0f041.webp";(function(r){r.setProperty("--logo","url("+LOGO+")");r.setProperty("--hero","url(/img/x/hero-e3f7f1d7.jpg)")})(document.documentElement.style);</script>
@@ -1234,8 +1236,8 @@ const SERVICES = [
     ],
     itemsNote:"Every bundle is custom-quoted to your group and budget.",
     fields:[ {k:"item",l:"Bundle",t:"select",opts:"items",other:true}, {k:"date",l:"Date",t:"date"}, {k:"guests",l:"Group size",t:"number"}, {k:"budget",l:"Budget",t:"select",opts:BUDGETS_ALL} ] },
-  { id:"cars", bg:"img/bg/cars.jpg", name:"Exotic & Luxury Cars", short:"Exotic Cars", icon:"car", area:"Miami · 29 lots",
-    blurb:"29 lots — Ferrari, Lamborghini, G-Wagons, Maybach and Rolls-Royce, plus convertibles, Jeeps and everyday rentals across Miami.",
+  { id:"cars", bg:"img/bg/cars.jpg", name:"Exotic & Luxury Cars", short:"Exotic Cars", icon:"car", area:"Miami · 38 lots",
+    blurb:"38 lots — Ferrari, Lamborghini, G-Wagons, Maybach and Rolls-Royce, plus convertibles, Jeeps and everyday rentals across Miami.",
     groupBy:"brand", photos:"img/cars/",   // drop lot01.jpg … lot19.jpg in public/img/cars/
 
     items:[
@@ -1268,6 +1270,15 @@ const SERVICES = [
       { tag:"Lot 26", brand:"Hyundai", model:"Venue (Mid-size Economy)", color:"Color based on availability", note:"4 doors · 5 seats · drivers 21+ · unlimited mileage" },
       { tag:"Lot 27", brand:"Chevrolet", model:"Corvette C8 Convertible", color:"Color based on availability", engine:"6.2L mid-engine V8", hp:"495 hp", note:"Hardtop convertible · 2 seats · drivers 28+ · 150 miles/day" },
       { tag:"Lot 28", brand:"Ford", model:"Mustang GT Convertible", color:"Color based on availability", note:"4 seats · drivers 25+ · 150 miles/day" },
+      { tag:"Lot 30", brand:"Lamborghini", model:"Urus", year:"2023–2024", color:"Blue Forged-Carbon", engine:"4.0L Twin-Turbo V8", hp:"641 hp", z60:"3.5s", note:"Forged-carbon hood, mirrors and trim — a true head-turner.", img:"/img/x/img-c3d857d6.jpg", gal:["/img/x/img-305aa799.jpg","/img/x/img-cb7a9bfa.jpg"] },
+      { tag:"Lot 31", brand:"Lamborghini", model:"Urus", year:"2023–2024", color:"Black", engine:"4.0L Twin-Turbo V8", hp:"641 hp", z60:"3.5s", note:"All-black super-SUV with red calipers. Seats 5.", img:"/img/x/img-98f610df.jpg", gal:["/img/x/img-a1ad83bd.jpg","/img/x/img-497686cb.jpg"] },
+      { tag:"Lot 32", brand:"Lamborghini", model:"Urus", year:"2023–2024", color:"Red", engine:"4.0L Twin-Turbo V8", hp:"641 hp", z60:"3.5s", note:"Rosso red with black wheels and red-stitched interior. Seats 5.", img:"/img/x/img-994a09c0.jpg", gal:["/img/x/img-42b3f7e4.jpg","/img/x/img-fa1b8137.jpg","/img/x/img-7e6c507e.jpg"] },
+      { tag:"Lot 33", brand:"Mercedes-Benz", model:"G63 AMG G-Wagon", color:"White / Red interior",engine:"4.0L Twin-Turbo V8", hp:"577 hp", z60:"4.5s", note:"AMG G-Wagon with a full red-leather interior.", img:"/img/x/img-e27bf424.jpg", gal:["/img/x/img-6f4e648a.jpg","/img/x/img-18457c47.jpg","/img/x/img-aaac0db5.jpg"] },
+      { tag:"Lot 34", brand:"Mercedes-Benz", model:"G-Wagon", color:"Matte Black", note:"Murdered-out matte black G-Wagon.", img:"/img/x/img-75b23e93.jpg" },
+      { tag:"Lot 35", brand:"Mercedes-Benz", model:"Maybach GLS 600", color:"Black / Burgundy",engine:"4.0L Twin-Turbo V8", hp:"550 hp", z60:"4.8s", note:"Chauffeur-level luxury SUV — burgundy and cream leather.", img:"/img/x/img-1a0be79a.jpg", gal:["/img/x/img-97e01a03.jpg","/img/x/img-8489057a.jpg"] },
+      { tag:"Lot 36", brand:"Rolls-Royce", model:"Cullinan", color:"Black / Orange interior",engine:"6.75L Twin-Turbo V12", hp:"563 hp", z60:"5.0s", note:"Illuminated grille, starlight headliner and orange leather.", img:"/img/x/img-f6f7e494.jpg", gal:["/img/x/img-f7599c6e.jpg","/img/x/img-3683345a.jpg"] },
+      { tag:"Lot 37", brand:"Rolls-Royce", model:"Cullinan", color:"Black / Red & White interior",engine:"6.75L Twin-Turbo V12", hp:"563 hp", z60:"5.0s", note:"Coach doors open on a red-and-white cabin.", img:"/img/x/img-f34f94fb.jpg", gal:["/img/x/img-880ba6b0.jpg","/img/x/img-38dcaca4.jpg"] },
+      { tag:"Lot 38", brand:"Rolls-Royce", model:"Cullinan", color:"Grey / Orange interior",engine:"6.75L Twin-Turbo V12", hp:"563 hp", z60:"5.0s", note:"Silver-grey Cullinan with tangerine leather.", img:"/img/x/img-db34d4a1.jpg", gal:["/img/x/img-52c73200.jpg","/img/x/img-465b92b6.jpg"] },
       { tag:"Lot 29", brand:"Jeep", model:"Wrangler Convertible", color:"Color based on availability", note:"5 seats · drivers 21+ · unlimited mileage" }
     ].map(i=>({...i, name:`${i.tag} — ${i.brand} ${i.model}${i.color?` (${i.color})`:""}`})),
     itemsNote:"Tap a car to request a quote. We'll confirm availability for your dates.",
@@ -2011,7 +2022,7 @@ function service(id){
       <div style="flex:1;min-width:0">${i.year?`<span class="yr">${esc(i.year)}</span>`:""}<b>${esc(name)}</b>
         ${i.color?`<small>${esc(i.color)}</small>`:""}
         ${i.engine?`<div class="spec"><span>Engine</span><span>Output</span><span>0–60</span><em>${esc(i.engine)}</em><em>${esc(i.hp)}</em><em>${esc(i.z60)}</em></div>`:""}
-        ${i.note?`<small style="display:block;margin-top:6px">${esc(i.note)}</small>`:""}</div></button>`;
+        ${i.note?`<small style="display:block;margin-top:6px">${esc(i.note)}</small>`:""}${i.gal?`<span class="igal">${i.gal.map(g=>`<img src="${g}" loading="lazy" alt="" data-big="1">`).join("")}</span>`:""}</div></button>`;
   }
   app.innerHTML = `
   <div class="vhero" style="background:${x.bg?`linear-gradient(160deg,rgba(14,42,85,.82) 0%,rgba(20,86,184,.55) 55%,rgba(10,26,58,.35) 100%),url(${x.bg}) center/cover`:`linear-gradient(150deg,#5cb3ff 0%,#1f7ae0 50%,#1456b8 100%)`};color:#fff;${x.bg?"min-height:200px":""}">
