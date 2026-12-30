@@ -440,8 +440,9 @@ img.doorPic{width:46px;height:46px;border-radius:50%;object-fit:cover;float:left
 
 .yvid{display:block;width:100%;max-height:70vh;object-fit:cover;border-radius:16px;margin-top:14px;background:#0b2a4a}
 
-.yreel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:14px;padding-bottom:6px}
-.yreel video{flex:0 0 62%;max-width:300px;aspect-ratio:9/16;object-fit:cover;border-radius:16px;scroll-snap-align:start;background:#0b2a4a}
+.yreel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+@media(min-width:760px){.yreel{grid-template-columns:repeat(4,1fr)}}
+.yreel video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#0b2a4a;pointer-events:none}
 </style>
 <script>window.QR_SITE="/img/x/qr_site-df22f7c7.webp";window.QR_CHECKIN="/img/x/qr_checkin-d2fadf7f.webp";</script>
 <script>window.LOGO="/img/x/logo-17f0f041.webp";(function(r){r.setProperty("--logo","url("+LOGO+")");r.setProperty("--hero","url(/img/x/hero-e3f7f1d7.jpg)")})(document.documentElement.style);</script>
@@ -1265,7 +1266,7 @@ const SERVICES = [
     pkgs:["yacht","yachtvip"],
     blurb:"Private yachts from 45' to 115' — daytime or evening charters, 4, 6 or 8 hours, captain included.",
     items:[
-      { tag:"115 ft", name:"115' Solera", note:"Superyacht · NYE fireworks charters · up to 13 guests", img:"/img/x/img-b99dbe71.jpg" },
+      { tag:"115 ft", name:"115' Solera", note:"Superyacht · captain & crew · up to 13 guests", img:"/img/x/img-9db8f42d.jpg" },
       { tag:"90 ft", name:"90' Alaina — Sunseeker", note:"Jacuzzi · captain & crew · up to 13 guests", img:"/img/x/img-26622bb6.jpg" },
       { tag:"85 ft", name:"85' Aicon Empire", note:"Jacuzzi · floating mat · captain included", img:"/img/x/img-bc4e9d41.jpg" },
       { tag:"80 ft", name:"80' Aicon Flybridge", note:"Flybridge · jet skis available · captain included", img:"/img/x/img-f93d4b9a.jpg" },
@@ -2007,7 +2008,7 @@ function service(id){
     <h1 class="serif" style="font-size:36px">${esc(x.name)}</h1>
     <div class="meta">${esc(x.blurb)}</div>
   </div>
-  ${x.id==="yachts"?`<div class="yreel">${YACHT_VIDS.map((v,i)=>`<video src="${v.src}" poster="${v.poster||YACHT_POSTER}" ${i===0?"autoplay":""} muted loop playsinline preload="${i===0?"auto":"none"}" controls></video>`).join("")}</div>`:""}
+  ${x.id==="yachts"?`<div class="yreel">${YACHT_VIDS.map((v,i)=>`<video src="${v.src}" poster="${v.poster||YACHT_POSTER}" autoplay muted loop playsinline preload="auto"></video>`).join("")}</div>`:""}
   ${x.id==="yachts"?`<label style="margin-top:18px">Our fleet · 45'–115' · tap a photo</label><div class="ygal">${YACHT_GAL.map((src,i)=>`<img src="${src}" loading="lazy" alt="Private yacht ${i+1}" data-big="1">`).join("")}</div>`:""}
   ${x.featured?featCard(x.featured):""}
   ${x.pkgs?x.pkgs.map(id=>venueById(id)).filter(v=>upcoming(v,1).length).map(pkgCard).join(""):""}
