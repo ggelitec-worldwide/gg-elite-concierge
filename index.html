@@ -2707,6 +2707,35 @@ function route(){
   window.__frApply = apply;
 })();
 
+/* ===== City card zoom transition: tap any city → its video zooms to full screen → that city's Tonight page ===== */
+(function(){
+  const st=document.createElement("style");
+  st.textContent=`#cityZoom{position:fixed;z-index:200;overflow:hidden;background:#000;pointer-events:none;transition:top .6s cubic-bezier(.7,0,.2,1),left .6s cubic-bezier(.7,0,.2,1),width .6s cubic-bezier(.7,0,.2,1),height .6s cubic-bezier(.7,0,.2,1),border-radius .6s,opacity .45s ease}
+#cityZoom video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1);transition:transform 1.1s cubic-bezier(.2,0,.1,1)}
+#cityZoom b{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%) scale(.85);text-align:center;color:#fff;font:700 clamp(34px,9vw,72px)/1 Georgia,serif;letter-spacing:.04em;text-shadow:0 4px 24px rgba(0,0,0,.6);opacity:0;transition:opacity .5s .25s,transform .9s .2s}
+#cityZoom.full b{opacity:1;transform:translateY(-50%) scale(1)}`;
+  document.head.appendChild(st);
+  let busy=false;
+  document.addEventListener("click",e=>{
+    const a=e.target.closest&&e.target.closest("a.city.live"); if(!a||busy) return;
+    const href=a.getAttribute("href"); if(!href) return;
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const v=a.querySelector("video.cityVid");
+    e.preventDefault(); busy=true;
+    const r=a.getBoundingClientRect(), z=document.createElement("div"); z.id="cityZoom";
+    Object.assign(z.style,{top:r.top+"px",left:r.left+"px",width:r.width+"px",height:r.height+"px",borderRadius:getComputedStyle(a).borderRadius,background:v?"#000":getComputedStyle(a).background});
+    let nv=null;
+    if(v){ nv=document.createElement("video"); nv.src=v.currentSrc||v.src; nv.muted=true; nv.playsInline=true; nv.setAttribute("playsinline",""); nv.loop=true; nv.autoplay=true; try{ nv.currentTime=v.currentTime; }catch(_){} z.appendChild(nv); }
+    const name=(a.querySelector(".n")||{}).textContent||""; const lbl=document.createElement("b"); lbl.textContent=name; z.appendChild(lbl);
+    document.body.appendChild(z); nv&&nv.play&&nv.play().catch(()=>{});
+    z.getBoundingClientRect();
+    requestAnimationFrame(()=>{ Object.assign(z.style,{top:"0px",left:"0px",width:"100vw",height:"100vh",borderRadius:"0px"}); if(nv) nv.style.transform="scale(1.18)"; z.classList.add("full"); });
+    setTimeout(()=>{ location.hash=href; window.scrollTo(0,0); }, 900);
+    setTimeout(()=>{ z.style.opacity="0"; }, 1150);
+    setTimeout(()=>{ z.remove(); busy=false; }, 1650);
+  }, true);
+})();
+
 /* ===== GG Elite chat concierge (scripted; answers from site info) ===== */
 (function(){
   const isAdm=()=>/^#\/admin/.test(location.hash), inParis=()=>/^#\/(paris)/.test(location.hash);
