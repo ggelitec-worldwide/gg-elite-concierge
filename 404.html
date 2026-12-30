@@ -427,6 +427,13 @@ img.doorPic{width:46px;height:46px;border-radius:50%;object-fit:cover;float:left
 .picView{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:zoom-out}
 .picView img{max-width:92vw;max-height:80vh;border-radius:12px}
 .picView small{color:#fff;font-size:16px}
+
+.yachtBanner{position:relative;display:block;margin:2px 0 12px;padding:16px 16px 14px;border-radius:16px;overflow:hidden;color:#fff;text-decoration:none;
+  background:linear-gradient(100deg,rgba(6,24,48,.92) 0%,rgba(6,24,48,.55) 60%,rgba(6,24,48,.25)),url(/img/bg/yachts.jpg) center/cover,#0b2a4a;box-shadow:0 8px 24px rgba(6,24,48,.25)}
+.yachtBanner b{display:block;font-size:18px;letter-spacing:.2px}
+.yachtBanner small{display:block;opacity:.9;font-size:12.5px;margin-top:3px}
+.yachtBanner .yb-cta{display:inline-block;margin-top:10px;padding:7px 14px;border-radius:999px;background:linear-gradient(135deg,#f3d27a,#b8862f);color:#1a1205;font-weight:800;font-size:13px}
+.yachtBanner .yb-tag{position:absolute;top:12px;right:12px;font-size:10px;font-weight:800;letter-spacing:1px;background:#e8467c;padding:3px 8px;border-radius:999px}
 </style>
 <script>window.QR_SITE="/img/x/qr_site-df22f7c7.webp";window.QR_CHECKIN="/img/x/qr_checkin-d2fadf7f.webp";</script>
 <script>window.LOGO="/img/x/logo-17f0f041.webp";(function(r){r.setProperty("--logo","url("+LOGO+")");r.setProperty("--hero","url(/img/x/hero-e3f7f1d7.jpg)")})(document.documentElement.style);</script>
@@ -528,6 +535,14 @@ const CLOSED = [
    { venue:"vendome", date:"2026-12-31", name:"New Year's Eve at Vendôme", note:"Holiday pricing — ladies $50", fee:50 } */
 /* Event flyers (shown only on the event date, then hidden automatically) */
 const FLYERS = {
+  booby_map:"/img/x/booby_map-1a25cff9.jpg",
+  sag_galantis:"/img/x/sag_galantis-10cc072e.jpg",
+  coco_nyemap:"/img/x/coco_nyemap-7ac520b7.jpg",
+  space_nye:"/img/x/space_nye-d4a69f21.jpg",
+  daer_nye3:"/img/x/daer_nye3-0ac98bd5.jpg",
+  rooftop_casita:"/img/x/rooftop_casita-d78a7926.jpg",
+  daer_lilbaby:"/img/x/daer_lilbaby-e24f77d0.jpg",
+  crawl_nyewknd:"/img/x/crawl_nyewknd-3ff6b993.jpg",
   m2_resistance:"/img/x/m2_resistance-993b0e3f.jpg",
   m2_devault:"/img/x/m2_devault-a9843ca2.jpg",
   daer_allday:"/img/x/daer_allday-89b1aed9.jpg",
@@ -596,6 +611,19 @@ const FLYERS = {
   dontoliver:"/img/x/dontoliver-53ccffb5.jpg",
 };
 const EVENTS = [
+  { venue:"crawl", date:"2026-12-31", img:"crawl_nyewknd", name:"New Year\u2019s Eve Party Bus Crawl — Yacht Party", note:"Thursday Dec 31 · NYE yacht party · Ladies $25 online + $25 at check-in · Guys $50 online + $75 at check-in",
+    price:{ F:{dep:25,due:25}, M:{dep:50,due:75} }, pay:{ F:"crawl_f", M:"crawl_m" }, dueWhere:"at check-in", clubs:"NYE Yacht Party" },
+  { venue:"daer", date:"2027-01-01", img:"daer_lilbaby", name:"Lil Baby — Day One at DAER Nightclub", note:"Friday Jan 1 · Doors 10 PM · Ladies-only guest list" },
+  { venue:"coco", date:"2027-01-01", img:"coco_nyemap", name:"DaBaby at Coco Miami", note:"Friday Jan 1 · NYE weekend table prices below",
+    tables:{ map:"coco_nyemap", pct:15, plusNote:"Celebrity weekend pricing. Tax & service added at the venue.", tiers:[
+      { label:"Green · 100–103 / 200 / 300 / 403 / 404", price:3000 }, { label:"Silver · 104 / 105 / 401 / 402 / 405 / 406 / 501 / 502", price:5000 },
+      { label:"Gold · 201 / 204 / 301 / 304", price:8000 }, { label:"Pink · 202 / 203 / 302 / 303", price:10000 } ] } },
+  { venue:"coco", date:"2027-01-02", img:"coco_nyemap", name:"Young Thug at Coco Miami", note:"Saturday Jan 2 · NYE weekend table prices below",
+    tables:{ map:"coco_nyemap", pct:15, plusNote:"Celebrity weekend pricing. Tax & service added at the venue.", tiers:[
+      { label:"Green · 100–103 / 200 / 300 / 403 / 404", price:3000 }, { label:"Silver · 104 / 105 / 401 / 402 / 405 / 406 / 501 / 502", price:5000 },
+      { label:"Gold · 201 / 204 / 301 / 304", price:8000 }, { label:"Pink · 202 / 203 / 302 / 303", price:10000 } ] } },
+  { venue:"sagamore", date:"2026-12-31", img:"sag_galantis", name:"Galantis — New Year\u2019s Eve 2027 at Sagamore", note:"Thursday Dec 31 · 1671 Collins Ave, Miami Beach" },
+  { venue:"rooftoplive", date:"2027-01-02", img:"rooftop_casita", name:"La Casita — A Bad Bunny Tribute Party", note:"Saturday Jan 2 · Comedy show after party · DJ Bodega & Optimus · Doors 8 PM" },
   { venue:"gekko", date:"2026-12-29", img:"gekko_mario29", name:"NYE Week: Mario Duran at Gekko", note:"Tuesday Dec 29 · Sounds by Mario Duran" },
   { venue:"gekko", date:"2027-01-01", img:"gekko_melo1", name:"NYE Week: Melo at Gekko", note:"Friday Jan 1 · Sounds by Melo" },
   { venue:"gekko", date:"2027-01-02", img:"gekko_nyeweek", name:"NYE Week: Ritual · Purple at Gekko", note:"Saturday Jan 2 · Ritual presents Purple" },
@@ -605,9 +633,9 @@ const EVENTS = [
   { venue:"crawl", date:"2026-12-25", img:"crawl_weekend", name:"Miami Club Crawl — Clevelander → Revenge", note:"Friday · Clevelander 10 PM – 12 AM · Party bus 12 – 1 AM · Revenge 1 AM – close", clubs:"Clevelander → Revenge" },
   { venue:"crawl", date:"2026-12-26", name:"Miami Club Crawl — Clevelander → Booby Trap", note:"Saturday · Clevelander 10 PM – 12 AM · Party bus 12 – 1 AM · Booby Trap 1 AM – close", clubs:"Clevelander → Booby Trap" },
   { venue:"crawl", date:"2026-12-27", name:"Miami Club Crawl — Clevelander → Revenge", note:"Sunday · Clevelander 10 PM – 12 AM · Party bus 12 – 1 AM · Revenge 1 AM – close", clubs:"Clevelander → Revenge" },
-  { venue:"crawl", date:"2027-01-01", name:"Miami Club Crawl — Clevelander → Revenge", note:"Friday · Clevelander 10 PM – 12 AM · Party bus 12 – 1 AM · Revenge 1 AM – close", clubs:"Clevelander → Revenge" },
-  { venue:"crawl", date:"2027-01-02", name:"Miami Club Crawl — Clevelander → Booby Trap", note:"Saturday · Clevelander 10 PM – 12 AM · Party bus 12 – 1 AM · Booby Trap 1 AM – close", clubs:"Clevelander → Booby Trap" },
-  { venue:"crawl", date:"2027-01-03", name:"Miami Club Crawl — Clevelander → Revenge", note:"Sunday · Clevelander 10 PM – 12 AM · Party bus 12 – 1 AM · Revenge 1 AM – close", clubs:"Clevelander → Revenge" },
+  { venue:"crawl", date:"2027-01-01", img:"crawl_nyewknd", name:"New Year\u2019s Weekend Crawl — Lil Baby Performing Live", note:"Friday Jan 1 · Party bus with open bar → Lil Baby performing live (DAER Nightclub)", clubs:"Lil Baby live at DAER Nightclub" },
+  { venue:"crawl", date:"2027-01-02", img:"crawl_nyewknd", name:"New Year\u2019s Weekend Crawl — Booby Trap on the River", note:"Saturday Jan 2 · Clevelander 10 PM – 12 AM · Party bus 12 – 1 AM · Booby Trap on the River 1 AM – close", clubs:"Clevelander → Booby Trap on the River" },
+  { venue:"crawl", date:"2027-01-03", img:"crawl_nyewknd", name:"New Year\u2019s Weekend Crawl — LIV on Sunday", note:"Sunday Jan 3 · Party bus with open bar → LIV on Sunday", clubs:"LIV Miami (Fontainebleau)" },
   // ── Las Vegas TAO Group week Dec 23–29 ──
   { venue:"hakkasan", date:"2026-12-23", img:"tao_hiphop", name:"R&BAE Wednesdays with DJ Franzen", note:"Wednesday Dec 23 · Hakkasan" },
   { venue:"marquee", date:"2026-12-23", img:"tao_week", name:"DMTRI at Marquee", note:"Wednesday Dec 23 · Marquee Las Vegas" },
@@ -624,7 +652,7 @@ const EVENTS = [
   { venue:"daer", date:"2026-12-26", img:"daer_alex", name:"Alex Sensation — Official Bebeshito After Party", note:"Saturday Dec 26 · Last Saturday of 2026 · Ladies-only guest list · List closes at 12 AM", time:"Doors 10:00 PM · Ladies list closes 12:00 AM" },
   { venue:"daerday", date:"2026-12-26", name:"DAER Dayclub — Saturday Pool Party (Locals)", note:"Saturday Dec 26 · Ladies-only guest list · List closes at 3 PM", time:"Daytime · Ladies list closes 3:00 PM" },
   { venue:"daerday", date:"2026-12-27", img:"daer_sunkiss", name:"Sunkiss Sundays at DAER Dayclub", note:"Sunday Dec 27 · Doors 12 PM · Guest list closes at 3 PM", time:"Doors 12:00 PM · Guest list closes 3:00 PM" },
-  { venue:"daer", date:"2026-12-31", img:"daer_nyemap", name:"deadmau5 — New Year\u2019s Eve at DAER Nightclub", note:"Thursday Dec 31 · New Year\u2019s Eve", time:"New Year\u2019s Eve · Hard Rock Hollywood", guys:["NYE table reservations — pick your section below"],
+  { venue:"daer", date:"2026-12-31", img:"daer_nye3", name:"deadmau5 — New Year\u2019s Eve at DAER Nightclub", note:"Thursday Dec 31 · Premium open bar 9 PM – 12 AM · Wiz Khalifa at the Dayclub · Chacal live on the Rooftop", time:"New Year\u2019s Eve · Hard Rock Hollywood", guys:["NYE table reservations — pick your section below"],
     tables:{ map:"daer_nyemap", pct:15, plusNote:"Rear sectionals are sold out. Service fee & tax added at the venue.", tiers:[
       { label:"Side Sectional · up to 8 guests", price:3000 }, { label:"Front Sectional · up to 10 guests", price:4500 },
       { label:"Rear Dance Floor · up to 10 guests", price:6000 }, { label:"Main Dance Floor · up to 12 guests", price:8000 }, { label:"Rear DJ Booth · up to 12 guests", price:10000 },
@@ -647,7 +675,7 @@ const EVENTS = [
   { venue:"gekko", date:"2026-12-22", img:"marioduran22", name:"Mario Duran at Gekko", note:"Sounds by Mario Duran · Tuesday Dec 22" },
   { venue:"gekko", date:"2026-12-25", img:"gekkosched2", name:"Melo at Gekko", note:"Melo · Friday Dec 25" },
   { venue:"gekko", date:"2026-12-26", img:"gekkosched2", name:"Ritual · Purple at Gekko", note:"Ritual presents Purple · Saturday Dec 26" },
-  { venue:"space", date:"2026-12-31", name:"NYE at Club Space — Dennis Cruz + DJ Harvey + The Martinez Brothers", note:"New Year\u2019s Eve · Thursday Dec 31",
+  { venue:"space", date:"2026-12-31", img:"space_nye", name:"NYE at Club Space — Dennis Cruz + DJ Harvey + The Martinez Brothers", note:"New Year\u2019s Eve · Thursday Dec 31",
     tables:{ pct:15, plusNote:"++ = tax & gratuity added at the venue", tiers:[
       { label:"E5 / E6", price:8000, plus:true }, { label:"E8 / E9 / E10", price:12000 }, { label:"E1 / E2", price:20000, plus:true },
       { label:"W6 / W7 / W8", price:15000, plus:true }, { label:"W9", price:20000, plus:true }, { label:"DJ1", price:0, min:35000 } ] } },
@@ -971,7 +999,7 @@ const VENUES = {
   ],
   miami: [
     { id:"goodtime", name:"Goodtime Hotel", cat:"day",    days:[5,6,0] },
-    { id:"baoli",    name:"Bâoli",          cat:"dinner", days:[1,3] },
+    { id:"baoli",    name:"Bâoli",          cat:"dinner", days:[3] },
     { id:"queen",    name:"Queen",          cat:"dinner", days:[3] },
     { id:"habibi",   name:"Habibi",         cat:"dinner", days:[4] },
     { id:"kiki",     name:"Kiki on the River", cat:"dinner", days:[3], time:"Miami River" },
@@ -1019,6 +1047,18 @@ const VENUES = {
       ladies:["Ladies VIP guest list request","$25 deposit per lady to hold your spot","We text you to confirm + $25 deposit link"],
       guys:["Table reservations only — tell us your group size and budget below"],
       note:"Special events are posted here as they\u2019re announced. We\u2019ll text you to confirm." },
+    { id:"boobytrap", name:"Booby Trap on the River", cat:"club", dressCode:false, reqOnly:true, request:true, days:[0,1,2,3,4,5,6], time:"Miami River · open late",
+      ladies:["Ladies guest list request","We text you to confirm"],
+      guys:["Table reservations — pick your section below"],
+      tables:{ map:"booby_map", pct:15, plusNote:"++ = additional 30% tax & service charge added at the venue.", tiers:[
+        { label:"Orange · 13 / 14 / 16 / 17 · up to 6 guests", price:1000, plus:true }, { label:"Red · 200 / 201 / 204 / 205 / 302 · up to 8 guests", price:1000, plus:true },
+        { label:"Blue · 9 / 12 / 300 · up to 10 guests", price:1500, plus:true }, { label:"Pink · 15 / 18 / 202 / 203 / 206 / 209 · up to 12 guests", price:1500, plus:true },
+        { label:"Green · 10 / Buddha · up to 12 guests", price:2000, plus:true }, { label:"Purple · VIP 1 / 2 / 4 · up to 12 guests", price:2500, plus:true },
+        { label:"Yellow · VIP 3 / 5 / 6 / 8 · up to 15 guests", price:3000, plus:true }, { label:"VIP 7 (DJ booth)", quote:true } ] } },
+    { id:"sagamore", name:"Sagamore South Beach", cat:"club", dressCode:false, reqOnly:true, request:true, days:[], time:"1671 Collins Ave, Miami Beach",
+      ladies:["Ladies guest list request","We text you to confirm + $25 deposit link"], guys:["Table reservations — tell us your group size and budget below"] },
+    { id:"rooftoplive", name:"Rooftop Live at Hard Rock", cat:"club", dressCode:false, reqOnly:true, request:true, ladiesOnly:true, days:[], time:"Guitar Hotel · Hard Rock Hollywood",
+      ladies:["Ladies guest list request","$25 deposit per lady to hold your spot","We text you to confirm + $25 deposit link"] },
     { id:"rosasky", name:"Rosa Sky Rooftop", cat:"club", kind:"lounge", dressCode:false, reqOnly:true, days:[0,1,2,3,4,5,6], ladiesOnly:true, request:true, time:"Brickell rooftop",
       weekly:{ 2:{ img:"martesrosa", name:"Martes de Rosa — DJ Nice & Guy Erwin" } },
       ladies:["Ladies reservation request","No payment to request","We text you to confirm + $25 deposit link"],
@@ -1489,6 +1529,7 @@ function city(cid){
     <h1>${esc(c.name)} <i>${sel===iso(today)?"tonight":`${DOWL[dow]}<br><span style="font-size:.6em">${MON[fromIso(sel).getMonth()]} ${fromIso(sel).getDate()}, ${fromIso(sel).getFullYear()}</span>`}</i></h1>
   </section>
   <div class="vtabs" style="display:flex;gap:8px;margin:4px 0 12px"><a class="day on" style="flex:1;text-align:center" href="#/${cid}">Tonight</a><a class="day" style="flex:1;text-align:center" href="#/${cid}?view=all">All venues</a>${cid==="miami"?`<a class="day" style="flex:1;text-align:center" href="#/miami/restaurants">Restaurants</a>`:""}</div>
+  ${cid==="miami"?`<a class="yachtBanner" href="#/concierge/yachts"><span class="yb-tag">NEW</span><b>🛥 Private Yacht Rentals</b><small>50'–66' yachts · captain included · day or night</small><span class="yb-cta">See yachts →</span></a>`:""}
   <div class="days">${week.map((d,i)=>{const x=fromIso(d);return `<a class="day ${d===sel?"on":""}" href="#/${cid}?d=${d}">${i===0&&!far?"Tonight":DOW[x.getDay()]}<b>${x.getDate()}</b>${far&&i===0?`<small style="display:block;font-size:10px">${MON[x.getMonth()]}</small>`:""}</a>`}).join("")}</div>
   <label class="cal"><span>📅 Plan ahead</span>${calInput('id="cityCal"', sel)}</label>
   ${far?`<p class="fine" style="text-align:left"><a href="#/${cid}" style="color:var(--gold2);font-weight:700">← Back to tonight</a></p>`:""}
@@ -2349,7 +2390,7 @@ function route(){
     "Factory Town is an event hall — it’s only open on event nights. Upcoming shows are posted here as they’re announced. 18+ (check each event).":"Factory Town es una sala de eventos — solo abre en noches de evento. Los próximos shows se publican aquí al anunciarse. 18+ (revisa cada evento).",
     "Arrival time":"Hora de llegada","Full name":"Nombre completo","Phone":"Teléfono","Table":"Mesa","Budget":"Presupuesto","Guests":"Invitados","Date":"Fecha","Notes (optional)":"Notas (opcional)",
     "Bottles / preferences (optional)":"Botellas / preferencias (opcional)","Your offer ($)":"Tu oferta ($)","Occasion":"Ocasión","Occasion (optional)":"Ocasión (opcional)","None":"Ninguna","Other":"Otra",
-    "Birthday":"Cumpleaños","Bachelorette":"Despedida de soltera","Promoter":"Promotor","Instagram (optional)":"Instagram (opcional)","Restaurants":"Restaurantes","Request reservation":"Solicitar reserva","Reservation request":"Solicitud de reserva","Restaurant":"Restaurante","Guests":"Invitados","Your photo (required for ladies)":"Tu foto (obligatoria para chicas)","Upload a clear selfie":"Sube una selfie clara","So the door knows exactly who you are when you arrive.":"Para que en la puerta sepan exactamente quién eres al llegar.","Please upload your photo for the door":"Sube tu foto para la puerta","That file isn't a photo — try another":"Ese archivo no es una foto — prueba otra","Names of your group (optional)":"Nombres de tu grupo (opcional)",
+    "Birthday":"Cumpleaños","Bachelorette":"Despedida de soltera","Promoter":"Promotor","Instagram (optional)":"Instagram (opcional)","🛥 Private Yacht Rentals":"🛥 Alquiler privado de yates","See yachts →":"Ver yates →","Restaurants":"Restaurantes","Request reservation":"Solicitar reserva","Reservation request":"Solicitud de reserva","Restaurant":"Restaurante","Guests":"Invitados","Your photo (required for ladies)":"Tu foto (obligatoria para chicas)","Upload a clear selfie":"Sube una selfie clara","So the door knows exactly who you are when you arrive.":"Para que en la puerta sepan exactamente quién eres al llegar.","Please upload your photo for the door":"Sube tu foto para la puerta","That file isn't a photo — try another":"Ese archivo no es una foto — prueba otra","Names of your group (optional)":"Nombres de tu grupo (opcional)",
     "Referral code (optional)":"Código de referido (opcional)","Venue":"Lugar","Night":"Noche","I am":"Soy","Party size":"Tamaño del grupo","Group size":"Tamaño del grupo",
     "Tell us your budget and group — we'll come back with the best option, then send your deposit link to lock it in.":"Dinos tu presupuesto y tu grupo — te damos la mejor opción y luego te enviamos el enlace de depósito para asegurarla.",
     "Pick your table from the map. A":"Elige tu mesa en el mapa. Un","Pick your table. A":"Elige tu mesa. Un","holds your table — it’s":"aparta tu mesa — es",
