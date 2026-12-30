@@ -1529,7 +1529,7 @@ function city(cid){
     <h1>${esc(c.name)} <i>${sel===iso(today)?"tonight":`${DOWL[dow]}<br><span style="font-size:.6em">${MON[fromIso(sel).getMonth()]} ${fromIso(sel).getDate()}, ${fromIso(sel).getFullYear()}</span>`}</i></h1>
   </section>
   <div class="vtabs" style="display:flex;gap:8px;margin:4px 0 12px"><a class="day on" style="flex:1;text-align:center" href="#/${cid}">Tonight</a><a class="day" style="flex:1;text-align:center" href="#/${cid}?view=all">All venues</a>${cid==="miami"?`<a class="day" style="flex:1;text-align:center" href="#/miami/restaurants">Restaurants</a>`:""}</div>
-  ${cid==="miami"?`<a class="yachtBanner" href="#/concierge/yachts"><span class="yb-tag">NEW</span><b>🛥 Private Yacht Rentals</b><small>50'–66' yachts · captain included · day or night</small><span class="yb-cta">See yachts →</span></a>`:""}
+  ${cid==="miami"?`<a class="yachtBanner" href="#/concierge/yachts"><span class="yb-tag">NEW</span><b>🛥 Private Yacht Rentals</b><small>50'–80' yachts · captain included · day or night</small><span class="yb-cta">See yachts →</span></a>`:""}
   <div class="days">${week.map((d,i)=>{const x=fromIso(d);return `<a class="day ${d===sel?"on":""}" href="#/${cid}?d=${d}">${i===0&&!far?"Tonight":DOW[x.getDay()]}<b>${x.getDate()}</b>${far&&i===0?`<small style="display:block;font-size:10px">${MON[x.getMonth()]}</small>`:""}</a>`}).join("")}</div>
   <label class="cal"><span>📅 Plan ahead</span>${calInput('id="cityCal"', sel)}</label>
   ${far?`<p class="fine" style="text-align:left"><a href="#/${cid}" style="color:var(--gold2);font-weight:700">← Back to tonight</a></p>`:""}
