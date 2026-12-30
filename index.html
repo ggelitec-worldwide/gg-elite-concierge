@@ -1488,7 +1488,7 @@ function notify(subject, obj){
   Object.entries(obj).forEach(([k,v])=>{ if(v===""||v==null||typeof v==="object" && !Object.keys(v).length) return; body[k] = typeof v==="object" ? Object.entries(v).map(([a,b])=>`${a}: ${b}`).join(" | ") : String(v); });
   fetch(CONFIG.formspree, { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" }, body: JSON.stringify(body) }).catch(()=>{});
 }
-async function saveEntry(entry){
+async function saveEntry(entry){ try{ window.adsConv&&adsConv(); }catch{}
   const f = await getFb();
   if(f){ try{ await f.fs.addDoc(f.fs.collection(f.db,"guestlist"), {...entry, createdAt: f.fs.serverTimestamp()}); }catch(e){ console.warn("Firestore check-in save failed",e); } }
   const local = store.get("nl_entries",[]); local.unshift({...entry, photo: entry.photo?"(uploaded)":undefined, guestList:(entry.guestList||[]).map(g=>({name:g.name,gender:g.gender})), createdAt: Date.now()}); store.set("nl_entries", local.slice(0,200));
@@ -2176,7 +2176,7 @@ const photoThumb = (src, name="") => src ? `<img class="doorPic" src="${src}" al
 
 document.addEventListener("click", e => { const im = e.target.closest && e.target.closest("img[data-big]"); if(!im) return;
   const o = document.createElement("div"); o.className="picView"; o.innerHTML=`<img src="${im.src}" alt=""><small>${esc(im.alt||"")}</small>`; o.onclick=()=>o.remove(); document.body.appendChild(o); });
-async function saveRequest(r){
+async function saveRequest(r){ try{ window.adsConv&&adsConv(); }catch{}
   const f = await getFb();
   if(f){ try{ await f.fs.addDoc(f.fs.collection(f.db,"requests"), {...r, createdAt: f.fs.serverTimestamp()}); }catch(e){ console.warn("Firestore request save failed",e); } }
   const local = store.get("nl_requests",[]); local.unshift({...r, photo: r.photo?"(uploaded)":undefined, guestList:(r.guestList||[]).map(g=>({name:g.name,gender:g.gender})), createdAt: Date.now()}); store.set("nl_requests", local.slice(0,100));
@@ -2397,6 +2397,13 @@ function route(){
   const upd=()=>{ const h=location.hash; const c=CITIES.find(x=>h.startsWith("#/"+x.id)); a.style.display=(c&&c.id==="paris")?"":"none"; a.href=waLink(`Hi ${CONFIG.promoter.name}! I found GG Elite online${c?` and I'm interested in ${c.name}`:""} \u2014 can you help me with the guest list / tables?`); };
   upd(); addEventListener("hashchange",upd); })();
 /* Google Analytics 4 (set CONFIG.gaId to turn on) */
+(function(){ const AW="AW-18652791648", SEND=AW+"/V9IUCIH8ktMdEOCGrL5F";
+  const g=document.createElement("script"); g.async=true; g.src="https://www.googletagmanager.com/gtag/js?id="+AW; document.head.appendChild(g);
+  window.dataLayer=window.dataLayer||[]; window.gtag=window.gtag||function(){dataLayer.push(arguments)}; gtag("js",new Date()); gtag("config",AW);
+  let last=0; window.adsConv=(v)=>{ const n=Date.now(); if(n-last<1500) return; last=n; try{ gtag("event","conversion",{send_to:SEND, value:v||1, currency:"USD"}); }catch{} };
+  document.addEventListener("click",e=>{ const a=e.target.closest&&e.target.closest("a[href]"); if(!a) return; const h=a.getAttribute("href")||"";
+    if(h.includes("buy.stripe.com")||h.startsWith("sms:")||h.startsWith("tel:")||h.includes("wa.me")) adsConv(); },true);
+})();
 (function(){ if(!CONFIG.gaId) return; const g=document.createElement("script"); g.async=true; g.src="https://www.googletagmanager.com/gtag/js?id="+CONFIG.gaId; document.head.appendChild(g);
   window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)}; gtag("js",new Date()); gtag("config",CONFIG.gaId,{send_page_view:false});
   const pv=()=>gtag("event","page_view",{page_location:location.href,page_path:location.pathname+location.hash,page_title:document.title}); pv(); addEventListener("hashchange",pv);
