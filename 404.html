@@ -440,6 +440,7 @@ img.doorPic{width:46px;height:46px;border-radius:50%;object-fit:cover;float:left
 
 .yvid{display:block;width:100%;max-height:70vh;object-fit:cover;border-radius:16px;margin-top:14px;background:#0b2a4a}
 
+.carReel{display:block;width:100%;max-width:520px;margin:14px auto 0;aspect-ratio:1080/1480;object-fit:cover;border-radius:16px;background:#111;pointer-events:none}
 .yreel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 @media(min-width:760px){.yreel{grid-template-columns:repeat(4,1fr)}}
 .yreel video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#0b2a4a;pointer-events:none}
@@ -2086,6 +2087,7 @@ function service(id){
     <h1 class="serif" style="font-size:36px">${esc(x.name)}</h1>
     <div class="meta">${esc(x.blurb)}</div>
   </div>
+  ${x.id==="cars"?`<video class="carReel" src="img/x/cars-reel.mp4" poster="img/x/cars-reel.jpg" autoplay muted loop playsinline preload="auto"></video>`:""}
   ${x.id==="yachts"||x.id==="cars"?`<div class="ldStrip">★ <b>LIFETIME DEAL</b> — Rent any car, get <b>$1,000 OFF</b> any yacht in Miami. Mention it when you book.</div>`:""}
   ${x.id==="yachts"?`<div class="yreel">${YACHT_VIDS.map((v,i)=>`<video src="${v.src}" poster="${v.poster||YACHT_POSTER}" autoplay muted loop playsinline preload="auto"></video>`).join("")}</div>`:""}
   ${x.id==="yachts"?`<label style="margin-top:18px">Our fleet · 45'–115' · tap a photo</label><div class="ygal">${YACHT_GAL.map((src,i)=>`<img src="${src}" loading="lazy" alt="Private yacht ${i+1}" data-big="1">`).join("")}</div>`:""}
