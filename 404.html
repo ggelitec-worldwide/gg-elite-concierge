@@ -443,6 +443,21 @@ img.doorPic{width:46px;height:46px;border-radius:50%;object-fit:cover;float:left
 .yreel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 @media(min-width:760px){.yreel{grid-template-columns:repeat(4,1fr)}}
 .yreel video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#0b2a4a;pointer-events:none}
+
+.lifeDeal{position:relative;display:block;margin:4px 0 12px;padding:22px 18px 18px;border-radius:18px;overflow:hidden;color:#fff;text-decoration:none;text-align:center;background:#120c02;border:2px solid #e9c46a;box-shadow:0 0 0 3px rgba(233,196,106,.18),0 12px 30px rgba(0,0,0,.35);animation:ldGlow 2.4s ease-in-out infinite}
+.lifeDeal .ld-bg{position:absolute;top:0;bottom:0;width:50%;background-size:cover;background-position:center;opacity:.55}
+.lifeDeal .ld-car{left:0;background-image:url(/img/bg/cars.jpg)}
+.lifeDeal .ld-yacht{right:0}
+.lifeDeal::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(10,6,0,.55),rgba(10,6,0,.85))}
+.lifeDeal>*:not(.ld-bg){position:relative;z-index:1}
+.lifeDeal .ld-tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:2px;color:#1a1205;background:linear-gradient(135deg,#f6dc8c,#c9962f);padding:5px 12px;border-radius:999px}
+.lifeDeal b{display:block;font-size:24px;line-height:1.15;margin-top:10px;font-weight:900}
+.lifeDeal b em{font-style:normal;color:#f6d36b;text-shadow:0 0 14px rgba(246,211,107,.6)}
+.lifeDeal small{display:block;opacity:.9;font-size:12.5px;margin-top:6px}
+.lifeDeal .ld-cta{display:inline-block;margin-top:12px;padding:9px 18px;border-radius:999px;background:linear-gradient(135deg,#f3d27a,#b8862f);color:#1a1205;font-weight:900;font-size:14px}
+@keyframes ldGlow{0%,100%{box-shadow:0 0 0 3px rgba(233,196,106,.18),0 12px 30px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 6px rgba(233,196,106,.35),0 12px 34px rgba(233,196,106,.35)}}
+.ldStrip{margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#1a1205,#3a2a08);color:#f6e7bd;font-size:13.5px;border:1px solid #c9962f;text-align:center}
+.ldStrip b{color:#f6d36b}
 </style>
 <script>window.QR_SITE="/img/x/qr_site-df22f7c7.webp";window.QR_CHECKIN="/img/x/qr_checkin-d2fadf7f.webp";</script>
 <script>window.LOGO="/img/x/logo-17f0f041.webp";(function(r){r.setProperty("--logo","url("+LOGO+")");r.setProperty("--hero","url(/img/x/hero-e3f7f1d7.jpg)")})(document.documentElement.style);</script>
@@ -1567,6 +1582,7 @@ function city(cid){
     <h1>${esc(c.name)} <i>${sel===iso(today)?"tonight":`${DOWL[dow]}<br><span style="font-size:.6em">${MON[fromIso(sel).getMonth()]} ${fromIso(sel).getDate()}, ${fromIso(sel).getFullYear()}</span>`}</i></h1>
   </section>
   <div class="vtabs" style="display:flex;gap:8px;margin:4px 0 12px"><a class="day on" style="flex:1;text-align:center" href="#/${cid}">Tonight</a><a class="day" style="flex:1;text-align:center" href="#/${cid}?view=all">All venues</a>${cid==="miami"?`<a class="day" style="flex:1;text-align:center" href="#/miami/restaurants">Restaurants</a>`:""}</div>
+  ${cid==="miami"?`<a class="lifeDeal" href="#/concierge/cars"><span class="ld-bg ld-car"></span><span class="ld-bg ld-yacht" style="background-image:url(${YACHT_GAL[0]})"></span><span class="ld-tag">★ LIFETIME DEAL ★</span><b>Rent any car.<br>Get <em>$1,000 OFF</em> any yacht.</b><small>Miami exclusive · exotic &amp; luxury cars · 45'–115' yachts · never expires</small><span class="ld-cta">Claim the deal →</span></a>`:""}
   ${cid==="miami"?`<a class="yachtBanner" href="#/concierge/yachts" style="--ybg:url(${YACHT_GAL[0]})"><span class="yb-tag">NEW</span><b>🛥 Private Yacht Rentals</b><small>45'–115' yachts · captain included · day or night</small><span class="yb-cta">See yachts →</span></a>`:""}
   <div class="days">${week.map((d,i)=>{const x=fromIso(d);return `<a class="day ${d===sel?"on":""}" href="#/${cid}?d=${d}">${i===0&&!far?"Tonight":DOW[x.getDay()]}<b>${x.getDate()}</b>${far&&i===0?`<small style="display:block;font-size:10px">${MON[x.getMonth()]}</small>`:""}</a>`}).join("")}</div>
   <label class="cal"><span>📅 Plan ahead</span>${calInput('id="cityCal"', sel)}</label>
@@ -2003,6 +2019,7 @@ function service(id){
     <h1 class="serif" style="font-size:36px">${esc(x.name)}</h1>
     <div class="meta">${esc(x.blurb)}</div>
   </div>
+  ${x.id==="yachts"||x.id==="cars"?`<div class="ldStrip">★ <b>LIFETIME DEAL</b> — Rent any car, get <b>$1,000 OFF</b> any yacht in Miami. Mention it when you book.</div>`:""}
   ${x.id==="yachts"?`<div class="yreel">${YACHT_VIDS.map((v,i)=>`<video src="${v.src}" poster="${v.poster||YACHT_POSTER}" autoplay muted loop playsinline preload="auto"></video>`).join("")}</div>`:""}
   ${x.id==="yachts"?`<label style="margin-top:18px">Our fleet · 45'–115' · tap a photo</label><div class="ygal">${YACHT_GAL.map((src,i)=>`<img src="${src}" loading="lazy" alt="Private yacht ${i+1}" data-big="1">`).join("")}</div>`:""}
   ${x.featured?featCard(x.featured):""}
