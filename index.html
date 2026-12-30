@@ -1485,12 +1485,12 @@ function notify(subject, obj){
 async function saveEntry(entry){
   const f = await getFb();
   if(f){ try{ await f.fs.addDoc(f.fs.collection(f.db,"guestlist"), {...entry, createdAt: f.fs.serverTimestamp()}); }catch(e){ console.warn("Firestore check-in save failed",e); } }
-  const local = store.get("nl_entries",[]); local.unshift({...entry, photo: entry.photo?"(uploaded)":undefined, createdAt: Date.now()}); store.set("nl_entries", local.slice(0,200));
+  const local = store.get("nl_entries",[]); local.unshift({...entry, photo: entry.photo?"(uploaded)":undefined, guestList:(entry.guestList||[]).map(g=>({name:g.name,gender:g.gender})), createdAt: Date.now()}); store.set("nl_entries", local.slice(0,200));
   notify(`✅ Check-in: ${entry.name} — ${entry.venueName}, ${pretty(entry.date)}`, {
     Venue: entry.venueName, Night: pretty(entry.date), Session: sessLabel(venueById(entry.venue), entry.date, entry.session),
     Name: entry.name, Phone: entry.phone, Gender: entry.gender==="M"?"Male":"Female", Party: entry.partySize, Guests: entry.guests,
     Occasion: entry.occasion, Package: entry.package, "Group leader": entry.groupLeader?"Yes":"", Instagram: entry.instagram,
-    "Referred by": entry.refBy, Paid: entry.paid?"Yes (Stripe)":"NO PAYMENT — check", "Stripe session": entry.stripeSession,
+    "Referred by": entry.refBy, Paid: entry.paid?`Yes (Stripe)${entry.paidSpots?` — ${entry.paidSpots} spot${entry.paidSpots>1?"s":""}`:""}`:"NO PAYMENT — check", "Stripe session": entry.stripeSession,
     Photo: entry.photo?"Uploaded — see dashboard":"", Confirmation: entry.code, "Line for promoter": `${entry.name.toUpperCase()}${entry.partySize>1?` (+${entry.partySize-1})`:""} | ${entry.phone} | ${entry.gender} | ${entry.venueName.toUpperCase()}` });
 }
 
@@ -1708,6 +1708,7 @@ function venue(cid, vid){
         <label>Full name</label><input name="name" required maxlength="60" autocomplete="name">
         <label>Phone</label><input name="phone" type="tel" required maxlength="20" autocomplete="tel">
         ${photoField("lPhoto")}
+        <div id="lGuests"></div>
         <div style="height:14px"></div>
         <button class="btn rose" id="lsub">Request the list — ${pretty(sel)}</button>
         <p class="fine">${v.reqFine?esc(v.reqFine):`No payment now. We'll text you to confirm, then send your $${CONFIG.ladiesFee} deposit link.`}</p>
@@ -1759,13 +1760,23 @@ function venue(cid, vid){
       const summary = `GG Elite table request — ${v.name}, ${pretty(sel)}\n${r.details.Guys} guys / ${r.details.Ladies} ladies ${r.details.Table?`· ${r.details.Table} (${r.details.Price}) · Deposit ${r.details[Object.keys(r.details).find(k=>/deposit/i.test(k))]}`:`· Budget ${r.details.Budget}`}${r.details.Bottles?`\n${r.details.Bottles}`:""}\n${r.name} · ${r.phone}`;
       $("#tblBox").innerHTML = `<h4><span>Request received</span></h4><p class="lead" style="font-size:14px">We'll text ${esc(r.phone)} with options for your budget. Once you approve, you'll get a deposit link to lock in the table.</p><pre class="list">${esc(summary)}</pre><a class="btn" style="margin-top:12px" href="${sms(CONFIG.promoter.sms, summary)}">Text it to ${esc(CONFIG.promoter.name)} now</a>`;
     };
-    const lPic = wirePhoto("lPhoto");
+    const lPic = wirePhoto("lPhoto"); const lgp = {};
+    const drawL = () => { const box=$("#lGuests"); if(!box) return; const n=Math.max(1,Math.min(20,Number($('#lf input[name="ladies"]').value)||1));
+      const keep=[...box.querySelectorAll("[data-ln]")].map(x=>x.value); let h = n>1?`<label>Your girls — name + photo for each</label>`:"";
+      for(let i=1;i<n;i++) h+=`<div class="box" style="padding:12px;margin:8px 0"><b style="font-size:13px">Lady ${i+1}</b><input data-ln required maxlength="60" placeholder="Full name" value="${esc(keep[i-1]||"")}" style="margin-top:6px">
+        <label class="photoPick" for="lg${i}" id="lg${i}Box"><span class="photoPrev" id="lg${i}Prev">${lgp[i]?`<img src="${lgp[i]}" alt="">`:"📷"}</span><span><b>Upload her photo</b><br><small>Required for the door</small></span></label>
+        <input type="file" id="lg${i}" data-li="${i}" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></div>`;
+      box.innerHTML=h;
+      box.querySelectorAll("input[type=file]").forEach(inp=>inp.onchange=async()=>{ const i=inp.dataset.li, f=inp.files&&inp.files[0]; if(!f) return; try{ lgp[i]=await readPhoto(f,320,0.6); $("#lg"+i+"Prev").innerHTML=`<img src="${lgp[i]}" alt="">`; $("#lg"+i+"Box").classList.remove("need"); }catch{ toast("That file isn't a photo — try another"); } }); };
+    if($("#lf")){ $('#lf input[name="ladies"]').oninput = drawL; drawL(); }
     if($("#lf")) $("#lf").onsubmit = async e => {
       e.preventDefault(); const fd=new FormData(e.target);
+      const lgs=[...$("#lGuests").querySelectorAll("[data-ln]")].map((x,k)=>({name:x.value.trim(), gender:"F", ...(lgp[k+1]?{photo:lgp[k+1]}:{})}));
+      const lm=lgs.findIndex(x=>!x.photo); if(lm>=0){ const bx=$("#lg"+(lm+1)+"Box"); bx.classList.add("need"); bx.scrollIntoView({block:"center",behavior:"smooth"}); return toast(`Please upload a photo for ${lgs[lm].name||"lady "+(lm+2)}`); }
       if(!lPic()){ $("#lPhotoBox").classList.add("need"); $("#lPhotoBox").scrollIntoView({block:"center",behavior:"smooth"}); return toast("Please upload your photo for the door"); }
       const r = { type:"request", promoter:CONFIG.promoter.name, service:"ladies", serviceName:`Ladies list — ${v.name}`, venue:v.id, date:sel,
         name:fd.get("name").trim(), phone:fd.get("phone").trim(), notes:"",
-        details:{ Night:pretty(sel), Ladies:fd.get("ladies"), ...(fd.get("arrive").trim()?{Arrival:fd.get("arrive").trim()}:{}) }, photo:lPic(), status:"new" };
+        details:{ Night:pretty(sel), Ladies:fd.get("ladies"), ...(lgs.length?{Guests:lgs.map(x=>x.name).join(", ")}:{}), ...(fd.get("arrive").trim()?{Arrival:fd.get("arrive").trim()}:{}) }, photo:lPic(), guestList:lgs, status:"new" };
       $("#lsub").disabled=true; $("#lsub").textContent="Sending…";
       try{ await saveRequest(r); }catch(err){ console.error(err); $("#lsub").disabled=false; $("#lsub").textContent="Request the list"; return toast("Couldn't send — try again"); }
       const summary = `GG Elite ladies request — ${v.name}, ${pretty(sel)}\n${r.details.Ladies} ladies${r.details.Arrival?` · arriving ${r.details.Arrival}`:""}\n${r.name} · ${r.phone}`;
@@ -1817,12 +1828,12 @@ function checkin(){
     <input name="phone" required type="tel" maxlength="20" placeholder="(305) 555-0123" autocomplete="tel">
     <label>I am</label>
     <div class="seg" id="g"><button type="button" data-g="F" class="${gender==="F"?"on":""}">Female</button><button type="button" data-g="M" class="${gender==="M"?"on":""}">Male</button></div>
+    ${sid?`<div class="banner" style="margin-top:14px;background:#fff7e0;border:1px solid var(--gold3)">💳 <div><label style="margin:0 0 6px">How many spots did you pay for in Stripe?</label><input name="paidSpots" id="paidSpots" type="number" min="1" max="20" required placeholder="e.g. 2" style="max-width:120px"><small style="display:block;margin-top:6px;color:var(--mute)">Enter the quantity you chose at checkout — it must match your receipt.</small></div></div>`:""}
     <div class="row2">
-      <div><label>Party size</label><input name="party" type="number" min="1" max="20" value="1"></div>
+      <div><label>Party size (incl. you)</label><input name="party" type="number" min="1" max="20" value="1"></div>
       <div><label>Occasion</label><select name="occasion"><option value="">None</option><option>Birthday</option><option>Bachelorette</option></select></div>
     </div>
-    <label>Names of your group (optional)</label>
-    <textarea name="guests" rows="2" maxlength="400" placeholder="One per line"></textarea>
+    <div id="guestRows"></div>
     <div id="pkgBox"></div>
     <div id="fPhotoWrap">${photoField("fPhoto")}</div>
     <label>Instagram (optional)</label>
@@ -1840,13 +1851,31 @@ function checkin(){
     const dv=$("#dcView"); if(dv) dv.onclick=e=>{ e.preventDefault(); dressModal(v.name); }; };
   const drawPkg = () => { const occ=$('#f select[name="occasion"]').value; const pk=PACKAGES.find(x=>x.for===occ);
     $("#pkgBox").innerHTML = pk && !v.price ? `<label class="pkg" style="display:block;text-transform:none;letter-spacing:0;color:var(--text);font-weight:500"><input type="checkbox" name="pkg" value="${pk.id}" style="width:20px;height:20px;accent-color:#b8862f;vertical-align:middle;margin-right:8px"><b>Add the ${esc(pk.name)} — $${pk.price}</b><ul class="perks">${pk.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></label>` : ""; };
-  const drawGrp = () => { const n=Number($('#f input[name="party"]').value)||1;
+  const gPics = {};
+  const drawGuests = () => { const n=Math.max(1,Math.min(20,Number($('#f input[name="party"]').value)||1)); const box=$("#guestRows");
+    const keep=[...box.querySelectorAll(".gRow")].map(r=>({n:r.querySelector("[data-gn]").value, g:r.querySelector("[data-gg]").value}));
+    let h = n>1 ? `<label>Your guests — name each person</label><p class="fine" style="text-align:left;margin:0 0 8px">Ladies need a photo for the door. Guys just need a name.</p>` : "";
+    for(let i=1;i<n;i++){ const k=keep[i-1]||{n:"",g:"F"};
+      h += `<div class="gRow box" data-i="${i}" style="padding:12px;margin:8px 0"><b style="font-size:13px">Guest ${i}</b>
+        <div class="row2" style="margin-top:6px"><div><input data-gn required maxlength="60" placeholder="Full name" value="${esc(k.n)}"></div>
+        <div><select data-gg><option value="F" ${k.g==="F"?"selected":""}>Female</option><option value="M" ${k.g==="M"?"selected":""}>Male</option></select></div></div>
+        <div class="gPhoto" style="${k.g==="F"?"":"display:none"}"><label class="photoPick" for="gp${i}" id="gp${i}Box"><span class="photoPrev" id="gp${i}Prev">${gPics[i]?`<img src="${gPics[i]}" alt="">`:"📷"}</span><span><b>Upload her photo</b><br><small>Required for ladies</small></span></label>
+        <input type="file" id="gp${i}" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></div></div>`; }
+    box.innerHTML = h;
+    box.querySelectorAll(".gRow").forEach(r=>{ const i=r.dataset.i, inp=r.querySelector('input[type=file]');
+      r.querySelector("[data-gg]").onchange=e=>{ r.querySelector(".gPhoto").style.display = e.target.value==="F"?"":"none"; };
+      inp.onchange=async()=>{ const f=inp.files&&inp.files[0]; if(!f) return; try{ gPics[i]=await readPhoto(f,320,0.6); $("#gp"+i+"Prev").innerHTML=`<img src="${gPics[i]}" alt="">`; $("#gp"+i+"Box").classList.remove("need"); }catch{ toast("That file isn't a photo — try another"); } }; });
+  };
+  const readGuests = () => [...$("#guestRows").querySelectorAll(".gRow")].map(r=>{ const i=r.dataset.i, g=r.querySelector("[data-gg]").value;
+    return { name:r.querySelector("[data-gn]").value.trim(), gender:g, ...(g==="F"&&gPics[i]?{photo:gPics[i]}:{}) }; });
+  if($("#paidSpots")) $("#paidSpots").oninput = e => { const p=Number(e.target.value)||0, pi=$('#f input[name="party"]'); if(p>(Number(pi.value)||1)){ pi.value=p; drawGrp(); } };
+  const drawGrp = () => { drawGuests(); const n=Number($('#f input[name="party"]').value)||1;
     $("#grpNote").innerHTML = gender==="F" && !v.price && n>=CONFIG.groupDeal.minParty ? `♛ <b>Group leader deal applies</b> — you pay for ${n-1}, your entry is free.` : ""; };
   const fPic = wirePhoto("fPhoto");
   const drawPhoto = () => { $("#fPhotoWrap").style.display = gender==="F" ? "" : "none"; };
   drawPhoto();
   $('#f select[name="occasion"]').onchange = drawPkg;
-  $('#f input[name="party"]').oninput = drawGrp;
+  $('#f input[name="party"]').oninput = drawGrp; drawGuests();
   const drawSess = () => { const ss = sessionsFor(v, $("#dSel").value);
     $("#sessBox").innerHTML = ss && ss.length>1 ? `<label>Session</label><select name="sess">${ss.map(x=>`<option value="${x.k}" ${x.k===sess?"selected":""}>${esc(x.label)}</option>`).join("")}</select>` : ""; };
   guardDate($("#dSel"), v, ()=>drawSess()); drawSess();
@@ -1856,12 +1885,14 @@ function checkin(){
   $("#f").onsubmit = async e => {
     e.preventDefault();
     if(gender==="F" && !fPic()){ $("#fPhotoBox").classList.add("need"); $("#fPhotoBox").scrollIntoView({block:"center",behavior:"smooth"}); return toast("Please upload your photo for the door"); }
+    const gl = readGuests(); const miss = gl.findIndex(x=>x.gender==="F" && !x.photo);
+    if(miss>=0){ const bx=$("#gp"+(miss+1)+"Box"); if(bx){ bx.classList.add("need"); bx.scrollIntoView({block:"center",behavior:"smooth"}); } return toast(`Please upload a photo for ${gl[miss].name||"guest "+(miss+1)}`); }
     const f = new FormData(e.target);
     const entry = {
       promoter: CONFIG.promoter.name, city: cityOf(v.id), venue: v.id, venueName: v.name,
       date: f.get("date"), name: f.get("name").trim(), phone: f.get("phone").trim(), gender,
       partySize: Math.max(1, Math.min(20, Number(f.get("party"))||1)),
-      guests: (f.get("guests")||"").trim(), instagram: (f.get("ig")||"").trim(),
+      guests: gl.map(x=>`${x.name} (${x.gender})`).join("\n"), guestList: gl, ...(f.get("paidSpots")?{paidSpots:Math.min(20,Number(f.get("paidSpots"))||0)}:{}), instagram: (f.get("ig")||"").trim(),
       occasion: f.get("occasion")||"", package: f.get("pkg")||"", refBy: normCode(f.get("ref")), smsOptIn: !!f.get("remind"),
       session: (f.get("sess") || (sessionsFor(v, f.get("date"))||[{}])[0].k || ""),
       groupLeader: gender==="F" && !v.price && (Number(f.get("party"))||1) >= CONFIG.groupDeal.minParty,
@@ -1871,7 +1902,7 @@ function checkin(){
     $("#sub").disabled = true; $("#sub").textContent = "Saving…";
     try { await saveEntry(entry); }
     catch(err){ console.error(err); $("#sub").disabled=false; $("#sub").textContent="Check in"; toast("Couldn't save — check your connection and try again"); return; }
-    store.set("nl_last", entry); store.set("nl_pending", {}); store.set("nl_ref", "");
+    store.set("nl_last", {...entry, photo:undefined, guestList:(entry.guestList||[]).map(g=>({name:g.name,gender:g.gender}))}); store.set("nl_pending", {}); store.set("nl_ref", "");
     location.hash = "#/done";
   };
 }
@@ -2140,7 +2171,7 @@ document.addEventListener("click", e => { const im = e.target.closest && e.targe
 async function saveRequest(r){
   const f = await getFb();
   if(f){ try{ await f.fs.addDoc(f.fs.collection(f.db,"requests"), {...r, createdAt: f.fs.serverTimestamp()}); }catch(e){ console.warn("Firestore request save failed",e); } }
-  const local = store.get("nl_requests",[]); local.unshift({...r, photo: r.photo?"(uploaded)":undefined, createdAt: Date.now()}); store.set("nl_requests", local.slice(0,100));
+  const local = store.get("nl_requests",[]); local.unshift({...r, photo: r.photo?"(uploaded)":undefined, guestList:(r.guestList||[]).map(g=>({name:g.name,gender:g.gender})), createdAt: Date.now()}); store.set("nl_requests", local.slice(0,100));
   notify(`📩 ${r.serviceName}: ${r.name}`, { Request: r.serviceName, Name: r.name, Phone: r.phone, Details: r.details, Notes: r.notes, Photo: r.photo?"Uploaded — see dashboard":"" });
 }
 
@@ -2247,7 +2278,7 @@ async function admin(){
       const list = rows.filter(r=>r.date===date && (vf==="all"||r.venue===vf));
       const lines = list.map(r=>`${r.name.toUpperCase()}${r.partySize>1?` (+${r.partySize-1})`:""} | ${r.phone} | ${r.gender} | ${r.venueName.toUpperCase()}`).join("\n");
       const ladies = list.filter(r=>r.gender==="F").reduce((s,r)=>s+(r.partySize||1),0);
-      const online = list.reduce((s,r)=>{ if(r.paidAmount) return s + Number(r.paidAmount); const vv=venueById(r.venue); if(!vv) return s; const n=(r.partySize||1) - (r.groupLeader?1:0); return s + money(vv, r.gender, r.date).dep*n; },0);
+      const online = list.reduce((s,r)=>{ if(r.paidAmount) return s + Number(r.paidAmount); const vv=venueById(r.venue); if(!vv) return s; const n=r.paidSpots || ((r.partySize||1) - (r.groupLeader?1:0)); return s + money(vv, r.gender, r.date).dep*n; },0);
       const venuesTonight = Object.values(VENUES).flat().filter(v=>isOpen(v,date));
       shell(`${note}
       <a class="btn" style="margin-top:12px" href="${CONFIG.primaLink}" target="_blank" rel="noopener">🍽 Book a restaurant reservation (Prima) →</a>
@@ -2263,7 +2294,8 @@ async function admin(){
       ${list.length?`<table style="margin-top:14px"><tr><th>Guest</th><th>Venue</th><th>Pay</th></tr>
         ${list.map(r=>`<tr><td>${photoThumb(r.photo&&r.photo.startsWith("data:")?r.photo:"", r.name)}<b>${esc(r.name)}</b>${r.partySize>1?` +${r.partySize-1}`:""}<br><span style="color:var(--mute)">${esc(r.phone)} · ${r.gender}${r.occasion?` · ${esc(r.occasion)}`:""}</span><br>${reviewLinks(r.phone, r.name, r.venueName)}<br>
         ${r.groupLeader?`<span class="tag">Group leader</span>`:""}${r.package?`<span class="tag">${esc((PACKAGES.find(p=>p.id===r.package)||{}).name||r.package)}</span>`:""}${r.refBy?`<span class="tag blue">Ref ${esc(r.refBy)}</span>`:""}</td>
-        <td>${esc(r.venueName)}</td><td><span class="dot" style="background:${r.verified?"var(--ok)":r.paid?"#1f7ae0":"var(--warn)"}"></span>${r.verified?`Verified${r.paidAmount?` $${r.paidAmount}`:""}`:r.paid?"Paid*":"Check"}</td></tr>`).join("")}</table>
+        <td>${esc(r.venueName)}</td><td><span class="dot" style="background:${r.verified?"var(--ok)":r.paid?"#1f7ae0":"var(--warn)"}"></span>${r.verified?`Verified${r.paidAmount?` $${r.paidAmount}`:""}${r.paidQty?` ×${r.paidQty}`:""}`:r.paid?`Paid*${r.paidSpots?` ×${r.paidSpots}`:""}`:"Check"}${r.paidSpots&&r.paidQty&&r.paidSpots!==r.paidQty?`<br><span class="tag" style="background:#fde2e2">Says ${r.paidSpots}, Stripe ${r.paidQty}</span>`:""}</td></tr>
+        ${(r.guestList||[]).length?`<tr><td colspan="3" style="padding-top:0">${r.guestList.map(g=>`<span style="display:inline-flex;align-items:center;gap:6px;margin:4px 10px 4px 0">${g.photo?photoThumb(g.photo,g.name):""}<small><b>${esc(g.name)}</b> · ${g.gender}</small></span>`).join("")}</td></tr>`:""}`).join("")}</table>
         <pre class="list">${esc(lines)}</pre>
         <button class="btn" id="cp" style="margin-top:12px">Copy list</button>
         ${Object.entries(CONFIG.upstream).map(([key,u])=>{
@@ -2284,6 +2316,7 @@ async function admin(){
       loadReqs().then(rs=>{ const el=$("#reqs"); if(!el) return;
         el.innerHTML = rs.length ? rs.map(q=>`<div class="req">${photoThumb(q.photo&&q.photo.startsWith("data:")?q.photo:"", q.name)}<b>${esc(q.serviceName)}</b> · ${esc(q.name)}<br>
           <span style="color:var(--mute)">${Object.entries(q.details||{}).map(([k,v])=>`${esc(k)}: ${esc(v)}`).join(" · ")}${q.notes?` · ${esc(q.notes)}`:""}</span><br>
+          ${(q.guestList||[]).length?`<div>${q.guestList.map(g=>`<span style="display:inline-flex;align-items:center;gap:6px;margin:4px 10px 4px 0">${g.photo?photoThumb(g.photo,g.name):""}<small><b>${esc(g.name)}</b></small></span>`).join("")}</div>`:""}
           <a href="${sms(q.phone, `Hi ${q.name.split(" ")[0]}, this is ${CONFIG.promoter.name} with GG Elite Concierge about your ${q.serviceName} request. `)}" style="color:var(--gold2);font-weight:700">Text ${esc(q.phone)} →</a><br>${reviewLinks(q.phone, q.name, (q.serviceName||"").split(" — ").slice(1).join(" — ").replace(/ — PAID$/,""))}
           ${q.service==="restaurant"?` &nbsp;·&nbsp; <a href="${CONFIG.primaLink}" target="_blank" rel="noopener" style="color:#1456b8;font-weight:700">Book on Prima →</a>`:""}
           ${q.service==="ladies"?` &nbsp;·&nbsp; <a href="${sms(q.phone, `Hi ${q.name.split(" ")[0]}, you're confirmed for the GG Elite list${q.details?.Night?` for ${q.details.Night}`:""}. Here's your $${CONFIG.ladiesFee} deposit link to lock it in: ${L25}`)}" style="color:#1456b8;font-weight:700">Send $${CONFIG.ladiesFee} deposit →</a>`:""}
