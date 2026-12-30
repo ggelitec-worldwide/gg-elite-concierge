@@ -429,11 +429,19 @@ img.doorPic{width:46px;height:46px;border-radius:50%;object-fit:cover;float:left
 .picView small{color:#fff;font-size:16px}
 
 .yachtBanner{position:relative;display:block;margin:2px 0 12px;padding:16px 16px 14px;border-radius:16px;overflow:hidden;color:#fff;text-decoration:none;
-  background:linear-gradient(100deg,rgba(6,24,48,.92) 0%,rgba(6,24,48,.55) 60%,rgba(6,24,48,.25)),url(/img/bg/yachts.jpg) center/cover,#0b2a4a;box-shadow:0 8px 24px rgba(6,24,48,.25)}
+  background:linear-gradient(100deg,rgba(6,24,48,.92) 0%,rgba(6,24,48,.55) 60%,rgba(6,24,48,.25)),var(--ybg) center/cover,#0b2a4a;box-shadow:0 8px 24px rgba(6,24,48,.25)}
 .yachtBanner b{display:block;font-size:18px;letter-spacing:.2px}
 .yachtBanner small{display:block;opacity:.9;font-size:12.5px;margin-top:3px}
 .yachtBanner .yb-cta{display:inline-block;margin-top:10px;padding:7px 14px;border-radius:999px;background:linear-gradient(135deg,#f3d27a,#b8862f);color:#1a1205;font-weight:800;font-size:13px}
 .yachtBanner .yb-tag{position:absolute;top:12px;right:12px;font-size:10px;font-weight:800;letter-spacing:1px;background:#e8467c;padding:3px 8px;border-radius:999px}
+
+.ygal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 10px;-webkit-overflow-scrolling:touch}
+.ygal img{flex:0 0 78%;max-width:340px;height:210px;object-fit:cover;border-radius:14px;scroll-snap-align:start;cursor:zoom-in;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+
+.yvid{display:block;width:100%;max-height:70vh;object-fit:cover;border-radius:16px;margin-top:14px;background:#0b2a4a}
+
+.yreel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:14px;padding-bottom:6px}
+.yreel video{flex:0 0 62%;max-width:300px;aspect-ratio:9/16;object-fit:cover;border-radius:16px;scroll-snap-align:start;background:#0b2a4a}
 </style>
 <script>window.QR_SITE="/img/x/qr_site-df22f7c7.webp";window.QR_CHECKIN="/img/x/qr_checkin-d2fadf7f.webp";</script>
 <script>window.LOGO="/img/x/logo-17f0f041.webp";(function(r){r.setProperty("--logo","url("+LOGO+")");r.setProperty("--hero","url(/img/x/hero-e3f7f1d7.jpg)")})(document.documentElement.style);</script>
@@ -838,6 +846,26 @@ const CATS = {
             deposit:50, atVenue:75, perPerson:true, ladies:[], guys:[] }
 };
 
+const YACHT_POSTER = "/img/x/img-5263e928.jpg";
+const YACHT_VIDS = [{src:"/img/x/yachts-v2.mp4",poster:"/img/x/poster-8c05db1e.jpg"},{src:"/img/x/yachts-v1.mp4",poster:null},{src:"/img/x/yachts-v3.mp4",poster:"/img/x/poster-7e126b8a.jpg"},{src:"/img/x/yachts-v4.mp4",poster:"/img/x/poster-90be8b14.jpg"}];
+const YACHT_GAL = [
+"/img/x/img-954f3532.jpg",
+"/img/x/img-81ebd1ec.jpg",
+"/img/x/img-7524859e.jpg",
+"/img/x/img-3dfee152.jpg",
+"/img/x/img-676c6e02.jpg",
+"/img/x/img-57c830df.jpg",
+"/img/x/img-b5d5ac16.jpg",
+"/img/x/img-fd44a1cc.jpg",
+"/img/x/img-f253ca21.jpg",
+"/img/x/img-d97ee30a.jpg",
+"/img/x/img-2cd83174.jpg",
+"/img/x/img-50595c61.jpg",
+"/img/x/img-5c395e87.jpg",
+"/img/x/img-b5b6b538.jpg",
+"/img/x/img-80401c4a.jpg",
+"/img/x/img-a9ed2fcf.jpg"
+];
 const RLOGO = {
   "Sexy Fish Miami":"/img/x/img-36ce54e4.jpg",
   "Casadonna":"/img/x/img-0103f85b.jpg",
@@ -1235,13 +1263,27 @@ const SERVICES = [
       {k:"occasion",l:"Occasion",t:"text",ph:"Birthday, photo shoot, just because…",opt:true} ] },
   { id:"yachts", bg:"img/bg/yachts.jpg", name:"Yacht Rentals & Yacht Party", short:"Yachts", icon:"yacht", area:"Miami · Biscayne Bay",
     pkgs:["yacht","yachtvip"],
-    blurb:"Daytime or evening charters, 4 or 6 hours — captain included.",
+    blurb:"Private yachts from 45' to 115' — daytime or evening charters, 4, 6 or 8 hours, captain included.",
     items:[
+      { tag:"115 ft", name:"115' Solera", note:"Superyacht · NYE fireworks charters · up to 13 guests", img:"/img/x/img-b99dbe71.jpg" },
+      { tag:"90 ft", name:"90' Alaina — Sunseeker", note:"Jacuzzi · captain & crew · up to 13 guests", img:"/img/x/img-26622bb6.jpg" },
+      { tag:"85 ft", name:"85' Aicon Empire", note:"Jacuzzi · floating mat · captain included", img:"/img/x/img-bc4e9d41.jpg" },
+      { tag:"80 ft", name:"80' Aicon Flybridge", note:"Flybridge · jet skis available · captain included", img:"/img/x/img-f93d4b9a.jpg" },
+      { tag:"75 ft", name:"75' Lumar — Ferretti", note:"Hot tub · captain & crew · up to 13 guests", img:"/img/x/img-c33a0611.jpg" },
+      { tag:"75 ft", name:"75' Ronin — Aicon", note:"Flybridge · captain included", img:"/img/x/img-76070a83.jpg" },
+      { tag:"70 ft", name:"70' Outrage — Sea Ray", note:"Hot tub · captain & crew · up to 13 guests", img:"/img/x/img-2c30640d.jpg" },
+      { tag:"70 ft", name:"70' Azimut", note:"Flybridge · captain included", img:"/img/x/img-2ab46b23.jpg" },
+      { tag:"68 ft", name:"Azimut Flybridge (Andiamo)", note:"Hot tub on the flybridge · captain included", img:"/img/x/img-0274f0bb.jpg" },
+      { tag:"55 ft", name:"55' Fairline", note:"Flybridge · captain included", img:"/img/x/img-8776f038.jpg" },
+      { tag:"54 ft", name:"54' Sarava — Sea Ray", note:"Captain & stewardess · floating mat · fuel included", img:"/img/x/img-433b60c8.jpg" },
+      { tag:"50 ft", name:"50' Azimut", note:"Flybridge · captain included", img:"/img/x/img-be210190.jpg" },
+      { tag:"45 ft", name:"45' Mr G Flybridge", note:"Best value · captain included", img:"/img/x/img-ae56bbd1.jpg" },
       { tag:"52 ft", name:"52' Sedan", note:"Up to 13 guests · 2 bottles of champagne on 4 hrs, 4 bottles on 6 hrs" },
       { tag:"50 ft", name:"Pershing 50'" },
       { tag:"52 ft", name:"Fairline 52'" },
       { tag:"64 ft", name:"Pershing 64'" },
-      { tag:"66 ft", name:"Azimut 66'" }
+      { tag:"66 ft", name:"Azimut 66'" },
+      { tag:"More", name:"Something else — ask us", note:"Many more yachts available — tell us your group size, date and budget" }
     ],
     terms:["Captain included on every charter","Available year-round, day or evening","Rate depends on boat, hours and date — confirmed before you pay","Prices only change for holidays and celebrity events","Always confirm the yacht pickup location before you go — it can change"],
     fields:[ {k:"item",l:"Yacht",t:"select",opts:"items"}, {k:"date",l:"Date",t:"date"}, {k:"hours",l:"Charter",t:"select",opts:["4 hours — daytime","6 hours — daytime","4 hours — evening","6 hours — evening"]}, {k:"guests",l:"Guests",t:"number"} ] },
@@ -1529,7 +1571,7 @@ function city(cid){
     <h1>${esc(c.name)} <i>${sel===iso(today)?"tonight":`${DOWL[dow]}<br><span style="font-size:.6em">${MON[fromIso(sel).getMonth()]} ${fromIso(sel).getDate()}, ${fromIso(sel).getFullYear()}</span>`}</i></h1>
   </section>
   <div class="vtabs" style="display:flex;gap:8px;margin:4px 0 12px"><a class="day on" style="flex:1;text-align:center" href="#/${cid}">Tonight</a><a class="day" style="flex:1;text-align:center" href="#/${cid}?view=all">All venues</a>${cid==="miami"?`<a class="day" style="flex:1;text-align:center" href="#/miami/restaurants">Restaurants</a>`:""}</div>
-  ${cid==="miami"?`<a class="yachtBanner" href="#/concierge/yachts"><span class="yb-tag">NEW</span><b>🛥 Private Yacht Rentals</b><small>50'–80' yachts · captain included · day or night</small><span class="yb-cta">See yachts →</span></a>`:""}
+  ${cid==="miami"?`<a class="yachtBanner" href="#/concierge/yachts" style="--ybg:url(${YACHT_GAL[0]})"><span class="yb-tag">NEW</span><b>🛥 Private Yacht Rentals</b><small>45'–115' yachts · captain included · day or night</small><span class="yb-cta">See yachts →</span></a>`:""}
   <div class="days">${week.map((d,i)=>{const x=fromIso(d);return `<a class="day ${d===sel?"on":""}" href="#/${cid}?d=${d}">${i===0&&!far?"Tonight":DOW[x.getDay()]}<b>${x.getDate()}</b>${far&&i===0?`<small style="display:block;font-size:10px">${MON[x.getMonth()]}</small>`:""}</a>`}).join("")}</div>
   <label class="cal"><span>📅 Plan ahead</span>${calInput('id="cityCal"', sel)}</label>
   ${far?`<p class="fine" style="text-align:left"><a href="#/${cid}" style="color:var(--gold2);font-weight:700">← Back to tonight</a></p>`:""}
@@ -1952,7 +1994,7 @@ function service(id){
   };
   function itemCard(i){
     const name = i.model || i.name;
-    const ph = x.photos && i.tag ? `<img class="iph" loading="lazy" src="${x.photos}${i.tag.toLowerCase().replace(/\s/g,"")}.jpg" alt="${esc(i.model||i.name)}" onerror="this.remove()">` : "";
+    const ph = i.img ? `<img class="iph" loading="lazy" src="${i.img}" alt="${esc(i.name)}">` : x.photos && i.tag ? `<img class="iph" loading="lazy" src="${x.photos}${i.tag.toLowerCase().replace(/\s/g,"")}.jpg" alt="${esc(i.model||i.name)}" onerror="this.remove()">` : "";
     return `<button type="button" class="item ${ph?"wp":""} ${i.name===picked?"on":""}" data-item="${esc(i.name)}">${ph}${i.tag?`<span class="tg">${esc(i.tag)}</span>`:""}
       <div style="flex:1;min-width:0">${i.year?`<span class="yr">${esc(i.year)}</span>`:""}<b>${esc(name)}</b>
         ${i.color?`<small>${esc(i.color)}</small>`:""}
@@ -1965,6 +2007,8 @@ function service(id){
     <h1 class="serif" style="font-size:36px">${esc(x.name)}</h1>
     <div class="meta">${esc(x.blurb)}</div>
   </div>
+  ${x.id==="yachts"?`<div class="yreel">${YACHT_VIDS.map((v,i)=>`<video src="${v.src}" poster="${v.poster||YACHT_POSTER}" ${i===0?"autoplay":""} muted loop playsinline preload="${i===0?"auto":"none"}" controls></video>`).join("")}</div>`:""}
+  ${x.id==="yachts"?`<label style="margin-top:18px">Our fleet · 45'–115' · tap a photo</label><div class="ygal">${YACHT_GAL.map((src,i)=>`<img src="${src}" loading="lazy" alt="Private yacht ${i+1}" data-big="1">`).join("")}</div>`:""}
   ${x.featured?featCard(x.featured):""}
   ${x.pkgs?x.pkgs.map(id=>venueById(id)).filter(v=>upcoming(v,1).length).map(pkgCard).join(""):""}
   ${x.pkgs&&x.id==="partybus"?`<label style="margin-top:22px">More rides & private rentals</label>`:""}
@@ -2042,7 +2086,7 @@ function wirePhoto(id){
 }
 const photoThumb = (src, name="") => src ? `<img class="doorPic" src="${src}" alt="${esc(name)}" data-big="1">` : "";
 
-document.addEventListener("click", e => { const im = e.target.closest && e.target.closest("img.doorPic[data-big]"); if(!im) return;
+document.addEventListener("click", e => { const im = e.target.closest && e.target.closest("img[data-big]"); if(!im) return;
   const o = document.createElement("div"); o.className="picView"; o.innerHTML=`<img src="${im.src}" alt=""><small>${esc(im.alt||"")}</small>`; o.onclick=()=>o.remove(); document.body.appendChild(o); });
 async function saveRequest(r){
   const f = await getFb();
@@ -2390,7 +2434,7 @@ function route(){
     "Factory Town is an event hall — it’s only open on event nights. Upcoming shows are posted here as they’re announced. 18+ (check each event).":"Factory Town es una sala de eventos — solo abre en noches de evento. Los próximos shows se publican aquí al anunciarse. 18+ (revisa cada evento).",
     "Arrival time":"Hora de llegada","Full name":"Nombre completo","Phone":"Teléfono","Table":"Mesa","Budget":"Presupuesto","Guests":"Invitados","Date":"Fecha","Notes (optional)":"Notas (opcional)",
     "Bottles / preferences (optional)":"Botellas / preferencias (opcional)","Your offer ($)":"Tu oferta ($)","Occasion":"Ocasión","Occasion (optional)":"Ocasión (opcional)","None":"Ninguna","Other":"Otra",
-    "Birthday":"Cumpleaños","Bachelorette":"Despedida de soltera","Promoter":"Promotor","Instagram (optional)":"Instagram (opcional)","🛥 Private Yacht Rentals":"🛥 Alquiler privado de yates","See yachts →":"Ver yates →","Restaurants":"Restaurantes","Request reservation":"Solicitar reserva","Reservation request":"Solicitud de reserva","Restaurant":"Restaurante","Guests":"Invitados","Your photo (required for ladies)":"Tu foto (obligatoria para chicas)","Upload a clear selfie":"Sube una selfie clara","So the door knows exactly who you are when you arrive.":"Para que en la puerta sepan exactamente quién eres al llegar.","Please upload your photo for the door":"Sube tu foto para la puerta","That file isn't a photo — try another":"Ese archivo no es una foto — prueba otra","Names of your group (optional)":"Nombres de tu grupo (opcional)",
+    "Birthday":"Cumpleaños","Bachelorette":"Despedida de soltera","Promoter":"Promotor","Instagram (optional)":"Instagram (opcional)","Private yachts from 50' to 80' — daytime or evening charters, 4 or 6 hours, captain included.":"Yates privados de 50 a 80 pies — de día o de noche, 4 o 6 horas, capitán incluido.","🛥 Private Yacht Rentals":"🛥 Alquiler privado de yates","See yachts →":"Ver yates →","Restaurants":"Restaurantes","Request reservation":"Solicitar reserva","Reservation request":"Solicitud de reserva","Restaurant":"Restaurante","Guests":"Invitados","Your photo (required for ladies)":"Tu foto (obligatoria para chicas)","Upload a clear selfie":"Sube una selfie clara","So the door knows exactly who you are when you arrive.":"Para que en la puerta sepan exactamente quién eres al llegar.","Please upload your photo for the door":"Sube tu foto para la puerta","That file isn't a photo — try another":"Ese archivo no es una foto — prueba otra","Names of your group (optional)":"Nombres de tu grupo (opcional)",
     "Referral code (optional)":"Código de referido (opcional)","Venue":"Lugar","Night":"Noche","I am":"Soy","Party size":"Tamaño del grupo","Group size":"Tamaño del grupo",
     "Tell us your budget and group — we'll come back with the best option, then send your deposit link to lock it in.":"Dinos tu presupuesto y tu grupo — te damos la mejor opción y luego te enviamos el enlace de depósito para asegurarla.",
     "Pick your table from the map. A":"Elige tu mesa en el mapa. Un","Pick your table. A":"Elige tu mesa. Un","holds your table — it’s":"aparta tu mesa — es",
