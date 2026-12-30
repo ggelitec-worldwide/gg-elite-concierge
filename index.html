@@ -1560,7 +1560,7 @@ function home(){
   <div class="grid">
     ${CITIES.map(c=>`
       <a class="city ${c.live?"live":"off"}" ${c.live||c.soon?`href="#/${c.id}"`:`data-soon="${esc(c.name)}"`}>
-        ${c.id==="miami"?`<video class="cityVid" src="img/x/miami-live.mp4" autoplay muted loop playsinline preload="auto"></video>`:""}
+        ${({miami:1,"las-vegas":1,"new-york":1,paris:1})[c.id]?`<video class="cityVid" src="img/x/${c.id}-live.mp4" autoplay muted loop playsinline preload="auto"></video>`:""}
         <span class="tag">${c.live?"Live":"Soon"}</span>
         <div class="n">${esc(c.name)}</div><div class="s">${esc(c.sub)}</div>
       </a>`).join("")}
