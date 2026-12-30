@@ -2707,6 +2707,163 @@ function route(){
   window.__frApply = apply;
 })();
 
+/* ===== GG Elite chat concierge (scripted; answers from site info) ===== */
+(function(){
+  const isAdm=()=>/^#\/admin/.test(location.hash), inParis=()=>/^#\/(paris)/.test(location.hash);
+  const T={
+   en:{tonight:(d,c)=>`Tonight in Miami:\n🍽 Dinner parties: ${d||"none tonight — try another night"}\n🎶 Clubs: ${c||"ask Gwaup"}\nLadies get entry, drinks & a table on the GG Elite list. Want a recommendation? Tell me what music you like.`,
+     music:"What music are you in the mood for?",g:{hip:"Hip-hop / R&B",house:"House / Techno",latin:"Latin / Reggaeton",mix:"A little of everything"},
+     rec:{hip:"For hip-hop I'd go Vendôme or Mynt 🔥 — or start on the Hip Hop Yacht Party (Fri–Sun) and ride the party bus straight to the club.",house:"For house & techno it's Club Space — the after-hours legend (Fri & Sat). Big DJs, goes till sunrise.",latin:"Tell me your night and Gwaup will pick the best Latin night for you — leave your name below 👇",mix:"Do the Nightclub Crawl 🚌 — party bus, multiple clubs in one night, VIP entry. Perfect if you can't decide."},
+     bundle:(t,cl)=>`Yes! The VIP Yacht Party bundle does exactly that:\n${t}\n${cl?`Club that night: ${cl}\n`:""}Fri, Sat & Sun. Want a bigger package? We also do Yacht + Club Night, Exotic Car + Club Night and full Birthday Weekends.`,
+     carQ:"What kind of car are you looking for?",carA:(n,b,m)=>`We have ${n} ${b} lot${n>1?"s":""}: ${m}. Tap below to see photos, then tell us your date.`,
+     hi:"Hi! I'm the GG Elite concierge 👑 How can I plan your VIP night?",pick:"Pick one, or type your question:",
+     opts:{tonight:"🌙 Tonight's plans",music:"🎶 Pick a club for me",bundle:"🛥 Yacht + Club",list:"💃 Ladies guest list",table:"🍾 VIP table",yacht:"🛥 Yacht",car:"🏎 Exotic car",bus:"🚌 Party bus",deal:"★ Car + Yacht $1K off",pkg:"🎂 Birthday / Bachelorette",dress:"👗 Dress code",cities:"🌎 Cities",human:"💬 Talk to Gwaup"},
+     list:"Here's how the ladies guest list works:\n1) Pick your city and night\n2) Pick the club or dinner party\n3) Pay the small deposit to hold your spot ($25 at most venues — you choose how many spots)\n4) Check in online with your name, photo and your girls' names + photos\n5) Arrive before the list closes. Ladies on the GG Elite list get entry, drinks and a table.",
+     table:"VIP tables: tell us your date, club, group size and budget. We send you a quote first — nothing is charged until you approve. Then a deposit locks it in. Table maps and prices are on each club's page.",
+     yacht:"Private yachts from 45' to 115' on Biscayne Bay — day or evening charters, 4, 6 or 8 hours, captain included (up to 13 guests on most). Rent any exotic car and get $1,000 OFF any yacht.",
+     car:"We have 62 exotic & luxury cars in Miami — Ferrari, Lamborghini, McLaren, Porsche, BMW M, Corvette, G-Wagon, Maybach, Rolls-Royce, plus convertibles and everyday rentals. Bonus: rent any car and get $1,000 OFF any yacht.",
+     bus:"Party bus: join an event ride to the hottest spots (21+, valid ID to board), or book a private bus for birthdays, bachelorettes, club hopping or airport runs. Private rentals are quoted by hours, date and group size — nothing is charged until you approve.",
+     deal:"★ Lifetime deal (Miami only, never expires): rent any exotic or luxury car and get $1,000 OFF any private yacht, 45'–115'.",
+     pkg:"Birthday or Bachelorette package — $50: sparkler bottle presentation, a light-up sign (or bride-to-be sash & sign) and a DJ shout-out. Add it when you book your night.",
+     dress:"Dress code (strictly enforced):\n✅ Ladies: fitted, classy dresses or sets + heels\n✅ Men: collared button-down, dress pants or fitted slacks, dress shoes\n❌ No rompers, shorts, tank tops, plain white tees, cheetah print, ruffled skirts, sneakers for ladies or baggy clothes.\nThe door has the final say — no refunds if you're turned away for dress code.",
+     cities:c=>`We're live in ${c}. Tap Cities at the bottom of the screen to pick yours.`,
+     age:"Clubs and party bus events are 21+ — bring a valid ID.",
+     pay:"Deposits are paid securely through Stripe. For tables, yachts, cars and private buses you get a quote first and nothing is charged until you approve.",
+     price:"Prices depend on the night, venue and group size — each club page shows its deposit, and table maps & prices are listed there. For cars, yachts and buses we send you a quote first.",
+     human:"Want Gwaup to text you? Send your name and number below and he'll reach out — or text him now.",
+     unknown:"Good question — let me get Gwaup on it. Leave your name and number and he'll text you, or pick a topic:",
+     name:"What's your name?",phone:"Best number to text you?",when:"What date (and what are you looking for)?",
+     done:n=>`Got it, ${n}! 🙌 Gwaup will text you shortly.`,bad:"Please enter a valid phone number.",
+     see:"See it →",textNow:"Text now",waNow:"WhatsApp",ph:"Type a message…",send:"Send",start:"Start over",teaser:"How can I plan your VIP experience?"},
+   es:{tonight:(d,c)=>`Esta noche en Miami:\n🍽 Cenas: ${d||"ninguna hoy — prueba otra noche"}\n🎶 Clubes: ${c||"pregunta a Gwaup"}\nLas chicas en la lista GG Elite tienen entrada, tragos y mesa. ¿Quieres una recomendación? Dime qué música te gusta.`,
+     music:"¿Qué música te provoca?",g:{hip:"Hip-hop / R&B",house:"House / Techno",latin:"Latina / Reggaetón",mix:"Un poco de todo"},
+     rec:{hip:"Para hip-hop te recomiendo Vendôme o Mynt 🔥 — o empieza en el Hip Hop Yacht Party (vie–dom) y sigue en party bus directo al club.",house:"Para house y techno: Club Space — la leyenda del after-hours (vie y sáb). Grandes DJs hasta el amanecer.",latin:"Dime tu noche y Gwaup te elige la mejor noche latina — deja tu nombre abajo 👇",mix:"Haz el Nightclub Crawl 🚌 — party bus, varios clubes en una noche, entrada VIP. Perfecto si no te decides."},
+     bundle:(t,cl)=>`¡Sí! El paquete VIP Yacht Party hace exactamente eso:\n${t}\n${cl?`Club esa noche: ${cl}\n`:""}Viernes, sábado y domingo. También tenemos Yate + Club, Auto Exótico + Club y fines de semana de cumpleaños.`,
+     carQ:"¿Qué tipo de auto buscas?",carA:(n,b,m)=>`Tenemos ${n} ${b}: ${m}. Toca abajo para ver fotos y dinos tu fecha.`,
+     hi:"¡Hola! Soy el concierge de GG Elite 👑 ¿Cómo puedo planear tu noche VIP?",pick:"Elige una opción o escribe tu pregunta:",
+     opts:{tonight:"🌙 Planes para hoy",music:"🎶 Recomiéndame un club",bundle:"🛥 Yate + Club",list:"💃 Lista de chicas",table:"🍾 Mesa VIP",yacht:"🛥 Yate",car:"🏎 Auto exótico",bus:"🚌 Party bus",deal:"★ Auto + Yate $1K menos",pkg:"🎂 Cumpleaños / Despedida",dress:"👗 Código de vestimenta",cities:"🌎 Ciudades",human:"💬 Hablar con Gwaup"},
+     list:"Así funciona la lista de chicas:\n1) Elige tu ciudad y la noche\n2) Elige el club o la cena\n3) Paga el pequeño depósito para reservar tu lugar ($25 en la mayoría — tú eliges cuántos lugares)\n4) Haz check-in en línea con tu nombre, foto y los nombres + fotos de tus amigas\n5) Llega antes de que cierre la lista. Las chicas en la lista GG Elite tienen entrada, tragos y mesa.",
+     table:"Mesas VIP: dinos la fecha, el club, cuántas personas y tu presupuesto. Te mandamos una cotización primero — no se cobra nada hasta que apruebes. Luego un depósito la asegura. Los mapas y precios de mesas están en la página de cada club.",
+     yacht:"Yates privados de 45' a 115' en Biscayne Bay — de día o de noche, 4, 6 u 8 horas, capitán incluido (hasta 13 invitados en la mayoría). Renta cualquier auto exótico y obtén $1,000 DE DESCUENTO en cualquier yate.",
+     car:"Tenemos 62 autos exóticos y de lujo en Miami — Ferrari, Lamborghini, McLaren, Porsche, BMW M, Corvette, G-Wagon, Maybach, Rolls-Royce, convertibles y más. Bono: renta cualquier auto y obtén $1,000 de descuento en cualquier yate.",
+     bus:"Party bus: únete a un viaje de evento a los mejores lugares (21+, con identificación válida), o reserva un bus privado para cumpleaños, despedidas, recorrer clubes o ir al aeropuerto. Los privados se cotizan por horas, fecha y grupo — no se cobra nada hasta que apruebes.",
+     deal:"★ Oferta de por vida (solo Miami, no vence): renta cualquier auto exótico o de lujo y obtén $1,000 DE DESCUENTO en cualquier yate privado de 45' a 115'.",
+     pkg:"Paquete de Cumpleaños o Despedida — $50: botella con bengalas, letrero luminoso (o banda y letrero de novia) y saludo del DJ. Agrégalo al reservar tu noche.",
+     dress:"Código de vestimenta (estricto):\n✅ Chicas: vestidos o conjuntos ajustados y elegantes + tacones\n✅ Hombres: camisa con cuello, pantalón de vestir y zapatos de vestir\n❌ Nada de enterizos cortos, shorts, camisetas sin mangas, camisetas blancas lisas, estampado de leopardo, faldas con volantes, tenis para chicas ni ropa holgada.\nLa puerta decide — no hay reembolso si no te dejan entrar por la vestimenta.",
+     cities:c=>`Estamos activos en ${c}. Toca Ciudades abajo en la pantalla para elegir la tuya.`,
+     age:"Los clubes y los eventos de party bus son 21+ — trae identificación válida.",
+     pay:"Los depósitos se pagan de forma segura con Stripe. Para mesas, yates, autos y buses privados primero recibes una cotización y no se cobra nada hasta que apruebes.",
+     price:"Los precios dependen de la noche, el lugar y el grupo — cada club muestra su depósito y los mapas y precios de mesas. Para autos, yates y buses te mandamos una cotización primero.",
+     human:"¿Quieres que Gwaup te escriba? Deja tu nombre y número abajo y te contacta — o escríbele ahora.",
+     unknown:"Buena pregunta — le paso a Gwaup. Deja tu nombre y número y te escribe, o elige un tema:",
+     name:"¿Cómo te llamas?",phone:"¿A qué número te escribimos?",when:"¿Qué fecha (y qué buscas)?",
+     done:n=>`¡Listo, ${n}! 🙌 Gwaup te escribirá pronto.`,bad:"Escribe un número de teléfono válido.",
+     see:"Ver →",textNow:"Enviar SMS",waNow:"WhatsApp",ph:"Escribe un mensaje…",send:"Enviar",start:"Empezar de nuevo",teaser:"¿Cómo puedo planear tu experiencia VIP?"},
+   fr:{tonight:(d,c)=>`Ce soir à Miami :\n🍽 Dîners : ${d||"aucun ce soir — essayez un autre soir"}\n🎶 Clubs : ${c||"demandez à Gwaup"}\nLes filles sur la liste GG Elite ont l'entrée, les boissons et une table. Une recommandation ? Dites-moi quelle musique vous aimez.`,
+     music:"Quelle musique vous tente ?",g:{hip:"Hip-hop / R&B",house:"House / Techno",latin:"Latino / Reggaeton",mix:"Un peu de tout"},
+     rec:{hip:"Pour le hip-hop : Vendôme ou Mynt 🔥 — ou commencez par la Hip Hop Yacht Party (ven–dim) puis party bus direct au club.",house:"Pour la house et la techno : Club Space — la légende de l'after (ven et sam). Grands DJ jusqu'au lever du soleil.",latin:"Dites-moi votre soirée et Gwaup choisira la meilleure soirée latino — laissez votre nom ci-dessous 👇",mix:"Faites le Nightclub Crawl 🚌 — party bus, plusieurs clubs en une soirée, entrée VIP. Parfait si vous hésitez."},
+     bundle:(t,cl)=>`Oui ! Le pack VIP Yacht Party fait exactement ça :\n${t}\n${cl?`Club ce soir-là : ${cl}\n`:""}Vendredi, samedi et dimanche. Nous proposons aussi Yacht + Club, Voiture de luxe + Club et des week-ends anniversaire.`,
+     carQ:"Quel type de voiture recherchez-vous ?",carA:(n,b,m)=>`Nous avons ${n} ${b} : ${m}. Touchez ci-dessous pour voir les photos, puis donnez-nous votre date.`,
+     hi:"Bonjour ! Je suis le concierge GG Elite 👑 Comment puis-je organiser votre soirée VIP ?",pick:"Choisissez une option ou posez votre question :",
+     opts:{tonight:"🌙 Ce soir",music:"🎶 Choisir un club",bundle:"🛥 Yacht + Club",list:"💃 Guest list filles",table:"🍾 Table VIP",yacht:"🛥 Yacht",car:"🏎 Voiture de luxe",bus:"🚌 Party bus",deal:"★ Voiture + Yacht -1 000 $",pkg:"🎂 Anniversaire / EVJF",dress:"👗 Dress code",cities:"🌎 Villes",human:"💬 Parler à Gwaup"},
+     list:"Comment marche la guest list filles :\n1) Choisissez votre ville et la soirée\n2) Choisissez le club ou le dîner\n3) Payez le petit acompte pour réserver votre place (25 $ dans la plupart des lieux — vous choisissez le nombre de places)\n4) Faites le check-in en ligne avec votre nom, une photo, et les noms + photos de vos amies\n5) Arrivez avant la fermeture de la liste. Les filles sur la liste GG Elite ont l'entrée, les boissons et une table.",
+     table:"Tables VIP : donnez-nous la date, le club, le nombre de personnes et votre budget. Vous recevez d'abord un devis — rien n'est débité avant votre accord. Un acompte confirme ensuite la table. Les plans et prix des tables sont sur la page de chaque club.",
+     yacht:"Yachts privés de 45' à 115' sur Biscayne Bay — en journée ou en soirée, 4, 6 ou 8 heures, capitaine inclus (jusqu'à 13 invités sur la plupart). Louez une voiture de luxe et obtenez 1 000 $ DE RÉDUCTION sur n'importe quel yacht.",
+     car:"62 voitures exotiques et de luxe à Miami — Ferrari, Lamborghini, McLaren, Porsche, BMW M, Corvette, Classe G, Maybach, Rolls-Royce, cabriolets et plus. Bonus : louez une voiture et obtenez 1 000 $ de réduction sur un yacht.",
+     bus:"Party bus : rejoignez un trajet événement vers les meilleurs spots (21+, pièce d'identité obligatoire), ou réservez un bus privé pour un anniversaire, un EVJF, une tournée des clubs ou l'aéroport. Les bus privés sont sur devis selon les heures, la date et le groupe — rien n'est débité avant votre accord.",
+     deal:"★ Offre à vie (Miami uniquement, sans expiration) : louez une voiture exotique ou de luxe et obtenez 1 000 $ DE RÉDUCTION sur un yacht privé de 45' à 115'.",
+     pkg:"Pack Anniversaire ou EVJF — 50 $ : présentation de bouteille avec feux, panneau lumineux (ou écharpe et panneau future mariée) et dédicace du DJ. Ajoutez-le lors de la réservation.",
+     dress:"Dress code (strict) :\n✅ Femmes : robes ou ensembles ajustés et chics + talons\n✅ Hommes : chemise à col, pantalon habillé, chaussures de ville\n❌ Pas de combishorts, shorts, débardeurs, t-shirts blancs unis, imprimé léopard, jupes à volants, baskets pour femmes ni vêtements amples.\nLa porte a le dernier mot — pas de remboursement en cas de refus pour la tenue.",
+     cities:c=>`Nous sommes présents à ${c}. Touchez Villes en bas de l'écran pour choisir la vôtre.`,
+     age:"Les clubs et les party bus sont réservés aux 21 ans et plus — pièce d'identité valide obligatoire.",
+     pay:"Les acomptes sont payés en toute sécurité via Stripe. Pour les tables, yachts, voitures et bus privés, vous recevez d'abord un devis et rien n'est débité avant votre accord.",
+     price:"Les prix dépendent de la soirée, du lieu et du groupe — chaque page de club affiche son acompte ainsi que les plans et prix des tables. Pour les voitures, yachts et bus, nous envoyons d'abord un devis.",
+     human:"Vous voulez que Gwaup vous écrive ? Laissez votre nom et votre numéro ci-dessous — ou écrivez-lui maintenant.",
+     unknown:"Bonne question — je transmets à Gwaup. Laissez votre nom et votre numéro et il vous écrira, ou choisissez un sujet :",
+     name:"Quel est votre nom ?",phone:"Quel numéro pour vous écrire (WhatsApp ok) ?",when:"Quelle date (et que recherchez-vous) ?",
+     done:n=>`C'est noté, ${n} ! 🙌 Gwaup vous écrira très vite.`,bad:"Merci d'entrer un numéro valide.",
+     see:"Voir →",textNow:"SMS",waNow:"WhatsApp",ph:"Écrivez un message…",send:"Envoyer",start:"Recommencer",teaser:"Comment puis-je organiser votre expérience VIP ?"}
+  };
+  const LINK={list:()=>"#/"+(inParis()?"paris":"miami"),table:()=>"#/"+(inParis()?"paris":"miami"),yacht:()=>"#/concierge/yachts",car:()=>"#/concierge/cars",bus:()=>"#/concierge/partybus",deal:()=>"#/concierge/cars",pkg:()=>"#/"+(inParis()?"paris":"miami"),cities:()=>"#/"};
+  const KW0=[["bundle",/(yacht|yate|bateau).*(club|after)|(club).*(yacht|yate)|bundle|paquete|pack/i],["tonight",/tonight|esta noche|hoy|ce soir|dinner|cena|dîner|diner|plans|planes/i],["music",/music|música|musica|musique|genre|which club|what club|qu[eé] club|quel club|recommend|recomienda|conseill|best club|mejor club|meilleur club|hip ?hop|house|techno|edm|latin|reggaet|afro|r&b/i],["car",/car\b|cars|auto|carro|coche|voiture|lambo|ferrari|rolls|mclaren|porsche|g-?wagon|maybach|corvette|bmw|benz|escalade|rent a/i]];
+  const KW=[["deal",/deal|oferta|offre|descuento|réduction|reduction|1[ ,.]?000|1k/i],["yacht",/yacht|yate|boat|bote|barco|bateau|charter/i],["car",/car\b|cars|auto|carro|coche|voiture|lambo|ferrari|rolls|mclaren|porsche|g-?wagon|maybach|rent/i],["bus",/bus/i],
+    ["dress",/dress|wear|outfit|attire|ropa|vestimenta|vestir|tenue|habill|shoe|sneaker|zapato|tenis|basket/i],["pkg",/birthday|bachelorette|cumplea|despedida|anniv|evjf|bride|novia|mariée/i],["table",/table|mesa|bottle|botella|bouteille|section|vip/i],
+    ["list",/guest ?list|lista|liste|ladies|girls|chicas|filles|free|gratis|gratuit|entry|entrada|entrée|list/i],["age",/age|21|edad|âge|id\b|identifica/i],["pay",/pay|stripe|card|tarjeta|carte|deposit|depósito|deposito|acompte|refund|reembolso|rembours/i],
+    ["price",/price|cost|how much|precio|cuánto|cuanto|cuesta|prix|combien|tarif/i],["cities",/city|cities|ciudad|ville|vegas|new york|paris|miami|where|dónde|donde|où/i],["human",/talk|human|person|call|text|gwaup|hablar|llamar|parler|appeler|contact/i]];
+  let L=null, step=null, lead={}, shown=false;
+  const st=document.createElement("style");
+  st.textContent=`#ggcFab{position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:62;width:58px;height:58px;border-radius:50%;border:2px solid #e9b95a;background:#111;color:#fff;font-size:26px;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer}
+#ggcFab.up,#ggcTeaser.up,#ggc.up{bottom:calc(164px + env(safe-area-inset-bottom))}
+#ggcTeaser{position:fixed;right:16px;bottom:calc(164px + env(safe-area-inset-bottom));z-index:62;max-width:270px;background:#fff;border:2px solid #e9b95a;border-radius:16px 16px 4px 16px;padding:12px 14px;box-shadow:0 10px 26px rgba(0,0,0,.25);font:600 14px/1.35 system-ui,-apple-system,sans-serif;color:#111;animation:ggcIn .35s ease}
+#ggcTeaser.up{bottom:calc(232px + env(safe-area-inset-bottom))}
+#ggcTeaser .x{position:absolute;top:2px;right:8px;border:0;background:none;font-size:18px;color:#888;cursor:pointer}
+.ggcLangs{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.ggcLangs button{flex:1;border:1.5px solid #e9b95a;background:#fffaf0;border-radius:999px;padding:7px 8px;font:700 12px system-ui,sans-serif;cursor:pointer;color:#111}
+#ggc{position:fixed;right:12px;bottom:calc(164px + env(safe-area-inset-bottom));z-index:63;width:min(370px,calc(100vw - 24px));height:min(560px,calc(100vh - 220px));display:none;flex-direction:column;background:#fff;border:2px solid #e9b95a;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);overflow:hidden;font:14px/1.4 system-ui,-apple-system,sans-serif;color:#111;animation:ggcIn .3s ease}
+#ggc.open{display:flex}#ggc.up{bottom:calc(232px + env(safe-area-inset-bottom))}
+#ggc header{background:#111;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}#ggc header b{font-size:15px;color:#f3d38b}#ggc header small{display:block;color:#bbb;font-size:11px}
+#ggc header button{margin-left:auto;border:0;background:none;color:#fff;font-size:22px;cursor:pointer}
+#ggcBody{flex:1;overflow-y:auto;padding:12px;background:#faf7f0;display:flex;flex-direction:column;gap:8px}
+.ggm{max-width:85%;padding:9px 12px;border-radius:14px;white-space:pre-line}.ggm.b{background:#fff;border:1px solid #eadcb8;align-self:flex-start;border-bottom-left-radius:4px}.ggm.u{background:#111;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.ggq{display:flex;flex-wrap:wrap;gap:6px}.ggq button,.ggq a{border:1.5px solid #e9b95a;background:#fff;color:#111;border-radius:999px;padding:6px 10px;font:600 12.5px system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.ggq a.go{background:#e9b95a;color:#111}
+#ggc form{display:flex;gap:6px;padding:10px;border-top:1px solid #eee;background:#fff}#ggc input{flex:1;border:1.5px solid #ddd;border-radius:999px;padding:9px 12px;font-size:16px}#ggc form button{border:0;background:#111;color:#f3d38b;border-radius:999px;padding:0 14px;font-weight:700;cursor:pointer}
+@keyframes ggcIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}`;
+  document.head.appendChild(st);
+  const fab=document.createElement("button"); fab.id="ggcFab"; fab.type="button"; fab.setAttribute("aria-label","Chat with the GG Elite concierge"); fab.setAttribute("data-noi18n",""); fab.textContent="💬";
+  const box=document.createElement("div"); box.id="ggc"; box.setAttribute("data-noi18n","");
+  box.innerHTML=`<header><span style="font-size:22px">👑</span><div><b>GG Elite Concierge</b><small>VIP nightlife · yachts · cars</small></div><button type="button" aria-label="Close">×</button></header><div id="ggcBody"></div><form autocomplete="on"><input id="ggcIn" type="text" maxlength="300"><button type="submit">➤</button></form>`;
+  document.body.appendChild(fab); document.body.appendChild(box);
+  const body=box.querySelector("#ggcBody"), inp=box.querySelector("#ggcIn");
+  const scroll=()=>{ body.scrollTop=body.scrollHeight; };
+  const say=(t,who="b")=>{ const d=document.createElement("div"); d.className="ggm "+who; d.textContent=t; body.appendChild(d); scroll(); };
+  const btns=(arr)=>{ const d=document.createElement("div"); d.className="ggq"; arr.forEach(([label,fn,href])=>{ const e=document.createElement(href?"a":"button"); e.textContent=label; if(href){ e.href=href; if(/^#/.test(href)) e.className="go"; else { e.target="_blank"; e.rel="noopener"; } e.onclick=()=>{ if(/^#/.test(href)) setTimeout(()=>box.classList.remove("open"),150); }; } else { e.type="button"; e.onclick=fn; } d.appendChild(e); }); body.appendChild(d); scroll(); };
+  const t=()=>T[L||"en"];
+  const liveCities=()=>{ try{ return CITIES.filter(c=>c.live).map(c=>c.name).join(", "); }catch(e){ return "Miami, Las Vegas, New York and Paris"; } };
+  const menu=()=>{ say(t().pick); btns(Object.keys(t().opts).map(k=>[t().opts[k],()=>topic(k,true)])); };
+  const textLinks=()=>{ const msg=`Hi Gwaup! I found GG Elite online${lead.topic?` — ${lead.topic}`:""}.`; const a=[[t().textNow,null,sms(CONFIG.promoter.sms,msg)]]; if(CONFIG.promoter.wa&&(inParis()||L==="fr")) a.unshift([t().waNow,null,waLink(msg)]); return a; };
+  function topic(k,clicked){ if(clicked) say(t().opts[k]||k,"u"); lead.topic=(T.en.opts[k]||k).replace(/^[^A-Za-z★]+/,"");
+    if(k==="human"){ say(t().human); btns(textLinks()); return ask("name"); }
+    if(k==="tonight"){ const dow=new Date().getDay(), V=(typeof VENUES!=="undefined"&&VENUES.miami)||[]; const on=c=>V.filter(v=>v.cat===c&&v.id!=="clubname"&&(v.days||[]).includes(dow)).map(v=>v.name).join(", ");
+      say(t().tonight(on("dinner"),on("club"))); btns([[t().see,null,"#/miami"],...Object.keys(t().g).map(g=>[t().g[g],()=>{ say(t().g[g],"u"); say(t().rec[g]); recBtns(g); }])]); return; }
+    if(k==="music"){ say(t().music); btns(Object.keys(t().g).map(g=>[t().g[g],()=>{ say(t().g[g],"u"); say(t().rec[g]); recBtns(g); }])); return; }
+    if(k==="bundle"){ let v=null; try{ v=(VENUES.miami||[]).find(x=>x.id==="yachtvip"); }catch(e){} const dow=new Date().getDay(); const tl=v&&v.timeline?v.timeline.join("\n"):"9 PM – 12 AM Yacht party → party bus → free club entry"; const cl=v&&v.clubs?(v.clubs[dow]||""):"";
+      say(t().bundle(tl,cl)); btns([[t().see,null,"#/pkg/yachtvip"],["🎁 VIP Bundles",null,"#/concierge/bundles"],[t().opts.human,()=>topic("human",true)]]); return; }
+    if(k==="car"&&!clicked&&!lead.carAsked){ lead.carAsked=1; say(t().carQ); let brands=[]; try{ brands=[...new Set(SERVICES.find(x=>x.id==="cars").items.map(i=>i.brand))]; }catch(e){}
+      btns(brands.slice(0,12).map(b=>[b,()=>{ say(b,"u"); carPick(b); }]).concat([[t().see,null,"#/concierge/cars"]])); return; }
+    const ans = k==="cities" ? t().cities(liveCities()) : t()[k];
+    say(ans); const b=[]; if(LINK[k]) b.push([t().see,null,LINK[k]()]); b.push([t().opts.human,()=>topic("human",true)]); b.push([t().start,()=>{ say(t().start,"u"); menu(); }]); btns(b); }
+  function recBtns(g){ const m={hip:[["Vendôme","#/miami/v/vendome"],["Mynt","#/miami/v/mynt"],["🛥 Yacht Party","#/pkg/yachtvip"]],house:[["Club Space","#/miami/v/space"]],latin:[],mix:[["🚌 Nightclub Crawl","#/pkg/crawl"]]}[g]||[];
+    btns(m.map(([n,h])=>[n,null,h]).concat([[t().opts.human,()=>topic("human",true)]])); }
+  function carPick(b){ let it=[]; try{ it=SERVICES.find(x=>x.id==="cars").items.filter(i=>i.brand===b); }catch(e){} const m=[...new Set(it.map(i=>i.model))].slice(0,6).join(", ");
+    lead.topic="Car: "+b; say(t().carA(it.length||1,b,m||b)); say(t().deal); btns([[t().see,null,"#/concierge/cars"],[t().opts.human,()=>topic("human",true)]]); }
+  function ask(s){ step=s; say(t()[s]); inp.type = s==="phone" ? "tel" : "text"; inp.focus(); }
+  async function finish(){ step=null; const r={ type:"request", promoter:CONFIG.promoter.name, service:"chat", serviceName:"Website chat", name:lead.name, phone:lead.phone, notes:lead.when||"",
+      details:{ Language:({en:"English",es:"Spanish",fr:"French"})[L], Topic:lead.topic||"General", Page:location.hash||"#/", ...(lead.q?{Question:lead.q}:{}) }, status:"new" };
+    try{ await saveRequest(r); }catch(e){}
+    say(t().done(lead.name.split(" ")[0])); btns(textLinks().concat([[t().start,()=>{ say(t().start,"u"); lead={}; menu(); }]])); }
+  box.querySelector("form").onsubmit=e=>{ e.preventDefault(); const v=inp.value.trim(); if(!v) return; inp.value=""; say(v,"u");
+    if(!L){ L="en"; }
+    if(step==="name"){ lead.name=v.slice(0,60); return ask("phone"); }
+    if(step==="phone"){ const d=v.replace(/\D/g,""); if(d.length<10){ say(t().bad); return; } lead.phone=v; return ask("when"); }
+    if(step==="when"){ lead.when=v; return finish(); }
+    const hit=KW0.find(([k,re])=>re.test(v))||KW.find(([k,re])=>re.test(v)); if(hit) return topic(hit[0],false);
+    lead.q=v; say(t().unknown); btns(Object.keys(t().opts).slice(0,6).map(k=>[t().opts[k],()=>topic(k,true)])); ask("name"); };
+  function start(lang){ L=lang; try{ sessionStorage.setItem("ggc_lang",lang); }catch(e){} body.innerHTML=""; step=null; lead={}; box.classList.add("open"); teaser&&teaser.remove(); teaser=null;
+    inp.placeholder=t().ph; say(t().hi); menu(); }
+  function langPick(){ body.innerHTML=""; box.classList.add("open"); say("How can I plan your VIP experience? 👑\n¿Cómo puedo planear tu experiencia VIP?\nComment puis-je organiser votre expérience VIP ?"); btns([["🇺🇸 English",()=>start("en")],["🇪🇸 Español",()=>start("es")],["🇫🇷 Français",()=>start("fr")]]); }
+  fab.onclick=()=>{ if(box.classList.contains("open")){ box.classList.remove("open"); return; } teaser&&teaser.remove(); teaser=null; let s=null; try{ s=sessionStorage.getItem("ggc_lang"); }catch(e){} if(body.children.length) box.classList.add("open"); else if(s) start(s); else langPick(); };
+  box.querySelector("header button").onclick=()=>box.classList.remove("open");
+  let teaser=null;
+  const pos=()=>{ const hasWa=!!document.getElementById("waFab")&&document.getElementById("waFab").style.display!=="none"; [fab,box,teaser].forEach(e=>e&&e.classList.toggle("up",hasWa)); const hide=isAdm(); fab.style.display=hide?"none":""; if(hide){ box.classList.remove("open"); teaser&&teaser.remove(); teaser=null; } };
+  addEventListener("hashchange",()=>setTimeout(pos,50)); setTimeout(pos,50);
+  let seen=false; try{ seen=!!sessionStorage.getItem("ggc_seen"); }catch(e){}
+  if(!seen) setTimeout(()=>{ if(isAdm()||box.classList.contains("open")) return; try{ sessionStorage.setItem("ggc_seen","1"); }catch(e){}
+    teaser=document.createElement("div"); teaser.id="ggcTeaser"; teaser.setAttribute("data-noi18n","");
+    const p=inParis(); teaser.innerHTML=`<button class="x" type="button" aria-label="Close">×</button>${p?"Comment puis-je organiser votre expérience VIP ? 👑":"How can I plan your VIP experience? 👑"}<div class="ggcLangs"><button type="button" data-l="en">🇺🇸 English</button><button type="button" data-l="es">🇪🇸 Español</button><button type="button" data-l="fr">🇫🇷 Français</button></div>`;
+    teaser.querySelector(".x").onclick=()=>{ teaser.remove(); teaser=null; }; teaser.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>start(b.dataset.l));
+    document.body.appendChild(teaser); pos(); }, 5000);
+})();
+
 addEventListener("hashchange", route);
 route();
 
